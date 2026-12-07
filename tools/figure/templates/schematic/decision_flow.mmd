@@ -1,0 +1,18 @@
+%% Decision / policy flow. Edit scenarios, criteria and decision rule.
+flowchart LR
+  classDef input fill:#56B4E9,stroke:#1F5F80,color:#111111,stroke-width:1px
+  classDef proposed fill:#0072B2,stroke:#00507D,color:#FFFFFF,stroke-width:1px
+  classDef decision fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef result fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+
+  N_SCEN["Scenarios and<br/>inputs"]:::input
+  N_IND["Indicators and<br/>constraints"]:::proposed
+  N_TRADE{"Trade-off and<br/>feasibility check?"}:::decision
+  N_RULE["Decision rule<br/>and ranking"]:::proposed
+  N_REC["Recommendation or<br/>policy brief"]:::result
+
+  N_SCEN --> N_IND
+  N_IND --> N_TRADE
+  N_TRADE -->|"feasible"| N_RULE
+  N_RULE --> N_REC
+  N_TRADE -->|"infeasible"| N_SCEN

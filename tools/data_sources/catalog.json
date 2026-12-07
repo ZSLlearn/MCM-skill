@@ -1,0 +1,2660 @@
+{
+  "version": "2026-11-08",
+  "description": "MCM/ICM data source catalog. Verify license and access terms at the source before use.",
+  "sources": [
+    {
+      "id": "comap_problem_package",
+      "name": "COMAP MCM/ICM problem package and attachments",
+      "category": "Problem package",
+      "domains": [
+        "general"
+      ],
+      "mcm_types": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Current contest problem statement plus any official data files or notes",
+      "url": "https://www.contest.comap.org/undergraduate/contests/mcm/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "PDF",
+        "XLSX",
+        "CSV",
+        "TXT"
+      ],
+      "license": "COMAP contest terms",
+      "citation": "COMAP. (2027). MCM/ICM Problem [X] [Problem statement and data]. https://www.contest.comap.org/",
+      "update": "Per contest",
+      "best_for": [
+        "official problem data",
+        "special deliverables",
+        "required constraints"
+      ],
+      "notes": "Always check the problem package first. Record file names, sheet names, and any stated data limitations. Never modify the original files.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Official problem package; read all attachments.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "world_bank",
+      "name": "World Bank Open Data",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "development",
+        "social",
+        "health",
+        "environment"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global country-year indicators; some subnational or indicator-specific series",
+      "url": "https://data.worldbank.org/",
+      "api": "https://api.worldbank.org/v2/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XML",
+        "XLSX"
+      ],
+      "license": "CC BY 4.0 for most datasets; verify indicator metadata",
+      "citation": "World Bank. (2026). World Development Indicators [Data set]. World Bank. https://data.worldbank.org/",
+      "update": "Varies (annual to quarterly)",
+      "best_for": [
+        "cross-country comparison",
+        "development indicators",
+        "panel data"
+      ],
+      "notes": "Use indicator codes, not titles. Record indicator definition, unit, and access date; definitions can change across vintages.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Indicator definitions/vintages change.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "oecd",
+      "name": "OECD Data",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "social",
+        "education",
+        "health",
+        "environment",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "OECD members and partners; country-year and some subnational",
+      "url": "https://data.oecd.org/",
+      "api": "https://data.oecd.org/api/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "SDMX",
+        "XLSX"
+      ],
+      "license": "OECD terms; some datasets free, some licensed",
+      "citation": "OECD. (2026). [Dataset title] [Data set]. OECD. https://data.oecd.org/",
+      "update": "Varies by dataset",
+      "best_for": [
+        "policy indicators",
+        "education",
+        "health",
+        "cross-country comparison"
+      ],
+      "notes": "Check dataset-specific terms and whether the series is experimental. Use the latest vintage and record it.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Some datasets licensed; check per dataset.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "un_data",
+      "name": "UN Data",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "social",
+        "development",
+        "environment",
+        "population"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global; varies by agency and indicator",
+      "url": "https://data.un.org/",
+      "api": "https://data.un.org/Handlers/",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX",
+        "JSON"
+      ],
+      "license": "UN terms; varies by source agency",
+      "citation": "United Nations. (2026). [Dataset title] [Data set]. UN Data. https://data.un.org/",
+      "update": "Varies",
+      "best_for": [
+        "population",
+        "development",
+        "SDG indicators",
+        "country comparison"
+      ],
+      "notes": "Each series comes from a different agency; cite the original agency when possible.",
+      "last_verified": "2026-11-08",
+      "access_notes": "",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "imf",
+      "name": "IMF Data",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "finance",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "Global macro-financial indicators; country-year/quarter",
+      "url": "https://data.imf.org/",
+      "api": "https://data.imf.org/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "SDMX"
+      ],
+      "license": "IMF terms; some datasets free",
+      "citation": "International Monetary Fund. (2026). [Dataset title] [Data set]. IMF. https://data.imf.org/",
+      "update": "Varies",
+      "best_for": [
+        "macroeconomic indicators",
+        "financial accounts",
+        "cross-country comparison"
+      ],
+      "notes": "Check whether values are estimates or projections; record the vintage.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Some datasets free; check terms.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "social",
+        "environment",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "EU/EFTA countries; detailed country-year and regional data",
+      "url": "https://ec.europa.eu/eurostat/web/main/data/database",
+      "api": "https://ec.europa.eu/eurostat/api/dissemination/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "TSV",
+        "JSON",
+        "XLSX",
+        "SDMX"
+      ],
+      "license": "Free reuse with attribution; check dataset-specific terms",
+      "citation": "Eurostat. (2026). [Dataset title] [Data set]. European Commission. https://ec.europa.eu/eurostat/",
+      "update": "Varies",
+      "best_for": [
+        "European regional data",
+        "social indicators",
+        "environmental accounts"
+      ],
+      "notes": "Use the dataset code (e.g., nama_10_gdp) and record the extraction date.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Dataset codes; extraction date.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "un_comtrade",
+      "name": "UN Comtrade",
+      "category": "Official statistics",
+      "domains": [
+        "trade",
+        "economics",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "Bilateral commodity trade; country-year/month; detailed HS codes",
+      "url": "https://comtradeplus.un.org/",
+      "api": "https://comtradeapi.un.org/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "JSON"
+      ],
+      "license": "UN terms; free basic access with limits",
+      "citation": "United Nations Statistics Division. (2026). UN Comtrade Database [Data set]. https://comtradeplus.un.org/",
+      "update": "Monthly/annual",
+      "best_for": [
+        "trade flows",
+        "supply chains",
+        "gravity models"
+      ],
+      "notes": "Large queries may need pagination. Check reporter/partner definitions and HS version.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Pagination; HS version.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "unctadstat",
+      "name": "UNCTADstat",
+      "category": "Official statistics",
+      "domains": [
+        "trade",
+        "development",
+        "economics"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "Global trade, investment, development indicators",
+      "url": "https://unctadstat.unctad.org/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "UNCTAD terms",
+      "citation": "UNCTAD. (2026). UNCTADstat [Data set]. https://unctadstat.unctad.org/",
+      "update": "Varies",
+      "best_for": [
+        "trade and development",
+        "investment",
+        "country comparison"
+      ],
+      "notes": "Use the table code and record the extraction date.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Record table code/date.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "bis",
+      "name": "BIS Statistics",
+      "category": "Official statistics",
+      "domains": [
+        "finance",
+        "economics",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "Banking, credit, exchange rates, cross-border flows",
+      "url": "https://www.bis.org/statistics/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "BIS terms",
+      "citation": "Bank for International Settlements. (2026). [Dataset title] [Data set]. BIS. https://www.bis.org/statistics/",
+      "update": "Varies",
+      "best_for": [
+        "financial stability",
+        "credit gaps",
+        "cross-border banking"
+      ],
+      "notes": "Check definitions and whether the series is quarterly or annual.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Check definitions/frequency.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "fred",
+      "name": "FRED (Federal Reserve Economic Data)",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "finance",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "US and international economic time series",
+      "url": "https://fred.stlouisfed.org/",
+      "api": "https://fred.stlouisfed.org/docs/api/fred/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX"
+      ],
+      "license": "Free; FRED API terms; source-specific rights",
+      "citation": "Federal Reserve Bank of St. Louis. (2026). [Series title] [Data set]. FRED. https://fred.stlouisfed.org/",
+      "update": "Varies",
+      "best_for": [
+        "macro time series",
+        "economic indicators",
+        "policy analysis"
+      ],
+      "notes": "Record series ID, units, seasonal adjustment, and retrieval date. Series can be revised.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Free API key required; series revisions.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "us_census",
+      "name": "US Census Bureau Data",
+      "category": "Government open data",
+      "domains": [
+        "population",
+        "economics",
+        "social",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "US population, housing, business, geography",
+      "url": "https://data.census.gov/",
+      "api": "https://api.census.gov/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "Shapefile"
+      ],
+      "license": "US federal public domain unless otherwise noted",
+      "citation": "U.S. Census Bureau. (2026). [Dataset title] [Data set]. https://data.census.gov/",
+      "update": "Varies (decennial, annual, monthly)",
+      "best_for": [
+        "US demographics",
+        "regional analysis",
+        "spatial data"
+      ],
+      "notes": "Check ACS 1-year vs 5-year estimates and margin of error; do not compare different vintages without adjustment.",
+      "last_verified": "2026-11-08",
+      "access_notes": "API key recommended; ACS margin of error.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "us_bls",
+      "name": "US Bureau of Labor Statistics",
+      "category": "Government open data",
+      "domains": [
+        "labor",
+        "economics",
+        "social"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "US employment, prices, wages, productivity",
+      "url": "https://www.bls.gov/data/",
+      "api": "https://www.bls.gov/developers/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX"
+      ],
+      "license": "US federal public domain",
+      "citation": "U.S. Bureau of Labor Statistics. (2026). [Series title] [Data set]. https://www.bls.gov/",
+      "update": "Monthly/quarterly/annual",
+      "best_for": [
+        "labor market",
+        "inflation",
+        "wage analysis"
+      ],
+      "notes": "Record series ID, seasonal adjustment, and whether values are preliminary.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Series ID/seasonal adjustment.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "us_bea",
+      "name": "US Bureau of Economic Analysis",
+      "category": "Government open data",
+      "domains": [
+        "economics",
+        "trade",
+        "regional"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "US GDP, income, trade, regional accounts",
+      "url": "https://www.bea.gov/data",
+      "api": "https://apps.bea.gov/api/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX"
+      ],
+      "license": "US federal public domain",
+      "citation": "U.S. Bureau of Economic Analysis. (2026). [Dataset title] [Data set]. https://www.bea.gov/",
+      "update": "Quarterly/annual",
+      "best_for": [
+        "GDP",
+        "regional accounts",
+        "trade"
+      ],
+      "notes": "Record whether values are advance, second, or third estimates.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Advance/second/third estimates.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "sec_edgar",
+      "name": "SEC EDGAR",
+      "category": "Government open data",
+      "domains": [
+        "finance",
+        "business",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "F"
+      ],
+      "coverage": "US public company filings and financial statements",
+      "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "api": "https://www.sec.gov/edgar/sec-api-documentation",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "HTML",
+        "XML",
+        "JSON",
+        "CSV"
+      ],
+      "license": "US federal public domain; SEC fair-access terms",
+      "citation": "U.S. Securities and Exchange Commission. (2026). EDGAR [Data set]. https://www.sec.gov/edgar/",
+      "update": "Continuous",
+      "best_for": [
+        "firm-level financials",
+        "10-K/10-Q text",
+        "event studies"
+      ],
+      "notes": "Set a proper User-Agent and respect rate limits. Company identifiers can change after mergers.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Set User-Agent; rate limits.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "data_gov",
+      "name": "Data.gov",
+      "category": "Government open data",
+      "domains": [
+        "general",
+        "economics",
+        "environment",
+        "health",
+        "transport",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "US federal, state, and local open datasets; varies",
+      "url": "https://data.gov/",
+      "api": "https://catalog.data.gov/api/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "GeoJSON",
+        "Shapefile"
+      ],
+      "license": "Mostly US public domain; check per dataset",
+      "citation": "[Agency]. (2026). [Dataset title] [Data set]. Data.gov. [URL]",
+      "update": "Varies",
+      "best_for": [
+        "discovering US open data",
+        "cross-agency datasets"
+      ],
+      "notes": "Data.gov is a catalog; the actual license and documentation are on the publisher's page.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Catalog; license per publisher.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "eu_open_data",
+      "name": "EU Open Data Portal",
+      "category": "Government open data",
+      "domains": [
+        "general",
+        "economics",
+        "environment",
+        "transport",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "European Union datasets; varies",
+      "url": "https://data.europa.eu/en",
+      "api": "https://data.europa.eu/api/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "RDF",
+        "GeoJSON"
+      ],
+      "license": "Mostly CC BY 4.0; check per dataset",
+      "citation": "[Publisher]. (2026). [Dataset title] [Data set]. EU Open Data Portal. [URL]",
+      "update": "Varies",
+      "best_for": [
+        "EU policy data",
+        "regional comparison"
+      ],
+      "notes": "Check the dataset's license and whether it is a mirror of Eurostat.",
+      "last_verified": "2026-11-08",
+      "access_notes": "",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "data_gov_uk",
+      "name": "data.gov.uk",
+      "category": "Government open data",
+      "domains": [
+        "general",
+        "economics",
+        "environment",
+        "transport",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "UK public sector datasets",
+      "url": "https://www.data.gov.uk/",
+      "api": "https://www.data.gov.uk/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "GeoJSON"
+      ],
+      "license": "Open Government Licence v3.0 unless noted",
+      "citation": "[Publisher]. (2026). [Dataset title] [Data set]. data.gov.uk. [URL]",
+      "update": "Varies",
+      "best_for": [
+        "UK policy data",
+        "local authority data"
+      ],
+      "notes": "Check whether the dataset is a mirror or a derived table.",
+      "last_verified": "2026-11-08",
+      "access_notes": "",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "china_nbs",
+      "name": "National Bureau of Statistics of China",
+      "category": "Government open data",
+      "domains": [
+        "economics",
+        "social",
+        "population",
+        "environment"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "China national and provincial statistics",
+      "url": "https://data.stats.gov.cn/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "XLSX",
+        "CSV",
+        "HTML"
+      ],
+      "license": "Official statistics terms; check site",
+      "citation": "National Bureau of Statistics of China. (2026). [Indicator title] [Data set]. https://data.stats.gov.cn/",
+      "update": "Monthly/annual",
+      "best_for": [
+        "China regional data",
+        "industrial output",
+        "population"
+      ],
+      "notes": "Chinese interface; record the table code and access date. Use official definitions, not third-party reposts.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Chinese interface; check terms/connectivity.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "china_data_gov",
+      "name": "China Government Open Data (data.gov.cn)",
+      "category": "Government open data",
+      "domains": [
+        "general",
+        "economics",
+        "environment",
+        "transport",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Chinese government open datasets; varies by province",
+      "url": "https://www.data.gov.cn/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX",
+        "JSON"
+      ],
+      "license": "Per dataset; check terms",
+      "citation": "[Publisher]. (2026). [Dataset title] [Data set]. China Government Open Data. [URL]",
+      "update": "Varies",
+      "best_for": [
+        "China local data",
+        "transport",
+        "environment"
+      ],
+      "notes": "Coverage and update frequency vary widely; record the publisher and access date.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per dataset; coverage varies by province.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "our_world_in_data",
+      "name": "Our World in Data",
+      "category": "Official statistics",
+      "domains": [
+        "economics",
+        "health",
+        "environment",
+        "energy",
+        "social"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global long-run indicators; curated from official sources",
+      "url": "https://ourworldindata.org/",
+      "api": "https://ourworldindata.org/grapher/",
+      "access": [
+        "web",
+        "download",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "SVG"
+      ],
+      "license": "CC BY 4.0 for most charts; check each chart/source",
+      "citation": "Our World in Data. (2026). [Chart title] [Data set]. https://ourworldindata.org/",
+      "update": "Varies",
+      "best_for": [
+        "long-run trends",
+        "cross-country comparison",
+        "teaching examples"
+      ],
+      "notes": "OWID aggregates other sources; cite the original source when the chart page provides it.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Aggregator; cite the original source when available.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "noaa_ncei",
+      "name": "NOAA National Centers for Environmental Information",
+      "category": "Environment & climate",
+      "domains": [
+        "climate",
+        "weather",
+        "ocean",
+        "environment"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "E"
+      ],
+      "coverage": "Global historical climate, weather, ocean, and geophysical data",
+      "url": "https://www.ncei.noaa.gov/",
+      "api": "https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "NetCDF",
+        "GeoTIFF"
+      ],
+      "license": "US federal public domain",
+      "citation": "NOAA National Centers for Environmental Information. (2026). [Dataset title] [Data set]. https://www.ncei.noaa.gov/",
+      "update": "Varies",
+      "best_for": [
+        "climate time series",
+        "extreme weather",
+        "station data"
+      ],
+      "notes": "Check station coverage and quality flags; missing values are common.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Station coverage/quality flags.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "nasa_earthdata",
+      "name": "NASA Earthdata",
+      "category": "Environment & climate",
+      "domains": [
+        "climate",
+        "earth observation",
+        "environment",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "coverage": "Global satellite, atmospheric, land, ocean, and cryosphere data",
+      "url": "https://earthdata.nasa.gov/",
+      "api": "https://earthdata.nasa.gov/",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "HDF",
+        "NetCDF",
+        "GeoTIFF",
+        "CSV"
+      ],
+      "license": "NASA open data; registration/API key may be required",
+      "citation": "NASA. (2026). [Dataset title] [Data set]. NASA Earthdata. https://earthdata.nasa.gov/",
+      "update": "Varies",
+      "best_for": [
+        "remote sensing",
+        "land cover",
+        "atmospheric data"
+      ],
+      "notes": "Large files and specialized formats; check spatial/temporal resolution and processing level.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Earthdata login/API key; HDF/NetCDF.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "high"
+    },
+    {
+      "id": "copernicus_cds",
+      "name": "Copernicus Climate Data Store",
+      "category": "Environment & climate",
+      "domains": [
+        "climate",
+        "weather",
+        "environment"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "E"
+      ],
+      "coverage": "Global reanalysis, climate projections, seasonal forecasts",
+      "url": "https://cds.climate.copernicus.eu/",
+      "api": "https://cds.climate.copernicus.eu/how-to-api",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "NetCDF",
+        "GRIB",
+        "CSV"
+      ],
+      "license": "Copernicus license; free and open",
+      "citation": "Copernicus Climate Change Service. (2026). [Dataset title] [Data set]. Copernicus Climate Data Store. https://cds.climate.copernicus.eu/",
+      "update": "Varies",
+      "best_for": [
+        "ERA5 reanalysis",
+        "climate projections",
+        "extreme events"
+      ],
+      "notes": "Requires an account and API setup. Record the dataset version and retrieval date.",
+      "last_verified": "2026-11-08",
+      "access_notes": "CDS account/API setup; NetCDF/GRIB.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "high"
+    },
+    {
+      "id": "sentinel_hub",
+      "name": "Sentinel Hub / Copernicus Sentinel data",
+      "category": "Environment & climate",
+      "domains": [
+        "earth observation",
+        "environment",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "coverage": "Sentinel satellite imagery; global",
+      "url": "https://www.sentinel-hub.com/",
+      "api": "https://www.sentinel-hub.com/develop/api/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "GeoTIFF",
+        "JPEG",
+        "PNG"
+      ],
+      "license": "Copernicus Sentinel data terms; service tiers vary",
+      "citation": "European Space Agency. (2026). Sentinel [Data set]. Copernicus. https://www.sentinel-hub.com/",
+      "update": "Continuous",
+      "best_for": [
+        "land use",
+        "vegetation",
+        "disaster monitoring"
+      ],
+      "notes": "Check cloud cover and processing level; commercial tiers may apply.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Account/tiers; GeoTIFF.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "high"
+    },
+    {
+      "id": "usgs_earthexplorer",
+      "name": "USGS EarthExplorer",
+      "category": "Environment & climate",
+      "domains": [
+        "geospatial",
+        "geology",
+        "land cover",
+        "water",
+        "environment"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "coverage": "Global land, water, geology, and satellite data",
+      "url": "https://earthexplorer.usgs.gov/",
+      "api": "https://earthexplorer.usgs.gov/",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "GeoTIFF",
+        "Shapefile",
+        "CSV",
+        "LAS"
+      ],
+      "license": "US federal public domain",
+      "citation": "U.S. Geological Survey. (2026). [Dataset title] [Data set]. EarthExplorer. https://earthexplorer.usgs.gov/",
+      "update": "Varies",
+      "best_for": [
+        "Landsat",
+        "elevation",
+        "land cover",
+        "hydrology"
+      ],
+      "notes": "Large downloads; check scene cloud cover and projection.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Large downloads; projection/cloud.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "epa",
+      "name": "US Environmental Protection Agency Data",
+      "category": "Environment & climate",
+      "domains": [
+        "environment",
+        "health",
+        "policy",
+        "water",
+        "air"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "US air, water, waste, toxics, climate indicators",
+      "url": "https://www.epa.gov/enviro/",
+      "api": "https://www.epa.gov/developers",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX",
+        "Shapefile"
+      ],
+      "license": "US federal public domain",
+      "citation": "U.S. Environmental Protection Agency. (2026). [Dataset title] [Data set]. https://www.epa.gov/",
+      "update": "Varies",
+      "best_for": [
+        "air quality",
+        "water quality",
+        "toxic releases"
+      ],
+      "notes": "Monitor IDs and reporting units matter; check whether values are annual averages or daily maxima.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Monitor IDs/units; annual vs daily.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "eia",
+      "name": "US Energy Information Administration",
+      "category": "Energy & agriculture",
+      "domains": [
+        "energy",
+        "environment",
+        "economics"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "US and international energy production, consumption, prices, emissions",
+      "url": "https://www.eia.gov/opendata/",
+      "api": "https://www.eia.gov/opendata/documentation.php",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "JSON",
+        "CSV",
+        "XLSX"
+      ],
+      "license": "US federal public domain",
+      "citation": "U.S. Energy Information Administration. (2026). [Series title] [Data set]. https://www.eia.gov/",
+      "update": "Monthly/quarterly/annual",
+      "best_for": [
+        "energy balances",
+        "electricity",
+        "emissions",
+        "prices"
+      ],
+      "notes": "Record series ID, unit, and whether values are preliminary. API key required.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Free API key required; series revisions.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "iea",
+      "name": "International Energy Agency Data",
+      "category": "Energy & agriculture",
+      "domains": [
+        "energy",
+        "environment",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global energy balances, prices, efficiency, emissions",
+      "url": "https://www.iea.org/data-and-statistics",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "Some datasets free; many licensed",
+      "citation": "International Energy Agency. (2026). [Dataset title] [Data set]. IEA. https://www.iea.org/data-and-statistics",
+      "update": "Varies",
+      "best_for": [
+        "energy scenarios",
+        "country energy profiles"
+      ],
+      "notes": "Check license before use; many detailed datasets require a subscription.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Many datasets require subscription; check license before use.",
+      "requires_account": false,
+      "subscription": true,
+      "format_complexity": "low"
+    },
+    {
+      "id": "irena",
+      "name": "IRENA Renewable Energy Statistics",
+      "category": "Energy & agriculture",
+      "domains": [
+        "energy",
+        "environment",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global renewable capacity, generation, costs",
+      "url": "https://www.irena.org/Data",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "IRENA terms; check attribution requirements",
+      "citation": "International Renewable Energy Agency. (2026). [Dataset title] [Data set]. IRENA. https://www.irena.org/Data",
+      "update": "Annual",
+      "best_for": [
+        "renewable capacity",
+        "energy transition",
+        "cost trends"
+      ],
+      "notes": "Check definitions (capacity vs generation) and whether values are estimates.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Capacity vs generation definitions.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "faostat",
+      "name": "FAOSTAT",
+      "category": "Energy & agriculture",
+      "domains": [
+        "agriculture",
+        "food",
+        "environment",
+        "trade",
+        "economics"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global food and agriculture production, trade, land, emissions",
+      "url": "https://www.fao.org/faostat/",
+      "api": "https://www.fao.org/faostat/en/#api",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX"
+      ],
+      "license": "FAO terms; check dataset-specific license",
+      "citation": "FAO. (2026). FAOSTAT [Data set]. Food and Agriculture Organization. https://www.fao.org/faostat/",
+      "update": "Annual",
+      "best_for": [
+        "food production",
+        "agricultural trade",
+        "land use"
+      ],
+      "notes": "Use area/item/element codes; check whether values are production or supply.",
+      "last_verified": "2026-11-08",
+      "access_notes": "FAO terms; check dataset license.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "aquastat",
+      "name": "AQUASTAT",
+      "category": "Energy & agriculture",
+      "domains": [
+        "water",
+        "agriculture",
+        "environment"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global water resources, use, irrigation",
+      "url": "https://www.fao.org/aquastat/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "FAO terms",
+      "citation": "FAO. (2026). AQUASTAT [Data set]. Food and Agriculture Organization. https://www.fao.org/aquastat/",
+      "update": "Varies",
+      "best_for": [
+        "water stress",
+        "irrigation",
+        "water accounting"
+      ],
+      "notes": "Country-level data; check definitions and reference years.",
+      "last_verified": "2026-11-08",
+      "access_notes": "FAO terms.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "global_forest_watch",
+      "name": "Global Forest Watch",
+      "category": "Environment & climate",
+      "domains": [
+        "forest",
+        "environment",
+        "land use",
+        "climate"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global forest cover, loss, fires, concessions",
+      "url": "https://www.globalforestwatch.org/",
+      "api": "https://www.globalforestwatch.org/",
+      "access": [
+        "web",
+        "api",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "GeoJSON",
+        "GeoTIFF"
+      ],
+      "license": "Check per dataset/source",
+      "citation": "Global Forest Watch. (2026). [Dataset title] [Data set]. World Resources Institute. https://www.globalforestwatch.org/",
+      "update": "Varies",
+      "best_for": [
+        "deforestation",
+        "land-use change",
+        "forest policy"
+      ],
+      "notes": "Underlying sources have different resolutions; record the dataset and version.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Check per dataset/source; resolutions differ.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "who_gho",
+      "name": "WHO Global Health Observatory",
+      "category": "Health",
+      "domains": [
+        "health",
+        "social",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global health indicators; country-year",
+      "url": "https://www.who.int/data/gho",
+      "api": "https://www.who.int/data/gho/info/gho-odata-api",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "XLSX"
+      ],
+      "license": "WHO terms; many datasets CC BY-NC-SA 3.0 IGO",
+      "citation": "World Health Organization. (2026). [Indicator title] [Data set]. Global Health Observatory. https://www.who.int/data/gho",
+      "update": "Varies",
+      "best_for": [
+        "health indicators",
+        "cross-country comparison",
+        "SDG health"
+      ],
+      "notes": "Check indicator definitions and whether values are modeled estimates.",
+      "last_verified": "2026-11-08",
+      "access_notes": "WHO terms; many datasets CC BY-NC-SA.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "cdc_wonder",
+      "name": "CDC WONDER",
+      "category": "Health",
+      "domains": [
+        "health",
+        "population",
+        "social"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "US mortality, births, disease surveillance",
+      "url": "https://wonder.cdc.gov/",
+      "api": "https://wonder.cdc.gov/wonder/help/API.html",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "TXT"
+      ],
+      "license": "US federal public domain; privacy suppression applies",
+      "citation": "Centers for Disease Control and Prevention. (2026). [Dataset title] [Data set]. CDC WONDER. https://wonder.cdc.gov/",
+      "update": "Varies",
+      "best_for": [
+        "mortality",
+        "natality",
+        "health disparities"
+      ],
+      "notes": "Small counts are suppressed; record the query date and query parameters.",
+      "last_verified": "2026-11-08",
+      "access_notes": "",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "ihme_ghdx",
+      "name": "IHME Global Health Data Exchange",
+      "category": "Health",
+      "domains": [
+        "health",
+        "policy",
+        "population"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Global burden of disease, risk factors, health spending",
+      "url": "https://ghdx.healthdata.org/",
+      "api": "https://ghdx.healthdata.org/",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "Free for non-commercial use; registration/terms",
+      "citation": "Institute for Health Metrics and Evaluation. (2026). [Dataset title] [Data set]. GHDx. https://ghdx.healthdata.org/",
+      "update": "Varies",
+      "best_for": [
+        "GBD estimates",
+        "risk factors",
+        "health financing"
+      ],
+      "notes": "GBD values are modeled estimates with uncertainty intervals; report both.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration required; free for non-commercial use.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "category": "Geospatial & transport",
+      "domains": [
+        "geospatial",
+        "transport",
+        "urban",
+        "networks"
+      ],
+      "mcm_types": [
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Global crowdsourced map data; completeness varies",
+      "url": "https://www.openstreetmap.org/",
+      "api": "https://wiki.openstreetmap.org/wiki/API",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "PBF",
+        "XML",
+        "GeoJSON",
+        "Shapefile"
+      ],
+      "license": "ODbL 1.0; attribution and share-alike",
+      "citation": "OpenStreetMap contributors. (2026). OpenStreetMap [Data set]. OpenStreetMap Foundation. https://www.openstreetmap.org/ (ODbL 1.0)",
+      "update": "Continuous",
+      "best_for": [
+        "road networks",
+        "facility locations",
+        "accessibility"
+      ],
+      "notes": "Use a dated planet extract or Overpass query; record the extract date. Do not assume complete coverage.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Use dated extract; completeness varies.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "natural_earth",
+      "name": "Natural Earth",
+      "category": "Geospatial & transport",
+      "domains": [
+        "geospatial",
+        "cartography",
+        "boundaries"
+      ],
+      "mcm_types": [
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Global cultural and physical vector/raster basemaps",
+      "url": "https://www.naturalearthdata.com/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "Shapefile",
+        "GeoJSON",
+        "GeoTIFF"
+      ],
+      "license": "Public domain",
+      "citation": "Natural Earth. (2026). [Dataset title] [Data set]. https://www.naturalearthdata.com/",
+      "update": "Occasional",
+      "best_for": [
+        "basemaps",
+        "country boundaries",
+        "cartographic context"
+      ],
+      "notes": "Generalized boundaries are for cartography, not legal/administrative analysis.",
+      "last_verified": "2026-11-08",
+      "access_notes": "",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "gadm",
+      "name": "GADM",
+      "category": "Geospatial & transport",
+      "domains": [
+        "geospatial",
+        "administrative boundaries"
+      ],
+      "mcm_types": [
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Global administrative boundaries at multiple levels",
+      "url": "https://gadm.org/",
+      "api": "",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "Shapefile",
+        "GeoJSON",
+        "RDS"
+      ],
+      "license": "Free for academic/non-commercial use; check current terms",
+      "citation": "GADM. (2026). Database of Global Administrative Areas [Data set]. https://gadm.org/",
+      "update": "Occasional",
+      "best_for": [
+        "subnational boundaries",
+        "spatial joins"
+      ],
+      "notes": "Boundary versions change; record the GADM version. Commercial use may require permission.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Academic/non-commercial; commercial use may require permission.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "transit_land",
+      "name": "Transitland / GTFS feeds",
+      "category": "Geospatial & transport",
+      "domains": [
+        "transport",
+        "urban",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "B",
+        "D",
+        "E"
+      ],
+      "coverage": "Public transit schedules and routes; varies by agency",
+      "url": "https://www.transit.land/",
+      "api": "https://www.transit.land/documentation/",
+      "access": [
+        "web",
+        "api",
+        "download"
+      ],
+      "formats": [
+        "GTFS",
+        "CSV",
+        "JSON"
+      ],
+      "license": "Per agency/feed; check each feed",
+      "citation": "[Transit agency]. (2026). [Feed name] [GTFS feed]. Transitland. [URL]",
+      "update": "Per agency",
+      "best_for": [
+        "transit access",
+        "route optimization",
+        "urban mobility"
+      ],
+      "notes": "GTFS quality varies; validate stops/trips before modeling. Record feed date.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per-feed license; validate GTFS.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "bts",
+      "name": "US Bureau of Transportation Statistics",
+      "category": "Geospatial & transport",
+      "domains": [
+        "transport",
+        "economics",
+        "safety"
+      ],
+      "mcm_types": [
+        "B",
+        "C",
+        "D"
+      ],
+      "coverage": "US air, rail, road, maritime transportation data",
+      "url": "https://www.transtats.bts.gov/",
+      "api": "https://www.transtats.bts.gov/",
+      "access": [
+        "web",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX",
+        "ZIP"
+      ],
+      "license": "US federal public domain",
+      "citation": "Bureau of Transportation Statistics. (2026). [Dataset title] [Data set]. https://www.transtats.bts.gov/",
+      "update": "Varies",
+      "best_for": [
+        "flight delays",
+        "freight flows",
+        "transport safety"
+      ],
+      "notes": "Large tables; record filters and year. Airport/airline codes can change.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Large tables; record filters.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "nyc_tlc",
+      "name": "NYC Taxi & Limousine Commission Trip Data",
+      "category": "Geospatial & transport",
+      "domains": [
+        "transport",
+        "urban",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "B",
+        "C",
+        "D"
+      ],
+      "coverage": "NYC yellow/green taxi and rideshare trips by month",
+      "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "Parquet",
+        "CSV"
+      ],
+      "license": "NYC Open Data terms",
+      "citation": "NYC Taxi & Limousine Commission. (2026). [Dataset title] [Data set]. NYC Open Data. https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "update": "Monthly",
+      "best_for": [
+        "mobility patterns",
+        "demand forecasting",
+        "spatial optimization"
+      ],
+      "notes": "Large files; use Parquet. Coordinates may be obfuscated or missing; check data dictionary.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Large files; coordinates may be missing.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "snap",
+      "name": "Stanford Network Analysis Project (SNAP)",
+      "category": "Networks & events",
+      "domains": [
+        "networks",
+        "social",
+        "graphs"
+      ],
+      "mcm_types": [
+        "B",
+        "D"
+      ],
+      "coverage": "Large collection of graph datasets (social, web, road, collaboration)",
+      "url": "https://snap.stanford.edu/data/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "TXT",
+        "CSV",
+        "Edgelist"
+      ],
+      "license": "Free for research; cite dataset/source",
+      "citation": "Stanford Network Analysis Project. (2026). [Dataset title] [Data set]. SNAP. https://snap.stanford.edu/data/",
+      "update": "Occasional",
+      "best_for": [
+        "network analysis",
+        "community detection",
+        "graph algorithms"
+      ],
+      "notes": "Check whether the graph is directed, weighted, and whether nodes are anonymized.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Research use; cite.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "network_repository",
+      "name": "Network Repository",
+      "category": "Networks & events",
+      "domains": [
+        "networks",
+        "graphs",
+        "complex systems"
+      ],
+      "mcm_types": [
+        "B",
+        "D"
+      ],
+      "coverage": "Large collection of real-world networks",
+      "url": "https://networkrepository.com/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "Edgelist",
+        "MAT",
+        "CSV"
+      ],
+      "license": "Free for research; cite",
+      "citation": "Rossi, R. A., & Ahmed, N. K. (2015). The Network Data Repository with interactive graph analytics and visualization. AAAI. https://networkrepository.com/",
+      "update": "Occasional",
+      "best_for": [
+        "benchmark graphs",
+        "network robustness",
+        "scalability"
+      ],
+      "notes": "Record graph version and preprocessing (self-loops, weights).",
+      "last_verified": "2026-11-08",
+      "access_notes": "Research use; record preprocessing.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "gdelt",
+      "name": "GDELT Project",
+      "category": "Networks & events",
+      "domains": [
+        "events",
+        "media",
+        "social",
+        "policy",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "F"
+      ],
+      "coverage": "Global news events, themes, locations, sentiment; 15-minute updates",
+      "url": "https://www.gdeltproject.org/",
+      "api": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "access": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "BigQuery"
+      ],
+      "license": "Free; cite GDELT",
+      "citation": "GDELT Project. (2026). [Dataset title] [Data set]. https://www.gdeltproject.org/",
+      "update": "Continuous",
+      "best_for": [
+        "event analysis",
+        "media attention",
+        "conflict/policy signals"
+      ],
+      "notes": "Event coding has false positives and language bias; validate a sample before modeling.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Event coding noise/language bias; validate sample.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "acled",
+      "name": "ACLED",
+      "category": "Networks & events",
+      "domains": [
+        "conflict",
+        "events",
+        "policy",
+        "geospatial"
+      ],
+      "mcm_types": [
+        "C",
+        "D",
+        "F"
+      ],
+      "coverage": "Armed conflict and protest events; global",
+      "url": "https://acleddata.com/",
+      "api": "https://acleddata.com/api-documentation/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "JSON"
+      ],
+      "license": "Free for non-commercial use; registration/API key",
+      "citation": "ACLED. (2026). Armed Conflict Location & Event Data Project [Data set]. https://acleddata.com/",
+      "update": "Weekly/monthly",
+      "best_for": [
+        "conflict trends",
+        "protest events",
+        "spatial risk"
+      ],
+      "notes": "Check coverage period and event definitions; older years may have different coding.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration/API key required; non-commercial terms.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "wvs",
+      "name": "World Values Survey",
+      "category": "Social surveys",
+      "domains": [
+        "social",
+        "values",
+        "policy",
+        "survey"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Repeated cross-national surveys; country-wave",
+      "url": "https://www.worldvaluessurvey.org/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "SPSS",
+        "Stata"
+      ],
+      "license": "Free for research; registration/terms",
+      "citation": "World Values Survey Association. (2026). World Values Survey [Data set]. https://www.worldvaluessurvey.org/",
+      "update": "Per wave",
+      "best_for": [
+        "values",
+        "trust",
+        "cross-country social comparison"
+      ],
+      "notes": "Weights and sample design matter; use the provided weights and record the wave.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration/terms; use weights.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "ess",
+      "name": "European Social Survey",
+      "category": "Social surveys",
+      "domains": [
+        "social",
+        "values",
+        "policy",
+        "survey"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "European countries; biennial rounds",
+      "url": "https://www.europeansocialsurvey.org/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "SPSS",
+        "Stata",
+        "SAS"
+      ],
+      "license": "Free for research; registration/terms",
+      "citation": "European Social Survey. (2026). [Round] [Data set]. https://www.europeansocialsurvey.org/",
+      "update": "Biennial",
+      "best_for": [
+        "social attitudes",
+        "well-being",
+        "cross-country comparison"
+      ],
+      "notes": "Use design weights; check questionnaire changes across rounds.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration/terms; use design weights.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "gss",
+      "name": "General Social Survey",
+      "category": "Social surveys",
+      "domains": [
+        "social",
+        "values",
+        "survey",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "US repeated cross-sections",
+      "url": "https://gss.norc.org/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "SPSS",
+        "Stata",
+        "SAS"
+      ],
+      "license": "Free; registration may be required",
+      "citation": "NORC. (2026). General Social Survey [Data set]. https://gss.norc.org/",
+      "update": "Biennial",
+      "best_for": [
+        "US social trends",
+        "attitudes",
+        "inequality"
+      ],
+      "notes": "Question wording changes over time; check the codebook before pooling years.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration may be required.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "pisa",
+      "name": "OECD PISA",
+      "category": "Social surveys",
+      "domains": [
+        "education",
+        "social",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "International student assessment; country-cycle",
+      "url": "https://www.oecd.org/pisa/",
+      "api": "",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "SPSS",
+        "SAS"
+      ],
+      "license": "OECD terms; registration may be required",
+      "citation": "OECD. (2026). PISA [Data set]. https://www.oecd.org/pisa/",
+      "update": "Every 3 years",
+      "best_for": [
+        "education outcomes",
+        "cross-country comparison",
+        "inequality"
+      ],
+      "notes": "Use plausible values and replicate weights; do not treat them as simple point estimates.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration; plausible values/replicate weights.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "high"
+    },
+    {
+      "id": "ipums",
+      "name": "IPUMS",
+      "category": "Social surveys",
+      "domains": [
+        "population",
+        "social",
+        "economics",
+        "health"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Harmonized census and survey microdata; many countries",
+      "url": "https://www.ipums.org/",
+      "api": "https://www.ipums.org/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "Stata",
+        "SPSS",
+        "R"
+      ],
+      "license": "Free with registration; terms apply",
+      "citation": "IPUMS. (2026). [Dataset title] [Data set]. University of Minnesota. https://www.ipums.org/",
+      "update": "Varies",
+      "best_for": [
+        "microdata analysis",
+        "harmonized variables",
+        "demography"
+      ],
+      "notes": "Use sample weights; check harmonization notes across countries/years.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Registration required; use sample weights.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "icpsr",
+      "name": "ICPSR",
+      "category": "Social surveys",
+      "domains": [
+        "social",
+        "economics",
+        "health",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Social science data archive; many studies",
+      "url": "https://www.icpsr.umich.edu/",
+      "api": "https://www.icpsr.umich.edu/",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "SPSS",
+        "Stata",
+        "SAS"
+      ],
+      "license": "Some datasets restricted to member institutions",
+      "citation": "[Principal investigator]. (Year). [Study title] [Data set]. ICPSR. https://doi.org/[DOI]",
+      "update": "Varies",
+      "best_for": [
+        "archived social science studies",
+        "secondary analysis"
+      ],
+      "notes": "Check access level and citation requirements; use the study DOI.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Some datasets restricted to member institutions.",
+      "requires_account": true,
+      "subscription": true,
+      "format_complexity": "low"
+    },
+    {
+      "id": "vdem",
+      "name": "V-Dem",
+      "category": "Social surveys",
+      "domains": [
+        "democracy",
+        "policy",
+        "social",
+        "governance"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Country-year democracy and governance indicators",
+      "url": "https://www.v-dem.net/",
+      "api": "https://www.v-dem.net/data/",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX",
+        "Stata"
+      ],
+      "license": "Free; check current terms/license",
+      "citation": "V-Dem Institute. (2026). V-Dem Dataset [Data set]. University of Gothenburg. https://www.v-dem.net/",
+      "update": "Annual",
+      "best_for": [
+        "democracy indices",
+        "governance",
+        "panel analysis"
+      ],
+      "notes": "Indices are model-based estimates with uncertainty; use the provided measurement model.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Model-based indices with uncertainty.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "wid",
+      "name": "World Inequality Database",
+      "category": "Social surveys",
+      "domains": [
+        "inequality",
+        "economics",
+        "policy"
+      ],
+      "mcm_types": [
+        "C",
+        "E",
+        "F"
+      ],
+      "coverage": "Income and wealth inequality; country-year",
+      "url": "https://wid.world/",
+      "api": "https://wid.world/",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX"
+      ],
+      "license": "Free with attribution; check terms",
+      "citation": "World Inequality Database. (2026). [Series title] [Data set]. https://wid.world/",
+      "update": "Annual",
+      "best_for": [
+        "inequality",
+        "top shares",
+        "distributional analysis"
+      ],
+      "notes": "Values are harmonized estimates; check methodology and country coverage.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Harmonized estimates; check methodology.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo",
+      "category": "Academic repositories",
+      "domains": [
+        "general",
+        "science",
+        "data",
+        "code"
+      ],
+      "mcm_types": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Multidisciplinary repository; datasets, code, papers",
+      "url": "https://zenodo.org/",
+      "api": "https://developers.zenodo.org/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "Varies"
+      ],
+      "license": "Per record; check DOI/license",
+      "citation": "[Creator]. (Year). [Title] (Version) [Data set]. Zenodo. https://doi.org/[DOI]",
+      "update": "Continuous",
+      "best_for": [
+        "supplementary datasets",
+        "benchmark data",
+        "reproducible code"
+      ],
+      "notes": "Prefer records with a DOI and clear version; check whether the data are derived or raw.",
+      "last_verified": "2026-11-08",
+      "access_notes": "License per record; use DOI/version.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "figshare",
+      "name": "Figshare",
+      "category": "Academic repositories",
+      "domains": [
+        "general",
+        "science",
+        "data",
+        "figures"
+      ],
+      "mcm_types": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Multidisciplinary repository; datasets and figures",
+      "url": "https://figshare.com/",
+      "api": "https://docs.figshare.com/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "Varies"
+      ],
+      "license": "Per record; check DOI/license",
+      "citation": "[Creator]. (Year). [Title] [Data set]. Figshare. https://doi.org/[DOI]",
+      "update": "Continuous",
+      "best_for": [
+        "paper supplementary data",
+        "figures",
+        "benchmark datasets"
+      ],
+      "notes": "Check whether the record is the version of record and whether files are complete.",
+      "last_verified": "2026-11-08",
+      "access_notes": "License per record; use DOI/version.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "dryad",
+      "name": "Dryad",
+      "category": "Academic repositories",
+      "domains": [
+        "biology",
+        "environment",
+        "science",
+        "data"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "E"
+      ],
+      "coverage": "Curated research data underlying publications",
+      "url": "https://datadryad.org/",
+      "api": "https://datadryad.org/api/v2/docs/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "XLSX",
+        "TXT",
+        "ZIP"
+      ],
+      "license": "CC0 for many records; check per dataset",
+      "citation": "[Creator]. (Year). [Title] [Data set]. Dryad. https://doi.org/[DOI]",
+      "update": "Continuous",
+      "best_for": [
+        "paper-linked data",
+        "ecology",
+        "evolution"
+      ],
+      "notes": "Usually linked to a publication; use the dataset DOI.",
+      "last_verified": "2026-11-08",
+      "access_notes": "License per dataset; use DOI.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "harvard_dataverse",
+      "name": "Harvard Dataverse",
+      "category": "Academic repositories",
+      "domains": [
+        "general",
+        "social",
+        "science",
+        "data"
+      ],
+      "mcm_types": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Multidisciplinary research data repository",
+      "url": "https://dataverse.harvard.edu/",
+      "api": "https://guides.dataverse.org/en/latest/api/",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "Varies"
+      ],
+      "license": "Per dataset; check terms/DOI",
+      "citation": "[Creator]. (Year). [Title] [Data set]. Harvard Dataverse. https://doi.org/[DOI]",
+      "update": "Continuous",
+      "best_for": [
+        "social science replication data",
+        "paper supplements"
+      ],
+      "notes": "Check version and file-level documentation; some files are restricted.",
+      "last_verified": "2026-11-08",
+      "access_notes": "License per dataset; some files restricted.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "uci",
+      "name": "UCI Machine Learning Repository",
+      "category": "ML benchmarks",
+      "domains": [
+        "machine learning",
+        "benchmark",
+        "data"
+      ],
+      "mcm_types": [
+        "C"
+      ],
+      "coverage": "Classic ML datasets; small to medium size",
+      "url": "https://archive.ics.uci.edu/",
+      "api": "https://archive.ics.uci.edu/",
+      "access": [
+        "web",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "TXT",
+        "ARFF"
+      ],
+      "license": "Per dataset; often CC BY 4.0",
+      "citation": "[Creator]. (Year). [Dataset title] [Data set]. UCI Machine Learning Repository. https://doi.org/[DOI]",
+      "update": "Occasional",
+      "best_for": [
+        "benchmarking",
+        "classification/regression",
+        "teaching"
+      ],
+      "notes": "Many datasets are old or small; check provenance and license. Do not use test labels as features.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per-dataset license; old/small datasets.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "openml",
+      "name": "OpenML",
+      "category": "ML benchmarks",
+      "domains": [
+        "machine learning",
+        "benchmark",
+        "data"
+      ],
+      "mcm_types": [
+        "C"
+      ],
+      "coverage": "Open ML datasets, tasks, and runs",
+      "url": "https://www.openml.org/",
+      "api": "https://www.openml.org/apis",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "CSV",
+        "ARFF",
+        "JSON"
+      ],
+      "license": "Per dataset; check license",
+      "citation": "[Creator]. (Year). [Dataset title] [Data set]. OpenML. https://www.openml.org/d/[ID]",
+      "update": "Continuous",
+      "best_for": [
+        "benchmarking",
+        "reproducible ML experiments"
+      ],
+      "notes": "Use dataset IDs and versions; check task definitions and target leakage.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per-dataset license; check task leakage.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "huggingface_datasets",
+      "name": "Hugging Face Datasets",
+      "category": "ML benchmarks",
+      "domains": [
+        "machine learning",
+        "NLP",
+        "vision",
+        "data"
+      ],
+      "mcm_types": [
+        "C"
+      ],
+      "coverage": "Large collection of ML datasets; varies",
+      "url": "https://huggingface.co/datasets",
+      "api": "https://huggingface.co/docs/datasets/",
+      "access": [
+        "web",
+        "api",
+        "download"
+      ],
+      "formats": [
+        "Parquet",
+        "CSV",
+        "JSON",
+        "Arrow"
+      ],
+      "license": "Per dataset; check dataset card",
+      "citation": "[Creator]. (Year). [Dataset title] [Data set]. Hugging Face. https://huggingface.co/datasets/[name]",
+      "update": "Continuous",
+      "best_for": [
+        "NLP",
+        "vision",
+        "large-scale ML"
+      ],
+      "notes": "Check the dataset card for license, splits, and known biases; avoid benchmark test-set leakage.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per-dataset license; check splits/leakage.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "kaggle",
+      "name": "Kaggle Datasets",
+      "category": "ML benchmarks",
+      "domains": [
+        "machine learning",
+        "general",
+        "data"
+      ],
+      "mcm_types": [
+        "C"
+      ],
+      "coverage": "Community-uploaded datasets; varies",
+      "url": "https://www.kaggle.com/datasets",
+      "api": "https://www.kaggle.com/docs/api",
+      "access": [
+        "web",
+        "api",
+        "download"
+      ],
+      "formats": [
+        "CSV",
+        "JSON",
+        "Parquet",
+        "Images"
+      ],
+      "license": "Per dataset; verify license and provenance",
+      "citation": "[Uploader]. (Year). [Dataset title] [Data set]. Kaggle. https://www.kaggle.com/datasets/[slug]",
+      "update": "Varies",
+      "best_for": [
+        "exploratory datasets",
+        "competition data"
+      ],
+      "notes": "Provenance and license vary widely; prefer datasets with a clear original source and DOI. Do not assume data quality.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Per-dataset license; verify original provenance.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "google_dataset_search",
+      "name": "Google Dataset Search",
+      "category": "Discovery",
+      "domains": [
+        "general",
+        "data discovery"
+      ],
+      "mcm_types": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "coverage": "Search engine for datasets across repositories",
+      "url": "https://datasetsearch.research.google.com/",
+      "api": "",
+      "access": [
+        "web"
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "license": "Discovery only; license per source",
+      "citation": "Google. (2026). Google Dataset Search [Search engine]. https://datasetsearch.research.google.com/",
+      "update": "Continuous",
+      "best_for": [
+        "finding datasets",
+        "discovering repositories"
+      ],
+      "notes": "Use it to find the original host, then verify license and documentation there. Do not cite the search page as the data source.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Discovery only; cite original host.",
+      "requires_account": false,
+      "subscription": false,
+      "format_complexity": "low"
+    },
+    {
+      "id": "google_earth_engine",
+      "name": "Google Earth Engine",
+      "category": "Environment & climate",
+      "domains": [
+        "earth observation",
+        "environment",
+        "geospatial",
+        "climate"
+      ],
+      "mcm_types": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "coverage": "Petabyte-scale satellite imagery and geospatial datasets",
+      "url": "https://earthengine.google.com/",
+      "api": "https://developers.google.com/earth-engine",
+      "access": [
+        "web",
+        "api"
+      ],
+      "formats": [
+        "GeoTIFF",
+        "CSV",
+        "JSON"
+      ],
+      "license": "Google Earth Engine terms; dataset-specific licenses",
+      "citation": "Google Earth Engine. (2026). [Dataset title] [Data set]. https://earthengine.google.com/",
+      "update": "Continuous",
+      "best_for": [
+        "land cover change",
+        "vegetation indices",
+        "large-scale remote sensing"
+      ],
+      "notes": "Requires an account; check the underlying dataset's license and resolution.",
+      "last_verified": "2026-11-08",
+      "access_notes": "Google account; JavaScript/Python API.",
+      "requires_account": true,
+      "subscription": false,
+      "format_complexity": "high"
+    }
+  ]
+}

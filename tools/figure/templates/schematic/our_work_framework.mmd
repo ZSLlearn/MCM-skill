@@ -1,0 +1,46 @@
+%% MCM/ICM "Our Work" overall framework — edit labels/nodes to match the paper.
+%% Design: three columns (inputs/data -> models -> results/validation/decision),
+%% left-to-right evidence flow; solid = data/control, dashed = optional feedback.
+flowchart LR
+  classDef input fill:#56B4E9,stroke:#1F5F80,color:#111111,stroke-width:1px
+  classDef proposed fill:#0072B2,stroke:#00507D,color:#FFFFFF,stroke-width:1px
+  classDef baseline fill:#6B7280,stroke:#4B5563,color:#FFFFFF,stroke-width:1px
+  classDef comparison fill:#E69F00,stroke:#A06A00,color:#111111,stroke-width:1px
+  classDef result fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef validation fill:#009E73,stroke:#006B4D,color:#FFFFFF,stroke-width:1px
+  classDef decision fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef risk fill:#D55E00,stroke:#A33F00,color:#FFFFFF,stroke-width:1px
+
+  subgraph S1["Inputs and data preparation"]
+    N_PROB["Problem inputs<br/>and scope"]:::input
+    N_DATA["Data preparation<br/>cleaning and features"]:::proposed
+    N_PROB --> N_DATA
+  end
+
+  subgraph S2["Sub-problem models"]
+    N_Q1["Q1 model"]:::proposed
+    N_Q2["Q2 model"]:::proposed
+    N_Q3["Q3 model"]:::proposed
+  end
+
+  subgraph S3["Results, validation and decision"]
+    N_R1["Q1 results"]:::result
+    N_R2["Q2 results"]:::result
+    N_R3["Q3 results"]:::result
+    N_VAL["Validation<br/>error, sensitivity, stability"]:::validation
+    N_REC["Recommendation or<br/>special deliverable"]:::decision
+    N_R1 --> N_VAL
+    N_R2 --> N_VAL
+    N_R3 --> N_VAL
+    N_VAL --> N_REC
+  end
+
+  N_DATA --> N_Q1
+  N_DATA --> N_Q2
+  N_DATA --> N_Q3
+  N_Q1 --> N_R1
+  N_Q2 --> N_R2
+  N_Q3 --> N_R3
+
+  %% If Q1 output feeds Q2, add a dashed edge, for example:
+  %% N_Q1 -.->|"Q1 output"| N_Q2

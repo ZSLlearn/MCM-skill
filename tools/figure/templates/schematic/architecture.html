@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCM Our Work Architecture</title>
+<!--
+  High-density Our Work architecture template.
+
+  How to edit:
+  1. Replace the example nodes in A–E with your paper's real stages/models.
+  2. Keep the 5-container, 15–25-node structure; do not add decorative nodes.
+  3. Every node/edge must map to a section, equation, table or code output.
+  4. Render:
+       python "<SKILL_ROOT>/tools/figure/scripts/render_html.py" \
+         --input architecture.html --palette mcm \
+         --out "<PROJECT_ROOT>/figures/figure1_our_work" --formats pdf,png
+  5. Keep this .html as the source; final PDF/PNG is what goes into the paper.
+
+  Page size is 5.9 x 4.0 in (MCM text width). Increase to 6.5 x 4.5 in only
+  if the paper allows a full-width figure; never shrink text below 7.5 pt.
+-->
+<style>
+  @page { size: 5.9in 4.0in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 5.9in; height: 4.0in; background: #fff; }
+  body {
+    font-family: Arial, Helvetica, "DejaVu Sans", sans-serif;
+    color: var(--c-ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  :root {
+    --c-input: #56B4E9; --c-proposed: #0072B2; --c-result: #CC79A7;
+    --c-improvement: #009E73; --c-baseline: #6B7280; --c-risk: #D55E00;
+    --c-derived: #FDE68A; --c-ink: #111827;
+  }
+  .canvas { position: relative; width: 566px; height: 380px; overflow: hidden; }
+  .container { position: absolute; border: 1.2px dashed #9CA3AF; border-radius: 10px; background: var(--bg); }
+  .container > .title {
+    position: absolute; top: 0; left: 0; right: 0; height: 14px;
+    border-radius: 8px 8px 0 0; background: var(--hd);
+    font-size: 11px; line-height: 14px; font-weight: 700; text-align: center;
+    color: #111827; border-bottom: 1px solid rgba(0,0,0,.12);
+  }
+  .node {
+    position: absolute; border-radius: 5px; padding: 2px 4px;
+    text-align: center; font-size: 10px; line-height: 1.12;
+    border: 1px solid rgba(0,0,0,.28); overflow: hidden;
+  }
+  .node b { display: block; font-size: 10px; line-height: 1.08; font-weight: 700; }
+  .node span { display: block; font-size: 9.5px; line-height: 1.12; font-weight: 400; }
+  .input { background: var(--c-input); color: #111827; }
+  .proposed { background: var(--c-proposed); color: #fff; }
+  .result { background: var(--c-result); color: #fff; }
+  .improvement { background: var(--c-improvement); color: #fff; }
+  .baseline { background: var(--c-baseline); color: #fff; }
+  .risk { background: var(--c-risk); color: #fff; }
+  .derived { background: var(--c-derived); color: #111827; }
+  .neutral { background: #E5E7EB; color: #111827; }
+  .highlight { background: var(--c-result); color: #fff; }
+  .focus { position: absolute; border: 2.2px solid #B91C1C; border-radius: 50%; }
+  .legend {
+    position: absolute; left: 6px; top: 326px; width: 554px; height: 46px;
+    border-top: 1px solid #D1D5DB; padding-top: 4px; font-size: 9.5px; color: #374151;
+  }
+  .legend .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+    margin: 0 3px 0 8px; vertical-align: -1px; }
+  .legend .first { margin-left: 0; }
+  svg { position: absolute; inset: 0; width: 566px; height: 380px; }
+  .rednote { font-size: 9.5px; fill: #B91C1C; font-weight: 700; }
+</style>
+</head>
+<body data-palette="mcm">
+<div class="canvas">
+
+  <!-- A. Inputs, data and scope -->
+  <div class="container" style="left:6px; top:8px; width:554px; height:66px; --bg:#F8FAFC; --hd:#E5E7EB;">
+    <div class="title">A. Inputs, Data and Scope</div>
+    <div class="node input" style="left:12px; top:30px; width:70px; height:34px;"><b>Inputs</b><span>data, limits</span></div>
+    <div class="node proposed" style="left:90px; top:30px; width:74px; height:30px;"><b>Cleaning</b><span>missing / units</span></div>
+    <div class="node derived" style="left:172px; top:24px; width:184px; height:40px;"><b>Features and indicators</b><span>X1 … Xk, units, definitions</span></div>
+    <div class="node neutral" style="left:364px; top:30px; width:84px; height:30px;"><b>State vector</b><span>model input</span></div>
+    <div class="node baseline" style="left:456px; top:30px; width:96px; height:30px;"><b>Assumptions</b><span>scope / limits</span></div>
+  </div>
+
+  <!-- B. Q1 model -->
+  <div class="container" style="left:6px; top:82px; width:274px; height:126px; --bg:#F0F9FF; --hd:#DBEAFE;">
+    <div class="title">B. Q1 Model (Mechanism / Dynamics)</div>
+    <div class="node input" style="left:14px; top:100px; width:72px; height:34px;"><b>Inputs</b><span>data</span></div>
+    <div class="node input" style="left:14px; top:136px; width:72px; height:30px;"><b>Assumptions</b><span>model scope</span></div>
+    <div class="node proposed" style="left:112px; top:128px; width:74px; height:48px;"><b>Model core</b><span>state / equations<br>y = f(x; θ)</span></div>
+    <div class="node derived" style="left:204px; top:100px; width:70px; height:34px;"><b>Parameters</b><span>θ</span></div>
+    <div class="node result" style="left:204px; top:138px; width:70px; height:34px;"><b>Q1 output</b><span>ŷ / state</span></div>
+    <div class="node improvement" style="left:204px; top:174px; width:70px; height:22px;"><b>Residuals</b></div>
+  </div>
+
+  <!-- C. Q2 model -->
+  <div class="container" style="left:288px; top:82px; width:272px; height:126px; --bg:#F0FDF4; --hd:#DCFCE7;">
+    <div class="title">C. Q2 Model (Simulation / Optimization)</div>
+    <div class="node input" style="left:296px; top:100px; width:70px; height:34px;"><b>Scenarios</b><span>settings</span></div>
+    <div class="node proposed" style="left:296px; top:136px; width:70px; height:30px;"><b>Simulator</b><span>algorithm</span></div>
+    <div class="node derived" style="left:376px; top:100px; width:70px; height:34px;"><b>Decision</b><span>vars</span></div>
+    <div class="node proposed" style="left:376px; top:136px; width:70px; height:34px;"><b>Optimizer</b><span>objective</span></div>
+    <div class="node result" style="left:456px; top:100px; width:70px; height:30px;"><b>Q2 output</b><span>best strategy</span></div>
+    <div class="node neutral" style="left:456px; top:138px; width:70px; height:30px;"><b>Uncertainty</b><span>CI / seeds</span></div>
+    <div class="node improvement" style="left:456px; top:174px; width:70px; height:22px;"><b>Robustness</b></div>
+  </div>
+
+  <!-- D. Q3 / classification -->
+  <div class="container" style="left:6px; top:216px; width:274px; height:102px; --bg:#FFFBEB; --hd:#FEF3C7;">
+    <div class="title">D. Q3 Model (Classification / Evaluation)</div>
+    <div class="node result" style="left:14px; top:236px; width:74px; height:28px;"><b>Q1/Q2</b><span>features</span></div>
+    <div class="node proposed" style="left:98px; top:236px; width:62px; height:26px;"><b>Classifier</b><span>model / rule</span></div>
+    <div class="node derived" style="left:170px; top:236px; width:72px; height:28px;"><b>Labels</b><span>score</span></div>
+    <div class="node neutral" style="left:14px; top:272px; width:74px; height:26px;"><b>Attributes</b><span>X1 … Xk</span></div>
+    <div class="node proposed" style="left:98px; top:272px; width:62px; height:26px;"><b>Evaluator</b><span>metrics</span></div>
+    <div class="node result" style="left:170px; top:272px; width:72px; height:28px;"><b>Q3 output</b><span>class</span></div>
+    <div class="node improvement" style="left:170px; top:302px; width:72px; height:16px;"><b>Sensitivity</b></div>
+  </div>
+
+  <!-- E. Validation and decision -->
+  <div class="container" style="left:288px; top:216px; width:272px; height:102px; --bg:#FDF2F8; --hd:#FCE7F3;">
+    <div class="title">E. Validation, Results and Decision</div>
+    <div class="node improvement" style="left:296px; top:236px; width:72px; height:30px;"><b>Error</b><span>RMSE</span></div>
+    <div class="node improvement" style="left:378px; top:236px; width:72px; height:30px;"><b>Sensitivity</b><span>± shifts</span></div>
+    <div class="node derived" style="left:460px; top:236px; width:66px; height:30px;"><b>Stability</b><span>seeds</span></div>
+    <div class="node baseline" style="left:296px; top:272px; width:72px; height:28px;"><b>Limitations</b><span>data</span></div>
+    <div class="node result" style="left:378px; top:272px; width:76px; height:28px;"><b>Decision</b><span>action</span></div>
+    <div class="node risk" style="left:460px; top:272px; width:66px; height:28px;"><b>Recalibrate</b><span>if shift</span></div>
+    <div class="node highlight" style="left:378px; top:302px; width:72px; height:16px; background:var(--c-result);color:#fff;"><b>Final result</b></div>
+  </div>
+
+  <div class="legend">
+    <span class="sw first" style="background:var(--c-input)"></span>Input
+    <span class="sw" style="background:var(--c-proposed)"></span>Model
+    <span class="sw" style="background:var(--c-result)"></span>Result
+    <span class="sw" style="background:var(--c-improvement)"></span>Validation / gain
+    <span class="sw" style="background:var(--c-risk)"></span>Risk / feedback
+    <span class="sw" style="background:var(--c-baseline)"></span>Assumption / limitation
+    <span class="sw" style="background:var(--c-derived)"></span>Derived quantity
+    &nbsp;&nbsp;<span style="color:#B91C1C;font-weight:700;">Red dashed: feedback / recalibration</span>
+  </div>
+
+  <svg viewBox="0 0 566 380" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#222"/></marker>
+      <marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#B91C1C"/></marker>
+    </defs>
+    <line x1="82" y1="45" x2="90" y2="45" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="164" y1="45" x2="172" y2="45" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="356" y1="45" x2="364" y2="45" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 20 74 V 78 H 2 V 112 H 10" fill="none" stroke="#222" stroke-width="1.1" marker-end="url(#a)"/>
+    <path d="M 530 74 V 78 H 564 V 112 H 560" fill="none" stroke="#222" stroke-width="1.1" marker-end="url(#a)"/>
+
+    <!-- B -->
+    <path d="M 86 115 H 104 V 145 H 112" fill="none" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 86 151 H 104 V 158 H 112" fill="none" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 186 140 H 196 V 115 H 204" fill="none" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 186 152 H 204" fill="none" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 239 168 V 174" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+
+    <!-- C -->
+    <line x1="366" y1="115" x2="376" y2="115" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="366" y1="151" x2="376" y2="151" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 411 130 V 136" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="446" y1="151" x2="456" y2="151" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 446 115 H 456" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 491 166 V 174" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+
+    <!-- cross rows -->
+    <path d="M 20 208 V 212 H 2 V 250 H 14" fill="none" stroke="#222" stroke-width="1.1" marker-end="url(#a)"/>
+    <path d="M 526 208 V 212 H 282 V 250 H 296" fill="none" stroke="#222" stroke-width="1.1" marker-end="url(#a)"/>
+
+    <!-- D -->
+    <line x1="88" y1="249" x2="98" y2="249" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="160" y1="249" x2="170" y2="249" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="88" y1="285" x2="98" y2="285" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="160" y1="285" x2="170" y2="285" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 206 262 V 272" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 206 298 V 302" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+
+    <!-- E -->
+    <line x1="368" y1="249" x2="378" y2="249" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="450" y1="249" x2="460" y2="249" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="332" y1="262" x2="332" y2="272" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="368" y1="285" x2="378" y2="285" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <line x1="450" y1="285" x2="460" y2="285" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+
+    <!-- D -> E -->
+    <path d="M 242 249 H 296" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+    <path d="M 242 285 H 296" stroke="#222" stroke-width="1" marker-end="url(#a)"/>
+
+    <!-- feedback -->
+    <path d="M 526 272 H 562 V 64 H 360" fill="none" stroke="#B91C1C" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  </svg>
+
+</div>
+<script>
+  // Nodes are authored in canvas coordinates but nested in containers for readability.
+  // Lift them to the canvas so absolute left/top match the SVG arrows.
+  document.querySelectorAll('.container .node, .container .focus').forEach(el => {
+    document.querySelector('.canvas').appendChild(el);
+  });
+</script>
+</body>
+</html>

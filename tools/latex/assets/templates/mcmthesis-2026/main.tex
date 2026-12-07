@@ -1,0 +1,89 @@
+%% MCM/ICM fill-in skeleton based on the 2026 MCM_Latex2026 (mcmthesis v6.3.3) template.
+%% Start here when using `latex_paper.py init --template mcmthesis-2026`.
+%% For an automated paper.md conversion, use:
+%%   python md_to_latex.py convert <PROJECT_ROOT> --control <id> --problem "MCM A" --template mcmthesis
+\documentclass{mcmthesis}
+
+% tstyle: colour and weight of the problem / team number on the summary sheet.
+\mcmsetup{tstyle = \color{red}\bfseries,
+          tcn = LATEX_TEMPLATE_TEAM,
+          problem = LATEX_TEMPLATE_PROBLEM,
+          sheet = true, titleinsheet = true, keywordsinsheet = true,
+          titlepage = false, abstract = true}
+
+% The demo offers times / newtxtext / palatino / txfonts; txfonts is the template default.
+\usepackage{txfonts}
+
+\usepackage{caption}
+\captionsetup[figure]{font=small}
+\captionsetup[table]{font=small}
+
+\usepackage{indentfirst}
+\usepackage{esint}
+\usepackage{subcaption}
+\usepackage{floatrow}
+\usepackage{float}
+\floatstyle{plaintop}
+\restylefloat{table}
+
+\usepackage{xcolor}
+\usepackage{tabularray}
+
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.15em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.25em}
+
+% Keep the class's own `main` page style (Team # + Page X of Y).
+\setlength{\headheight}{14pt}
+\addtolength{\topmargin}{-1.6pt}
+\setcounter{tocdepth}{2}
+
+\title{LATEX_TEMPLATE_TITLE}
+\date{}
+
+\begin{document}
+
+% Summary Sheet: the class captures `abstract` and `keywords` and prints them on page 1
+% when \maketitle -> \makesheet runs. Keep this block before \maketitle.
+\begin{abstract}
+LATEX_TEMPLATE_ABSTRACT
+\begin{keywords}
+LATEX_TEMPLATE_KEYWORDS
+\end{keywords}
+\end{abstract}
+
+\maketitle
+\pagestyle{main}
+\tableofcontents
+\newpage
+
+\section{Introduction}
+LATEX_TEMPLATE_BODY
+
+\section{Assumptions and Justifications}
+LATEX_TEMPLATE_BODY
+
+\section{Notation}
+LATEX_TEMPLATE_BODY
+
+\section{Model Development}
+LATEX_TEMPLATE_BODY
+
+\section{Results and Analysis}
+LATEX_TEMPLATE_BODY
+
+\section{Sensitivity and Robustness Analysis}
+LATEX_TEMPLATE_BODY
+
+\section{Model Evaluation}
+LATEX_TEMPLATE_BODY
+
+\section*{References}
+\begin{enumerate}
+\item LATEX_TEMPLATE_REFERENCE
+\end{enumerate}
+
+% Required by the class header (`Page X of \pageref{LastPage}`).
+\label{LastPage}
+
+\end{document}

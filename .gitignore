@@ -1,0 +1,47 @@
+# 输出测试文件
+输出测试.md
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+.Rproj.user/
+.Rhistory
+.RData
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 第三方 skill 参考（开发参考用，不入库、不安装）
+_参考skill/
+
+# 开发素材（82 篇原始 PDF 等，不入库、不随分发包）
+参考论文/
+
+# 开发过程记录（含本机路径与临时冒烟目录）
+.workbuddy/
+
+# 绘图模板在仓库内直接渲染的产物与 matplotlib 缓存
+assets/figure-templates/scripts/outputs/
+.mplconfig/
+
+# assets/ 示例代码在仓库根目录跑出来的图（算法演示产物，不入库）
+/*.png
+/*.pdf
+/*.svg
+/*.docx
+
+# LaTeX 编译中间产物（若在仓库内直接编译）
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.log
+build/

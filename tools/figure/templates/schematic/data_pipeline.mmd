@@ -1,0 +1,17 @@
+%% Data preparation pipeline. Edit steps and parameter notes to match the paper.
+flowchart LR
+  classDef input fill:#56B4E9,stroke:#1F5F80,color:#111111,stroke-width:1px
+  classDef proposed fill:#0072B2,stroke:#00507D,color:#FFFFFF,stroke-width:1px
+  classDef result fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef risk fill:#D55E00,stroke:#A33F00,color:#FFFFFF,stroke-width:1px
+
+  N_RAW["Raw data"]:::input
+  N_CLEAN["Cleaning<br/>missing and outlier rules"]:::proposed
+  N_ALIGN["Unit and<br/>time/space alignment"]:::proposed
+  N_FEAT["Feature and<br/>index construction"]:::proposed
+  N_INPUT["Model input"]:::result
+
+  N_RAW -->|"records"| N_CLEAN
+  N_CLEAN -->|"n before to n after"| N_ALIGN
+  N_ALIGN --> N_FEAT
+  N_FEAT -->|"features"| N_INPUT

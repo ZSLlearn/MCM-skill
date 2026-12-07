@@ -1,0 +1,1569 @@
+FILE: 2022_A_2200289.pdf
+YEAR: 2022
+LETTER: A
+CTRL: 2200289
+PAGES: 25
+TEXT:
+Problem Chosen
+A
+2022
+MCM/ICM
+Summary Sheet
+Team Control Number
+2200289
+Game Theory in Cycling
+Summary
+The rider’s strategy has a huge impact on the outcome of the race. In this article, we
+analyze the physiological and dynamic model of the rider’s power output, on the basis of which
+we obtain the optimal power output strategy over the entire course using Simulated Annealing
+Algorithm. We then conduct sensitivity analysis of possible inﬂuential factors. We extend our
+model to Team time trial.
+In Model 1, we establish a model describing the rider’s power limit and physical strength
+based on physiology. By ﬁtting the data in the literature, we obtain the quantitative parameters
+of rider’s physical ability. Then a model describing the relation between power output and
+duration is established and utilized to give power proﬁles of three diﬀerent types of riders.
+In model 2, the courses are divided into 1164 sections. We ﬁrst conduct analysis of power
+output, dynamic model and weather condition to quantitatively solve for energy and speed
+variation and time for each section of the course. We use Simulated Annealing Algorithm to
+optimize the power distribution over the course with the optimization objective of reducing the
+total race time. We then apply the model to two realistic courses and one self-designed course
+and give the optimal power distributions accordingly. All the results are properly explained.
+In sensitivity analysis, we ﬁrst examine the inﬂuence of wind speed and wind direction
+on results in Model 2 by changing the two parameters in two diﬀerent types of courses. And
+we ﬁnd that the closer the course gets to the circle ,the less sensitive our model is to weather
+conditions.
+When analyzing the sensitivity of the optimized results of the model to the deviations of
+cyclists’ power distribution, We ﬁnd that the total time is positively correlated with the variance
+of disturbance and is fairly sensitive to it. Then we conduct sensitivity analysis on each road
+section in turn to determine which road sections are the key parts and inversely solve for the
+possible range of expected split times at key parts.
+In the Extension part, we ﬁrst study the simpliﬁed situation to consider the team as a whole.
+We establish a model to describe the aerodynamic drag on each rider in all permutations. We
+then study the complex model that applies the strategy of sacriﬁcing two wind breakers at certain
+point. Based on Model 2, we change the objective function and add the dropping point as a
+decision variable to extend our model to TTT.
+Finally, we give a racing guidance for a certain course to introduce our model and demon-
+strate how to use it.
+Keywords: Physiology; Dynamics; Simulated Annealing Algorithm;
+
+=====ITEM=====
+
+FILE: 2022_A_2209466.pdf
+YEAR: 2022
+LETTER: A
+CTRL: 2209466
+PAGES: 25
+TEXT:
+Optimal Power Distribution of a Cyclist 
+Bicycle road races have always been popular and competitive. For the cyclists, it is of 
+vital importance to distribute the power properly on the course. In order to help riders distribute 
+their limited energy reasonably, we established a model to simulate the rider's power output to 
+find the optimal distribution of their power. 
+Firstly, we established a Fatigue Physiological Model to characterize riders' power curve, 
+which describes a rider's average power output as a function of sustained output time. From the 
+perspective of aerobic respiration and anaerobic respiration, we fully consider the limitation of 
+energy and the process of energy recovery, and establish Aerobic and Anaerobic Energy Fa-
+tigue Model. We fit the model to the obtained data using the ordinary least squares to verify 
+the validity of the model, considering different types and genders of the riders. The power 
+curves of different riders are provided , and the relationship between their features and model 
+parameters was also explored. The specific results are shown in Figure 6 and its analysis. 
+Secondly, we establish an Optimal Individual Power Distribution Model to provide an 
+optimal power allocation strategy, which describes the relationship between the power applied 
+by the rider and the position on the track. A Single Objective Programming model is estab-
+lished, using the race time as the optimization objective, the rider state and track conditions as 
+constraints, and the power applied by the rider as the decision variable. A resistance model is 
+built to describe resistance and a track undulation and turn model  are used to describe the 
+track conditions. Based on above model and rider's power curve, we use dynamic program-
+ming to obtain the optimal power distribution strategy and corresponding shortest time. The 
+effect of track conditions and rider status on rider power distribution was also investigated. 
+Distribution diagrams of power output and discussions will be shown in Section 5.4. 
+Thirdly, we performed a sensitivity analysis for weather conditions, including wind direc-
+tion and wind speed. The previous resistance model was improved to wind resistance model. 
+In 24 environments with eight directions of wind and three levels of wind speed, the shortest 
+game time was calculated, as shown in Figure 13. Completion time has changed greatly, reach-
+ing a maximum of 16%, so the results are considered sensitive to weather conditions. 
+Fourthly, we performed a sensitivity analysis of rider deviations from the power distribu-
+tion strategy. We use MATLAB to randomly make change on optimal power distribution strat-
+egy, using the mean absolute value of the deviation between the rider's actual power output and 
+the optimal power at each position as a measure of the degree of deviation. The relationship 
+between completion time and degree of deviation is shown in Table 4. Completion time did not 
+increase by 10% until the average deviation change reached 5%. Therefore, we believe that the 
+model results are insensitive to rider deviation from target power. For a near-optimal time, the 
+time reference ranges for each position of the track are shown in Table 5. 
+Finally, we consider the features of team time t rial and generalize the individual game 
+model to the Team Strategy Decision Model. We consider the effect of blocking wind among 
+team members, modify the wind resistance model, and propose the draft strategy and drop 
+strategy. In addition, we also provide a guidance for individual time trial. 
+ 
+ 
+Keywords: Individual Time Trial, Power Curve, Optimal Power Distribution, Dynamic Pro-
+gramming 
+ 
+Problem Chosen 
+A 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2209466 
+
+=====ITEM=====
+
+FILE: 2022_B_2228168.pdf
+YEAR: 2022
+LETTER: B
+CTRL: 2228168
+PAGES: 25
+TEXT:
+Problem Chosen 
+B 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2228168 
+ 
+ 
+A Two-Stage Water Resource Optimal Operation  Model 
+Based on Genetic Algorithm 
+Abstract 
+In 2021, the Western United States experienced unprecedented dry weather that 
+caused local reservoir levels to drop to record lows. Our team use operational research, 
+mathematics, finance, computer science and other knowledge to build a mathematical 
+model, providing a variety of practical solutions for reservoir water resource scheduling. 
+Firstly, we draw and fit the elevation and storage linear function of Lake Powell 
+and Lake Mead in recent ten years.  The linear programming model of total 
+transportation cost minimization is established and solved by matlab linear 
+programming solver. The amount of water extracted from Lake Powell and Lake Mead 
+is 858333 acre-feet and 391666 acre -feet respectively. When there is no rainfall data, 
+the solution is based on the objective of minimum transportation cost, and it is obtained 
+that after 23 months, water resources will not be enough to meet the water demand of 
+each state. At least 1051875.051 acre -ft is required for the 24th month. After that, the 
+monthly external water supply amount for the two reservoirs is 1,118,780.48 acre-ft. 
+Secondly, we analyze the competing interests of agriculture, industry, residential  
+water usage and electricity production; construct a two-stage programming model. The 
+lower-level stage model solves the assignment of the total water intake and total power 
+generation of the two dams, and the enhanced elite reservation genetic algorithm is used 
+to get the optimal solution and the maximum value into the single-objective differential 
+evolution algorithm for deeper optimization . The results of production value is 
+$412,208,7017, and the total water consumption is 49,52007 acre-feet, with more water 
+extracted from Lake Powell. 
+Thirdly, When there is not enough water to meet all water and electricity needs, 
+we establish a nonlinear programming model under the premise of meeting the 
+minimum demand ,to minimize the excess power generation and water discharge, so as 
+to cope with the state of drough t and water shortage for as long as possible.  Genetic 
+algorithm is used to solve the water and energy demand distribution of the system. The 
+water extracted from Lake Powell and Lake Mead in a month is 1946626.71  acre-feet 
+and 4040078.68 acre-feet, Glen Canyon Dam and Hoover Dam output 30037.82 acre-
+feet and 110848.56 acre-feet downstream respectively. 
+Fourthly, As drought intensifies, demand for electricity declines . If the degree of 
+drought is too high, the total electricity demand will not be satisfied . With the 
+development of new energy technology, the demand for hydroelectric power is 
+decreasing. When the water demand is unchanged and the electricity demand decreases 
+by 25%, 50% and 75% respectively, the calculation shows that the water demand for 
+reservoirs in each state is much higher than the electricity demand. When water saving 
+and electricity saving measures are adopted and the respective demand decreases by 
+more than 75%, the water consumption of users can be satisfied. 
+Finally, We submit an article for Drought and Thirst magazine based on the above 
+process. 
+
+
+=====ITEM=====
+
+FILE: 2022_B_2202748.pdf
+YEAR: 2022
+LETTER: B
+CTRL: 2202748
+PAGES: 25
+TEXT:
+Problem Chosen 
+B
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2202748
+Salvation in an Age of Water Scarcity 
+As drought worsens in the western United States, the Colorado River, the lifeline of the 
+Southwest, is in dire straits. In the Colorado River basin, it is important to allocate water wisely. 
+This paper aims at measuring competing interests of different users in different states and 
+making a water and hydroelectric power allocation plan suitable for different environmental 
+conditions. 
+Two models are mainly established: Model I: Water and Electricity Transportation Model； 
+Model II: Coordinated Development of Multi-objective Programming Model. 
+Before all the models are established, we analyze the reservoirs of the Glen Canyon dam 
+and Hoover dam, get the relationship between water height in the reservoir and the volu me of 
+water in the reservoirs. 
+For Model I : In order to reasonably allocation water and electricity, we set up a 
+Transportation Model of water and electricity. The objective function is the minimum supply 
+of water from the two dams. The constraint conditio ns are mainly the constraint of minimum 
+generating water level on supply and the constraint of demand on supply. 
+By analyzing the geographical position and topography of five states , the Glen Canyon dam 
+and Hoover dam, we get the relationship between water  flow direction and water resource 
+transfer between the two dams, which reflects the water supply situation. After analyzing the loss 
+of water and electricity during transportation, the final constraint conditions are obtained. Then, 
+we designed the Maintenance Time Calculation Algorithm  to solve the longest time to maintain 
+the demand without the addition of additional water. Finally, we assign the initial water level of 
+Lake Powell and Lake Mead to the numerical result Section 5.4. 
+For Model II: This Model is a further extension of Model I, which balances the competing 
+interests of industry, agriculture and residents in five states. The supply of water is reflected in 
+three aspects: Social effect , Economic effect  and Environmental effect . The supply of 
+electricity is reflected in Social effect and Economic effect. 
+When the situation of water shortage does not occur, we mainly consider the Economic 
+effect of industrial, agricultural and residential use objects in five states. When water shortage 
+occurs, we c ombine three effects to carry out multi -objective planning. See Section 6.3 for the 
+results. 
+Additionally, we have taken into account the rights and interests of Mexico and propose an 
+allocation plan for Mexico under the condition of different water resources remaining. 
+Finally, sensitivity analysis includes the influences of the changes over time in the demand 
+for water and electricity of three types of objects (industr y, agriculture and residents), the 
+development of renewable energy technology and water and electricity conservation measures. 
+Keywords: Transportation Model; Multi-objective Programming; Distribution and tradeoff 
+
+=====ITEM=====
+
+FILE: 2022_C_2218931.pdf
+YEAR: 2022
+LETTER: C
+CTRL: 2218931
+PAGES: 25
+TEXT:
+Problem Chosen
+C
+2022
+MCM/ICM
+Summary Sheet
+Team Control Number
+2218931
+Finding the Best Strategy with Quantitative Models
+Summary
+Market traders seek to maximize returns through frequent buying and selling activities. However,
+ﬁnancial markets are complex and volatile, and it is not easy to achieve their goals by relying only
+on experience to determine trading strategies. Quantitative trading methods make the path to return
+precise and reliable by building a reasonable model.
+We constructed model I: LM-BP Neural Network Model and model II: Recurrent Decision
+Model. The two models are closely linked and constitute the ﬁnal Quantitative Trading Decision
+Model, which is used to help traders determine the best decisions for a portfolio consisting of cash,
+gold, and bitcoin.
+For model I: We use the Levenberg-Marquardt algorithm based on numerical optimization
+to improve the traditional BP neural network. The model uses valid historical price data for seven
+days to make long-term and short-term price forecasts. Subject to trading rules, the long-term
+forecast for gold is ﬁve days after the day; the long-term forecast for Bitcoin is seven days after the
+day. Both short-term forecasts are for the next day. We tested the model with historical price data,
+and its R2 exceeded 0.99, and the predictions worked well.
+For model II: The core idea of the circular decision model is to execute a "buy low, sell high"
+strategy based on the future price trend of an investment product. It consists of four stages: "Stand
+by", buy, hold and sell. No decisions are made for the ﬁrst ten days to accumulate historical price
+data; buy them if there is an uptrend in the short or long term and reach a threshold. Threshold
+settings are related to transaction costs and expected returns. The short-term and long-term
+thresholds are 2% and 3% for gold and 3.5% and 4.5% for Bitcoin. We use the Sharpe ratio
+to measure the riskiness of a portfolio and use it to determine the purchase share of each product
+in the portfolio. Sell them if both short-term and long-term forecast price declines. Account funds
+should be updated after each transaction is completed.
+We can draw the following conclusions after model solving, model checking, and sensitivity
+analysis. We input historical price data into quantitative investment decision-making models for
+simulated trading for problem one. The initial capital is $1,000, and after a ﬁve-year trading period,
+the asset value is $270,836 . For problem two, the evidence that we make the best decisions is that
+the model’s parameters have been optimized; the investment returns are also higher than simple
+long-term trading, short-term trading, and some high-performance investment companies. For
+problem three,we ﬁnd that both the trading strategy and the trading results are susceptible to the
+Bitcoin commission payment ratio change and less sensitive to the gold commission payment ratio
+change.
+Finally, we wrote a memo for the trader with our models, strategies, and results. Moreover, the
+advantages and disadvantages of the model are analyzed.
+Keywords: LM-BP long and short term forecast circular decision quantitative investment
+
+=====ITEM=====
+
+FILE: 2022_C_2224507.pdf
+YEAR: 2022
+LETTER: C
+CTRL: 2224507
+PAGES: 25
+TEXT:
+ Trading strategies based on voting systems 
+Summary 
+In order to better maximize investment returns, traders are always looking to study histor-
+ical price movements in order to develop effective trading strategies. In this paper, we introduce 
+classical factors of stock investment based on the historical prices of bitcoin and gold, and use 
+a mathematical optimization model to calculate the optimal parameters of the factors, and sub-
+sequently form a portfolio investment strategy by composing the factors into a voting system 
+on this basis. An improved investment strategy based on forecasting and risk control i s then 
+proposed. Finally, the optimality of the scenarios is analyzed and the extent to which transac-
+tion costs affect the assets and strategies is investigated. 
+We screened MACD, KDJ and other closing price based stock buying and selling decision 
+factors. Firstly, aiming at the maximum return on investment, a mathematical programming 
+model for solving the optimal parameters of a decision factor is constructed by using the data 
+of the first year, and these optimal parameters are calculated by MATLAB. On this basis, the 
+relationship between investment efficiency and these parameters is studied under a single in-
+vestment strategy composed of one decision-making factor. The results found that: in bitcoin, 
+MACD and WR factors have significantly better returns than KDJ and BOLL indicators under 
+the optimal parameters of a single investment strategy ; in gold, MACD and WR factors have 
+significantly better  returns than KDJ and BOLL indicators under the optimal investment. 
+Therefore, we selected six factors with better performance, such as DMA, RSI and MACD, to 
+constitute the voting mechanism for investment decision to determine whether to trigger trans-
+actions. And used the Mean-Variance model to determine the proportion of positions when 
+holding two investment products at the same time , thus constituting a portfolio investment 
+strategy. Through the strategy we found that the initial investment capital of $1,000 for 5 years 
+ended up with $125,716.87 in assets and an average annualized return of 162.53%. 
+Subsequently, to improve the accuracy of triggered trades, we use LSTM model to predict 
+the price, and use predictive values in the calculation of investment factors. We also incorporate 
+the risk control scheme of forced stop loss into the improved investment strategy. By improv-
+ing we found that the initial investment capital of $1 ,000 for 5 years ended up  with assets of 
+$190,635.58 with an average annualized return of 185.49% which is 14% higher than before. 
+We also analyze the optimality of the scheme and find that effective factors can improve 
+the return on investment by analyzing the scientific nature o f the factors , the calculation of 
+optimal parameters, and the high return on investment perspectives. In addition to this using a 
+mathematical planning model assuming God's perspective to arrive at its optimal solution and 
+asset return, we find that the ma ximum asset in God's perspective is $1 4,362,722,337.67 and 
+the maximum return generated by our constructed model is only 0.0013% of it . But it is still 
+far better than internationally renowned investment companies. 
+To better understand the impact of transaction costs on a single factor or investment strat-
+egy, we investigate the change in returns and number of trades for a single factor and invest-
+ment strategy, respectively, when transaction costs change. It is found that an increase in each 
+transaction costs in a single factor leads to a decrease in assets , some factors have a large de-
+crease in the number of transactions with an increase in each transaction costs, and some factors 
+have a slow and stable decrease in the number of transactions. Under the portfolio investment 
+strategy we find that an increase in e ach transaction costs leads to a decrease in assets , and 
+although the number of transactions decreases, it is more stable overall. This indicates that our 
+strategy is more stable overall and has a better advantage compared to a single indicator. 
+ 
+Keywords: Mathematical optimization model; LSTM model; V oting System
+Problem Chosen 
+C 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2224507 
+
+=====ITEM=====
+
+FILE: 2022_D_2218897.pdf
+YEAR: 2022
+LETTER: D
+CTRL: 2218897
+PAGES: 23
+TEXT:
+Problem Chosen
+D
+2022
+ICM
+Summary Sheet
+Team Control Number
+2218897
+Towards the Evaluation and Analysis of the D&A System
+from an Innovative Perspective
+Summary
+The concept of big data has gained more and more attention these years with the
+development of information technology. Data can be friends if we treat it well. In the
+era of data science, it is turning point determining companies to take the lead or be an
+underdog. This paper focuses on the measurement and also the improvement of the
+D&A system of the International Cargo Movement cooperation.
+In Requirement 1, we ﬁrst deﬁne several sub-indicators respectively for people,
+technology and process indicator for measuring the maturity level of the D&A system
+from a thorough and comprehensive perspective. In terms of people, we measure the
+talent of D&A system . Each indicator is quantiﬁed by an expression or a method
+we provide. Then, we utilize mapping function to transform each indicator into a
+intuitive maturity score. Finally, we measure the maturity quantitatively by multi-
+layer fuzzy comprehensive evaluation , where we use analytic hierarchy process to
+determine weights of indicators.
+In Requirement 2, we construct an indicator relation network to demonstrate the
+connection among people, technology, and process, and we use Pagerank algorithm
+to determine signiﬁcant indicator in the network as the crucial point which should
+be paid more attention for improvement. Furthermore, we give suggestions for op-
+timization respectively in terms of people, technology, and process. Suggestions are
+provided according each sub-indicator, and are aimed at improving the maturity in
+each sub-indicator.
+In Requirement 3, in order to propose effectiveness measuring protocols, we pri-
+marily establish two models. We ﬁrst construct an M/M∞ data transmission queueing
+system based on queueing theory, where data input ﬂow is regarded as a Poisson
+process. According to the data transmission queueing system model, the stationary
+distribution of data volume, and the relation between it and the data input rate as
+well as data processing rate of the D&A system are obtained. Besides, we construct
+a data network model where we use the network average degree and the network
+diameter to measure the data cascade. Eventually, we suggest protocols including ﬁve
+rules to evaluate the effectiveness, regarding the data processing rate, capacity, data
+cascade level and cascade speed of the D&A system.
+In Requirement 4, we ﬁrst apply our maturity evaluation model in Requirement 1
+to a data set generated randomly. Besides, we extend our model to be more general
+which can be applied to different companies′ D&A system. Besides, we estimate how
+costumers use the maturity metrics beneﬁt the ICM Corporation by the replicator dy-
+namic equation. Additionally, we give some advice to help the ICM Corporation for
+the higher beneﬁt from the metrics.
+Finally, we analyze the strengths and weaknesses of the model from different as-
+pects. We also write an one-page letter for customers to outline our model and boost
+their conﬁdence in the D&A system of ICM corporation.
+
+=====ITEM=====
+
+FILE: 2022_D_2208928.pdf
+YEAR: 2022
+LETTER: D
+CTRL: 2208928
+PAGES: 22
+TEXT:
+Problem Chosen
+D
+2022
+MCM/ICM
+Summary Sheet
+Team Control Number
+2208928
+A Maturity Evaluation Model of D&A Systems
+Summary
+Data and analytics(D&A) systems, with which corporations utilize to manage data and analytics,
+are of great signiﬁcance in this era of big data. The more mature a D&A system is, the more beneﬁt
+a corporation can obtain from its database, and the more commercial advantages a company can gain.
+Thus, the maturity of a D&A system reﬂecting to what extent data is managed and taken advantage of,
+is worthy of attention. Aware of this, we establish a set of assessment and optimization models to assist
+not only Intercontinental Cargo Moving(ICM) Corporation, but also corporations in various industries
+with determination and improvement of the maturity level of their D&A systems.
+To begin with, we establish the DAS Accessment Model to evaluate the maturity level of a D&A
+system. We investigate into three components of a D&A system, which are people, technology and
+process, and come up with 12 key performance indicators(KPIs) that are strictly quantiﬁed. T wo
+methods to calculate the score of a D&A system are adopted thereafter. The ﬁrst one is the Fuzzy
+Sythetic Evaluation Model. The second one is the EWM-AHP Method, which is an integrated process of
+weight calculation by the Entrophy Weight Method(EWM) and the Analytic Hierarchy Process(AHP).
+Further, we integrate two scores to obtain the ﬁnal score of the system, and decide in which level this
+D&A system locates according to the Capability Maturity Model.
+Next, the Vector Optimization Model is established in order to upgrade the level of maturity of a
+D&A system. A maturity vector with coordinates being the very scores of three components of a D&A
+system is placed in a three-dimensional coordinate system to reﬂect the current maturity, while the
+target maturity level is represented as a parameterized surface. By choosing an optimization vector such
+that the vector sum of these two vectors reaches the surface, the process of optimization is visualized.
+Then, concrete proposals to optimize the system are put forward accordingly. Meanwhile, detailed
+procedures for ICM Corporation on how to measure the eﬀectiveness of their D&A system are shown
+in ﬂow charts.
+Finally, we set up the Scale-Demand method so as to analyse the inﬂuence of the scale on the
+importance of three components of a D&A system. Based on the concept of demand in economics, this
+method enables us to apply our DAS Assessment Model to seaport corporations of diﬀerent scale, as
+well as corporations in diﬀerent industries. Afterwards, beneﬁts of using the same assessment model
+between diﬀerent industries are discussed. In the end, we check the reliability of our model.
+Keywords: data and analytics(D&A) systems, maturity level, KPIs, Fuzzy Synthetic Evaluation Model,
+AHP-EWM Method, Vector Optimization Model, Scale-Demand method.
+
+=====ITEM=====
+
+FILE: 2022_E_2220714.pdf
+YEAR: 2022
+LETTER: E
+CTRL: 2220714
+PAGES: 25
+TEXT:
+ 
+Forests Need to be Harvested 
+Summary 
+As the lung of the earth, forest is the most powerful carbon sequestration player in 
+nature. An appropriate forest management is conducive to the realization of sequestra-
+tion potential. Therefore, we established the Tree -Products-Environment Carbon Se-
+questration (TPE) Model to calculate how much carbon the forests can save over a fixed 
+time, and proposed a set of forest management to maximize fixation efficiency. Then 
+considered ecological, economic, tourism and entertainment factors comprehensively, 
+established the Forest Management Evaluation ( MFE) Model to score every manage-
+ment, finally pick the best one. 
+Firstly, net primary productivity (NPP) was used to measure the carbon sequestra-
+tion level of forest, then the NPP calculation model evaluated by GLO-PEM help us to 
+calculate the carbon synthesized by photosynthesis. Our TPE model points out that part 
+of the carbon is stored in the living tree to activate the carbon cycle, another is fixed in 
+forest products and decomposed over time, others is released into the atmosphere or 
+environment because of the natural death of trees. On t his basis, we advance a “Rota-
+tion Regeneration” forest management, which prioritizes cutting the older trees, at the 
+same time, set a harvest cycle and cutting ratio, planting new seedlings while cutting 
+older trees. Then is applied to ChangBai forest, find that when the rotation period is 10 
+years and the cutting ratio is 20  %, which can be t he most effective plan, the carbon 
+sequestration in 100 years is as high as 3.57 × 1010 𝑔. 
+Secondly, considering the applicability to society, in addition to the ecological 
+value of carbon sequestration, in terms of economic and tourism worth, we propound 
+another two indicators of tourism experience and management cost. And give a scoring 
+system by the MFE model based on AHP. Further, we put forward a management strat-
+egy that balances the three indicators above. Based on the data of ChangBai forest, we 
+get a best strategy when the rotation cycle is 15 years and the cutting proportion is 40 %, 
+then take a sensitivity analysis. Applying the MFE model in different forests, we found 
+that with the change of main tree species, the influence of three indicators on manage-
+ment strategies will also change, by the way, the optimal strategy transit to the direction 
+of forest value maximization. For example, from Muchuan forest with ornamental for-
+est mainly to tropical dry deciduous forest with economic  forest in Jhumpa, India, the 
+best management will transit from long rotation cycle and low cutting proportion to a 
+short one and high one. 
+Finally, we contributed a magazine article to ICM about the necessity of harvesting 
+trees for forest management. 
+ 
+Keywords: AHP  NPP  the TPE model  the MFE model  harvesting strategy 
+  
+Problem Chosen 
+E 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2220714 
+
+=====ITEM=====
+
+FILE: 2022_E_2202838.pdf
+YEAR: 2022
+LETTER: E
+CTRL: 2202838
+PAGES: 25
+TEXT:
+Problem Chosen 
+E 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2202838 
+ 
+What a Forest Management Plan! 
+ 
+Summary 
+ 
+"Trees are unguilty. You destroy them. You are guilty!" Some argue that we should not cut 
+down trees at all to mitigate climate change, but in fact, proper logging is necessary and beneficial. 
+Through establishing models, we demonstrate that fores t management plans including harvesting 
+can balance the carbon sequestration (CS) and the realization of other values.  
+First, we establish a Carbon Sequestration Model  to obtain the amount of CS including 
+forest and forest products. In the calculation, we  use the Conversion Factor Method  (CFM) of 
+forest stock volume, comprehensively considering trees, understory plants and wood soil. And we 
+use a logical growth model to express the CS capacity and tree age to obtain a more real value. By 
+adding the CS of forests and forest products, we can obtain the total amount of CS in year 
+ . 
+Then, we establish a Forest Management Model for Carbon Sequestration combining the 
+idea of Dynamic Objective Programming . We divide the forest into regions, using 
+ , 
+  
+and 
+  to store information about cut or not, tree age, and death or not respectively. These 
+variables affect each other. Combined with them and the CS model, we can obtain the amount of 
+CS in statistical time, which is our objective function. Then, we get the optimal management plan 
+by searching the optimal solution to the function. 
+To comprehensively consider other forest values, we establish a Forest Management Model 
+for Society. And we create a three-level evaluation indicator system, including four second -level 
+indicators (carbon sequestration, biodiversity, cultural and recreational value ) and 10 third -level 
+indicators. We determine the weight of each third -level indicator by Entropy Weight Method . 
+Considering different characteristics and geographical location of each forest, we use the Analytic 
+Hierarchy Process to get the value score by weighting the secondary indicators to make the score 
+closer to the real situation. Meanwhile, we use GE Matrix to evaluate the forest management plan 
+based on the cost of realizing the value, and get transition points of different plans. By optimizing 
+the distance between the plan and the optimal point in GE matrix, we obtain the optimal forest 
+management plan for society, which may vary for different forest managers. 
+Next, we apply our models to the Greater Khingan Mountains. And we obtain that the total 
+CS of forest and its products after 100 years is 4.264 billion tons, among which the CS of forest is 
+2.724 billion tons and that of its products is 1.540 billion tons. Then we establish a Nonlinear 
+Programming Model and use Genetic Algorithm to get the best  forest management plan: the 
+ratio of the four regions realizing the value is 58.95%, 11.20%, 11.41% and 18.37%, respectively. 
+Allowing logging 10 years longer than current practices, we modify the management plan to 
+provide forest managers and all those who use forests with strategies to meet their needs. 
+In the end, we write a newspaper article to explain our optimal forest management plan. 
+ 
+ 
+Keywords: Carbon Sequestration, Forest Management Model for Carbon Sequestration or Society, 
+Objective Programming, GE Matrix 
+  
+
+=====ITEM=====
+
+FILE: 2022_F_2204803.pdf
+YEAR: 2022
+LETTER: F
+CTRL: 2204803
+PAGES: 23
+TEXT:
+Problem Chosen
+F
+2022
+MCM/ICM
+Summary Sheet
+T eam Control Number
+2204803
+Space For Global Equity
+Summary
+The Outer Space Treaty is the main international treaty that is widely accepted to
+regulate the exploitation of space resources. However, it only makes the provisions
+in principle but cannot provide speciﬁc guidance. Given the possibility of asteroid
+mining, there are still many open questions. Therefore, a reasonable solution is needed
+to deﬁne "global equity". Based on it, we further explore the impacts of asteroid mining
+and propose policies to promote global equity .
+To measure the global equity issues, we establish an evaluation model to quantify
+the developing degree of countries and the degree of global equity . We ﬁrst apply the
+McKinsey logic tree analysis to ﬁnd out all necessary indicators. After that, Entropy
+Weight Method is used to calculate the weights. And the National Development Level
+Index(NDI) can be calculated by weighted summation. We then apply K-Means to
+cluster countries into three categories by their NDI. Finally , we use the average NDI of
+the ﬁrst and the last category to measure the Global Equity Index(GEI). To validate the
+model, we ground this model in reality and get convicing results.
+In the second part, we conceive the development of asteroid mining in the future.
+We assume that asteroid mining is an international exchange funded by national gov-
+ernments. Based on the model in the previous section that measures global equity ,
+we use the Fuzzy Comprehensive Evaluation Method to get the possible impact of the
+industry , whose factor set is the inﬂuencing factor of global equity , evaluation set is
+EWM results. We set points for the factors, ﬁnally got the impact value, IM, of more-
+and less-developed countries under this kind of situation. Then we changed the con-
+ditions we chose, turning the funder into private enterprises. Using the same analysis
+method, we also obtained the impact value IM of more- and less-developed countries.
+The four impact values obtained are compared and analyzed to explore how asteroid
+mining will affect global equity under different conditions. We analyze the difference
+of impacts of the two scenarios and propose possible policies from different perspec-
+tives.
+Finally , we make model sensitivity analysis by changing the variance of important
+parameters, then evaluate the strengths and weaknesses of the model, and put forward
+improvement schemes.
+
+=====ITEM=====
+
+FILE: 2022_F_2220722.pdf
+YEAR: 2022
+LETTER: F
+CTRL: 2220722
+PAGES: 25
+TEXT:
+Problem Chosen 
+F 
+2022 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2220722 
+ 
+Evaluation of Global Equity and Asteroid Mining Effects 
+With the development of globalization and the tight connection between countries, global 
+equity has become a hotly discussed topic. To evaluate Global Equity and the effects of asteroid 
+mining, we are expected to accomplish 4 tasks in this paper: identify Global Equity and set up a 
+model to evaluate it; picture the asteroid mining situation; explain how asteroid mining will 
+affect Global Equity; explore possible changes of current asteroid mining landscape and 
+formulate recommendations for UN to promote Global Equity.  
+To solve these problems, several models are established: ModelⅠ: Global Equity Model; 
+Model Ⅱ: Asteroid Mining Model and multiple methods including EWM, AHP, Factor 
+Analysis are applied. Before all the models are established, we set up several assumptions to 
+simplify the questions and pre-process the data. 
+For Question 1, to build an accurate model to evaluate Global Equity, we take two key 
+aspects into account: Resource Equity and Opportunity Equity. For each dimension, we select 
+7 key indicators and 14 secondary indicators to measure different aspects of Equity. We define 
+two datasets that can represent the status quo and the development potential respectively. By 
+combining EWM and AHP, we obtain an evaluation system. To improve this model, we get a 
+new dataset by combining the two datasets through exponential smoothing in section 4.3. With 
+data from 46 typical countries at various stages of development, we validate the new model in 
+section 4.4. As a result, the FA coefficient works well and can represent the global equity level 
+currently and in the future. The current level is 𝐆𝐄 = 𝟎. 𝟕𝟐𝟔𝟓. 
+For Question 2, we describe the vision of the future asteroid mining sector by analogy to 
+the existing high seas exploration and analyze the market structure through production factors. 
+Reasons are listed in section 5.1. We believe that the future asteroid market will be in a state of 
+monopolistic competition. Then we analyze the behavioral impact of different players in the 
+market and carry out iterative planning to figure out their impact on global equity. The results in 
+section 5.2.4 show that asteroid mining activity is not constructive to global equity. 
+For Question 3, we apply factor analysis to the model to obtain the four most important 
+common factors. We propose different assumptions and further determine the impact on global 
+equity by evaluating the impact of changes in assumptions in the asteroid mining sector on 
+public factors. Results in section 6.2 show that market leaders and participants with a developed 
+technology economy will gain excess returns and thus damage Global Equity. 
+For Question 4, we calculate the global equity of the asteroid mining sector under the 
+influence of different common factors and compare it with the predicted value of GM before 
+seeing whether the global equity is optimized. The results is 𝐆𝐄 =  𝟎. 𝟖𝟓𝟑𝟏, which means that 
+Global Equity will be better than it would have been without the asteroid mining sector. Then, 
+we formulated key indicators for policy and put forward reasonable policy recommendations. 
+Finally, sensitivity analysis of the Global Equity Model is tested in section 9. While adding 
+or distracting 5% of the GDP per capita of Finland, the deviation is acceptable within range. The 
+model can be considered stable. The results of sensitivity are shown in Figure 13. 
+ 
+Keywords: Asteroid Mining, AHP, Entropy Weight Method, Factor Analysis Method
+
+=====ITEM=====
+
+FILE: 2023_A_2316994.pdf
+YEAR: 2023
+LETTER: A
+CTRL: 2316994
+PAGES: 25
+TEXT:
+Problem Chosen
+A
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2316994
+Dry or Die? Drought-Stricken Plant
+Communities Can Survive!
+Summary
+Under climate change, there will probably be an increase in inter-annual variability in precipitation
+regimes and more intense and frequent extreme weather and climate events, including multi-year
+droughts. Therefore, it’s necessary to focus on the drought adaptability of plant community. Our team
+build the following mathematical model to explore the responsive mechanism of plant community to
+drought in this paper.
+Firstly, to consider the influence of plants’ interspecific interactions, we have improved on the
+classical model Lotka-Volterra Modelby adjusting the equation between two species tomultispecies
+differential equationsbased on Logistic Equation. We useSpearman Correlation Analysisto get the
+coefficients to measure the interaction between different species. When the distribution of two species
+is positively correlated, we believe that the two species are mutually beneficial to a certain extent.
+Then, we consider the impact of environmental factors. Collecting the weather data for the past
+15 years, we fit the linear relationship between precipitation, temperature, and soil moisture. We also
+define a environmental impact factor Q, adding it to the basic differential equations. Then We use
+the computer to set up temperature and precipitation and control changing period to simulate irregular
+weather cycles. The stochastic simulation is based on real data and can be adjusted artificially. By
+this model we predict the change trend of plant communities over time.
+Next, by measuring the Shannno-Wiener index and ICV (the reciprocal of variation coefficient
+of species’ biomass), we get specific quantitative indicators for the drought adaptability of plant
+community. We calculate the change rates of the two indexes of plant communities after a period of
+time under different situations. Measuring each community with different species from 2 to 7, We find
+that the minimal number of plant species is 5 if the community want to benefit from this biodiversity.
+The more species, the better drought adaptability of community.
+Furthermore, we further analyze potential impact of more complex environment to make our
+model more complete and comprehensive. We take the habitat reduction, environmental pollution, and
+climate warming into consideration. For each factor, we draw the biomass of species changing curve
+over time to intuitively show the influence of this factor.
+Finally, we useAnalytic hierarchy process (AHP) Modelto assess the importance of each factor.
+We obtain four weight indicators as0.257, 0.543, 0.131, and 0.069for the number of species, the types
+of species, the weather cycles, and other environmental factors. These indicators help us to better
+analyze the ways to ensure the long-term viability of a plant community. The larger the indicators, the
+more it takes precedence over other factors that we need to pay more attention to it.
+Keywords: Community stability Biodiversity Drought Differential equation AHP Model
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_A_2321860.pdf
+YEAR: 2023
+LETTER: A
+CTRL: 2321860
+PAGES: 24
+TEXT:
+Problem Chosen
+A
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2321860
+Drought Tolerance of a Plant Community
+under Multi-species Interaction
+Summary
+Drought conditions have a significant effect on plant growth, and different species
+respond differently to drought. Population interactions in communities can affect the
+evolution of communities under drought conditions. To study the response of plant
+communities to drought under multi-species interactions, we used population density,
+biomass, net primary production (NPP) and soil water content as four evaluation
+indicators, and integrated the effects of precipitation, evaporation, inter-species in-
+teractions, pollution and habitat reduction on plant communities.
+Based on the traditional Logistic model, we modified the growth rate term, the maxi-
+mum environmental holding capacity and the water use efficiency in it, and added an in-
+terspecific interaction term. Specifically, a Soil water content model was constructed,
+and applied to the above three terms (taking into account the drought stress threshold
+response); an Interspecies interaction model was constructed by analyzing the com-
+petition between two plants and applied to multiple populations in the community; the
+interspecific interaction term was added to the population density model and corrected.
+After establishing the Population density model, we used the Michaelis-Menten equa-
+tion to construct the Biomass model from population density and then calculate the net
+primary productivity (NPP) per unit area of the community. Our fitting results were
+close to the real values, demonstrating the plausibility of our model.
+To explore the effects of various irregular weather cycles on plant communities, we
+simulated three different precipitation patterns, and used our model to predict four indi-
+cators mentioned above. It was found that a moderate, steady humidity is conducive to
+the growth of plants, and high drought tolerant plants adapt better in dry environment.
+To explore the long-term effects of species richness and different species varieties
+on communities, we chose species from different group combinations (categorized by
+drought tolerance), and calculated the average total NPP under each species number.
+We found that when there are at least four species, the plant community shows higher
+resistence to irregular weather cycles, but the impact was smaller under greater level of
+drought. Moreover, plants that are less resistent to drought contribute more NPP in a
+community.
+To explore the effects of pollution and habitat reduction on plant communities, we
+added new factors to the population density model, modified the model to predict changes
+in total NPP of the plant community under natural precipitation in the area.
+Finally, based on these conclusions, we offered suggestions for the conservation of
+the plant communities and discussed the impact of these measures on wider environment.
+Keywords: Drought Stress; Interspecies Relationship; Biodiversity; Population Den-
+sity; Biomass; Soil Water Content
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_B_2318300.pdf
+YEAR: 2023
+LETTER: B
+CTRL: 2318300
+PAGES: 25
+TEXT:
+Problem Chosen
+B
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2318300
+0.1 Background:
+Since its creation in 1961, the Maasai Mara National Preserve has walked a fine line between preserving
+local flora and fauna, exploring its inherent touristic potential, and catering to the needs of the local Maasai
+population. Over time, the Kenyan government has advanced policy to attempt to ensure the preserve’s
+prosperity. This report explores the gamut of policies and management strategies plausibly available for
+Maasai Mara and presents an optimal solution set for implementation.
+Our project is a four-part mission. We aim to (1) simulate the Maasai Mara as a dynamic system of
+interdependent processes across time, balancing the human and environmental factors. We will then (2)
+perturb model parameters that are within the scope of the Kenyan government and then (3) gauge
+the resulting long-term behavior changes of the model , thereby making explicit how policy changes
+affect the Maasai Mara ecosystem. Finally, we will (4) propose actionable policy and management
+recommendations based on this model, ranked by how much they contribute to total utility in the region.
+We will also comment on how extensible our model is to other wildlife preserves.
+0.2 Methods:
+We modelled 6 interdependent areas of the Maasai Mara preserve: prey, predators, tourism, environ-
+mental degradation, poaching, and retaliatory killings. The pairs of processes are grouped by thematic
+affinity. We modelled fauna interactions through amodified Lotka-Volterra system of predator and prey
+populations. We considered tourism and environmental degradation as macroscopic human influences on
+the preserve, adaptingthe minimum modelfrom literature. Finally, localized human effects on fauna were
+represented by poaching of prey and retaliatory killings of predators, inspired from the Gordon-Schaefer
+bioeconomic model for fisheries to calculate the effects of poaching as a harvesting of a population.
+To generate policy we created a utility function to estimate the social benefit of input parameters. The
+function calculates the long-term behavior of the Maasai Mara system as a function of select key parameters.
+We then used the L-BFGS-B algorithm to identify parameters that maximize social benefit . Our
+proposals then targeted each of the most influential parameters, ranked by parameter influence.
+0.3 Results:
+Our 6 function model was asymptotically stable, facilitating inference of long-term behavior by varying
+parameters. Out of the 26 parameters in our system, we qualitatively decided on 8 parameters that
+the Kenyan Tourism and Wildlife Committee could directly influence with government investment.
+Given a limited budget, the utility function showed that maximum social benefit was achieved byinvesting
+primarily in 5 of them, in this order: (1) anti-poaching law enforcement rate per tourists, (2-3) baseline
+investment in anti-poaching law enforcement,(2-3) baseline investment in the environment,(4) investment
+in the local population, and (5) opportunity cost of poaching. We developed 13 policies, each targeting
+specific parameters, and ranked them based on the parameters they modified. Long-term analysis of the
+system brings confidence in our recommendations.
+0.4 Conclusion:
+We propose a budget of KSh379 million , a 46% increase over the budget allocated to the preserve in
+fiscal year 2019− 2020. According to our optimizations, we would see an equilibrium with 24% greater
+prey count, 78% greater predator count, lower environmental degradation by 19%, reduced retaliatory
+killings by 97%, and cut poaching rates by 50%, and increase tourism rate by 7.5%.
+KEYWORDS: ODEs, utility function, long-term behavior, optimization, stability, Jacobian linearization.
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_B_2300136.pdf
+YEAR: 2023
+LETTER: B
+CTRL: 2300136
+PAGES: 25
+TEXT:
+Team # 2300136  Page 1 of 25 
+Problem Chosen 
+B 
+2023 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2300136 
+ 
+ 
+From Poachers to Conservationists: Community-Based Wildlife 
+Preservation in Maasai Mara  
+ 
+As the emerald in Kenya’s crown, the Maasai Mara is a haven for wildlife. We develop a community -
+based approach to wildlife preservation in light of the need to bette r protect nature and achieve sustainable 
+development. By considering human interests as well as preservation goals, we determine the optimal policy 
+for each land type in the Mara and its corresponding long-term outcomes.  
+We construct a net -work based evaluation model to depict the conditions in the Maasai Mara preserve. 
+The model is composed of four sections, including wildlife protection, natural resources conservation, local 
+financial interests and animal tourism interactions. The sections are interdependent and linked through various 
+variables. We measure the wellbeing of each section using a score ranging from zero to one after normalization, 
+higher scores indicate better performances. To determine the weight of the four sections in different land types, 
+we employ the Analytical Hierarchy Process (AHP) to calculate specific  parameters for each section. The 
+weighed scores are summed up to produce a final score as our objective. This final score takes into account all 
+sections in their determined weights to measures the wellbeing of the Maasai Mara preserve.  
+We divide the Maasai Mara preserve into three different land types: a core wildlife preservation zone, a 
+human settlement zone and a livestock grazing zone. Three policies are proposed for each land type, according 
+to their principal functions. In order to analyze the counteractions between different policies, we combine the 
+three policies in a given land type to produce twenty-four policy scenarios. The scenario with the highest final 
+score is chosen to be our optimal policy.  
+Based on previous data and researches, we use linear and exponential regression analysis to determine 
+future trends in our input variables. These trends can have an effect on our long -term outcome. The future 
+outcomes of policies are predicted over a times pan of twenty years. To minimize error through errant 
+parameters, we apply random residuals in our model to capture unobserved heterogeneity. Stochastic elements 
+that follow a normal distribution are randomly generated, increasing the precision and authent icity of our 
+future predictions.  
+Our results show that the optimal policy in the wildlife preservation zone is the combination of enforcing 
+hunting quotas, increasing grazing fines and restricting tourism. Focusing on the human settlement zone, the 
+best policy for most years is providing conservation job opportunities combined with establishing bridging 
+organizations. In the livestock grazing zone, the scenario that produces the highest score is the combination of 
+the three policies or the combination of r estricting livestock grazing and controlling invasive species. These 
+policies can greatly enhance the welfare of the preserve, generating long-term benefits for wildlife and people 
+alike.  
+ The results from our sensitivity analysis show that the model is s table and robust. We set varying 
+parameters to change the values of our input variables and assess the impact of these changes on our final 
+score. We also tested the universality of the model by putting forward a method to adjust our parameters in 
+order to befit the alternative preservation area. As a result, we validate our model’s conformance with reality, 
+determining that it can be of versatile use with certainty.  
+ By incorporating known numerical values about wildlife conservation into net-work based modelling, we 
+shed light on the key factors that influence wildlife protection and propose optimal policies to balance the 
+interests of human and wildlife for sustainable development.  
+ 
+Key words: Wildlife conservation; Community-based management; Net-work based modelling.  
+ 
+ 
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_C_2318036.pdf
+YEAR: 2023
+LETTER: C
+CTRL: 2318036
+PAGES: 24
+TEXT:
+Problem Chosen
+C
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2318036
+Exploring Wordle: Insights into Puzzle Solving and Tweet Shares Pattern
+Summary
+Wordle, a word puzzle that has attracted millions of people, is now owned by The New York
+Times. For the company’s game editor, how the game is solved and shared on social media is critical
+information, as it can be used to guide future puzzle design and ultimately maximise the total number
+of players. This paper aims to build a quantitative model based on word attributes and result
+reports on Twitter to predict the future pattern of players.
+After examining and cleaning the raw data, we first define 12 attribute indicators measuring its
+familiarity (how often used), degree of association , degree of confusion and word composition
+features. They are computed in advance because the following models will frequently use these
+indicators.
+For Problem 1, we build a dynamic system calledTarget-two-Players-Lost (T2PL)based on the
+SIR Model to explain the daily fluctuation of Wordle reports. Players are additionally divided into two
+categories: general players and loyal players, each with a different attrition rate. This allows the model
+to simulate unequal decline rates over different time periods better. The relationship between word
+attributes and the number of hard mode players is also explored, and it is found that certain attributes
+affect the percentage of Hard Mode reports.
+For Problem 2, we develop aP&S Model, which is a model that usessimulation algorithms and
+gradient descent to mimic the behavior of players in guessing words and sharing the game results. The
+simulator works by eliminating all unsatisfactory words using observable information, then randomly
+sampling words from the remaining word list using word frequency as the weight. However, we found
+that the simulation result could not perfectly match the true distribution. Therefore, we rescaled the
+distribution with 7 variables representing how players are likely to share their score when given different
+scores. They are optimised by gradient descent, and better distribution predictions could be generated.
+Using the P&S Model, we predict the distribution of the word EERIE on March 1, 2023 is (0, 0,
+9%, 29%, 45%, 14%, 3%).
+For Problem 3, we are required to classify puzzles by difficulty. We perform a cluster analysis
+on all reported trial distributions using 3 clusters K-means, with each cluster labelled easy, medium
+and hard. We fit a Random Forest Model to divide the words into these three categories using the
+attribute indicators defined at the beginning. The correlation coefficient between each indicator and
+the difficulty is calculated, showing the direction in which these indicators affect the difficulty of the
+puzzles. The sensitivity of the clustering is discussed as well. Based on our model, the difficulty of
+EERIE is hard.
+For Problem 4, we further explore the effects of word difficulty. Using Linear Regression, we
+found that word difficulty has an obvious effect on the number of results reported: harder puzzles
+lead to fewer reports. Difficulty also correlates with the percentage of people choosing Hard Mode, as
+we mentioned earlier. Through this part of the study, we find that the correlation is formed by word
+difficulty affecting the number of Normal Mode players.
+With all the uncovered interactions between word attributes, puzzle difficulty, and game report pat-
+terns, Wordle operators could gain a deeper understanding of their players. Several sensible suggestions
+could also be made based on this discovery.
+Keywords: Wordle; Dynamic system; Simulation; K-means; Random Forest
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_C_2322645.pdf
+YEAR: 2023
+LETTER: C
+CTRL: 2322645
+PAGES: 22
+TEXT:
+Problem Chosen
+C
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2322645
+With the rising popularity of Wordle, people have eagerly taken to Twitter
+to report their results daily by the tens of thousands. Three very natural
+questions arise regarding this data: (1) Can we use this data to predict the
+difficulty of a given target word in Wordle? (2) Can we use this data to
+predict future Wordle player reporting trends? (3) How does the difficulty
+of given target word affect player reporting and results? In our paper, we
+develop a comprehensive Bayesian model consisting of three submodels which
+predict the distribution of the number of guesses, number of reported results
+on Twitter and the number of reporting players playing in hard mode.
+Initially, we decompose words into quantifiable traits associated with rel-
+evant difficulty characteristics. Most notably, we formulate a novel Wordle-
+specific entropy measure we call Subset Entropy which effectively quantifies
+the average amount of information revealed by typical players after initial
+guesses. We also develop a method to represent the distribution of player
+attempts, and hence the observed difficulty of a word, using just two values
+α,β corresponding to the cumulative mass function of the Beta distribution.
+We use a preliminary Lasso regression to isolate the most relevant predictors
+of word difficulty, which we then use in our Bayesian model.
+Our Bayesian model predicts, for a given date and word, the reported
+difficulty of a word, the number of player reports, and the number of players
+reporting playing in hard-mode. To accomplish these three tasks, it is made
+up of three submodels which are conditionally independent given the data,
+making it efficient to sample from its posterior using Markov Chain Monte-
+Carlo (MCMC).
+We find that a word having a higher number of unique letters, usage
+frequency in English, average number of revealed yellow squares over all
+guesses, and Subset Entropy all make a word easier for players to guess. We
+also find that higher word difficulty decreases the number of player reports.
+Under the assumption that the Times choose words randomly, this can be
+interpreted as a causal effect.
+Our model is able to predict outcomes for new data and retrodict for old
+data. Our model gives gives a 95% prediction interval that between 20238
+and 27876 players will report results for “eerie” on March 1, 2023 and that
+it will be in the 50th percentile of difficulty. Most notably, our model does
+not just provide such simple point estimates and prediction intervals, but
+full posterior distributions.
+Keywords: Entropy, Lasso regression, MCMC, Bayesian methods,
+Causal inference
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_D_2300229.pdf
+YEAR: 2023
+LETTER: D
+CTRL: 2300229
+PAGES: 25
+TEXT:
+Problem Chosen 
+D 
+2023 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+ 2300229 
+ 
+ 
+Methods of Measuring Priority via Graph Models: Who Is the 
+Top 1? 
+Summary 
+In 2015, the United Nations set 17 Sustainable Development Goals (SDGs) . If these goals are 
+achieved, we could ultimately improve life of people all over the world . The 17 SDGs are not inde-
+pendent of each other. Their connections make the achievement of all goals much easier. In this paper, 
+we construct three distinctive models to study how to prioritize the SDGs. 
+First, to find out relationships and priorities between the 17 SDGs, we propose Relationship 
+Graph Model. In the model, we build a graph between 17 SDGs.  Vertexes of the graph are the 17 
+goals. Edges of the graph are correlations between goals via Spearman Correlation Analysis Algo-
+rithm. To measure the graph, we use Betweenness Centrality,  Closeness Centrality and Eigenvector 
+Centrality. We respectively calculate centralities of positive edges and negative edges. Hence, each 
+goal has 6 indexes. We use Entropy Weight Method to calculate weights of the 6 indexes. Then we 
+use Weighted TOPSIS to get the priorities of the 17 goals. Goal 3 and Goal4 rank in top 5 priority list 
+for all three countries we study. This means most countries should put health and education on the 
+priority list of development. 
+Then, we study the development of the 17 SDGs in next 10 years. We propose Temporal Cham-
+pagne Tower Model. This model not only considers resource allocation based on priorities, but also 
+the synergistic and trade-off relationships between goals. We use Time Series Algorithm to predict 
+the development of SDGs in next 10 years. We allocate resource s according to the method of first 
+satisfying the higher priority goal. When a goal is achieved, we raise its priority to the highest priority 
+queue (complete goal queue) to preferentially maintain the complete goal. We do simulation on Indo-
+nesia. In the next 10 years, Indonesia can achieve 5 goals. It can achieve 82% of SDGs, which is 4% 
+higher than the result of its current plan. 
+Moreover, to study the impact of unexpected events like COVID -19, we make some adjustment 
+to our models. We add two parameters to measure the impacts. Models which are about the priorities 
+and allocated resources are adjusted based on the two parameters. We rerun our models. According 
+to the simulation, in the next 10 years, Indonesia can only achieve 3 goals. It can achieve 78% of 
+SDGs, which is 4% lower than the previous result. 
+Finally, we perform sensitivity analysis on the hyperparameters 
+  and 
+  in Temporal Cham-
+pagne Tower Model. The maximum variation ranges of the model results caused by the changes of 
+ and 
+  are 0.041 and 0.028, respectively, which indicates that our model has a strong robustness. 
+Key words: sustainable development goals, graph centrality, topsis, entropy weight method  
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_D_2304962.pdf
+YEAR: 2023
+LETTER: D
+CTRL: 2304962
+PAGES: 25
+TEXT:
+Problem Chosen
+D
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2304962
+Connecting the Dots: Unpacking the Network Systems
+of SDGs
+Summary
+The Sustainable Development Goals are not just a call to action, but a vision of hope for a
+better world where all people can thrive, nature can flourish, and societies can prosper in harmony
+with one another. To achieve sustainable development, it is critical to study relationship between
+SDGs and select the most effective priority goals.
+For problem one, A multi-layer network approach was employed to establish a model for an-
+alyzing the interrelationships and impacts of SDGs, which improved upon the UN’s goal-target-
+indicator model by obtaining separate networks for each SDG. The final model was derived by
+computing the Pearson correlation coefficient matrix and network connections. The network mod-
+els for 10 regions were visualized, revealing that in the WLD region, SDG8 had a positive impact
+on other SDGs, particularly on SDG4, while SDG17 had a negative impact on 14 SDGs.
+For problem two, we proposed a network-based evaluation algorithm for problem two, which
+considers feedback mechanisms and time impact to identify achievable goals and assess project
+effectiveness. Scores for each SDG were visualized for 10 regions, recommending SDG4 in five
+regions, including WLD and ARB. Achievable goals within 10 years were identified for 9 regions
+achieving SDG1 and 2 regions achieving SDG17.
+For problem three, we proposed a revised plan to analyze the impact of network model changes
+when implementing a specific SDG, identifying new feasible goals with smaller impact on other
+SDGs. Using WLD as an example, we modified the network model to account for the one-way
+impact of achieved SDGs on other SDGs, visualizing and analyzing the results. We used an eval-
+uation algorithm to determine the optimal priority target, finding that when implementing SDG4
+in WLD, the optimal priority shifted to SDG8. We also recommend incorporating technology and
+digitalization as new development goals, given their positive impact on SDG2, SDG3, SDG7.
+For problem four, we modified the model to respond to crises/opportunities by introducing a
+perturbationmatrixtorepresenteventimpactandexploringitseffectonoptimaldevelopmentgoals.
+In the case of WLD/local wars, the optimal goal shifted from SDG1 to SDG17. Analyzing SDG9
+under 7 events, we determined that natural disasters had the greatest impact on the UN’s work.
+For problem five, our hierarchical network modeling approach can be promoted to analyze goal
+connections and select priority development goals in other fields. It can refine business goals into
+targets, indicators, and data in companies. We used business goals as an example, established a
+network model, and determined the optimal priority development goals. Our method is not limited
+to the SDG field but can also help other organizations and individuals achieve their goals.
+We have concluded that our model has strong robustness, high stability, and good interpretabil-
+ity. This provides scientific guidance and support for achieving the SDGs.
+Keywords: SDG, Multiple Complex Networks, Pearson correlation coefficient, system dynamics
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_E_2314354.pdf
+YEAR: 2023
+LETTER: E
+CTRL: 2314354
+PAGES: 25
+TEXT:
+ 
+ 
+ Local Light Pollution Analysis: A Multi-layer Evaluation Model  
+Summary 
+Light pollution is a growing concern for many communities and ecosystems around the world. 
+In order to measure the level of light pollution in a region, this paper develops a Light Pollution 
+System Model, which reflects the risk of light pollution in a region by selecting several relevant 
+indicators. For four different regions, our Light Pollution System Model provides a good represen-
+tation of their main characteristics, which makes it easy to propose targeted policies.  
+First, we identified four primary indicators: traffic, ecology, energy and society, and set several 
+secondary indicators under each primary indicator to form the Light Pollution System Model . 
+Finally, the entropy weighting method was used to determine the weights and establish the associ-
+ation between each indicator and the risk of light pollution.  
+Next, we used K-means clustering algorithm to divide the collected data into four classes 
+and summarize the data distribution of indicators in four regions: Protected Land, Rural Commu-
+nity, Suburban Community and Urban Community. The clustering centers of the four classes were 
+used as the data representatives of the four regions. Then, the data of the four regions were evalu-
+ated in the evaluation model, and the light pollution scores were calculated as Protected Land:0.053, 
+Rural Community:0.174, Suburban Community:0.359, and Urban Com-munity:0.872. Urban com-
+munity has the highest level of light pollution. Finally, the light pollution of each of the four regions 
+was analyzed by the scores of the minor indicators.  
+To identify three possible intervention strategies, we used the top 10% of each region as the 
+ideal vision, compared it with the regional average, and identified strategies focused on one or two 
+main targets for each strategy to reduce li ght pollution levels. We then quantified the impact of 
+each strategy on the target using a scale, which was classified as high (20%-50%), medium (10%-
+20%), and low (2%-10%). Finally, three feasible strategies were obtained: green infrastructure 
+strategy (around ecology indicators), energy strategy (around energy indicators), and urban plan-
+ning strategy (around traffic and social indicators). 
+Finally, we used the urban area of Tosca, Italy, and the suburb of Latsia, in Cyprus, as appli-
+cation targets. The thr ee strategies we designed were substituted to calculate the minimum and 
+maximum possible impact on the area. The effects of the three strategies were compared and we 
+obtained that energy strategy were the most suitable strategy for the urban area of Tosca, with 
+light pollution coefficient LPR reduction levels: 4.8%-11.65%, while the urban planning strat-
+egy was the most suitable strategy for the suburban area of Latsia, with light pollution coefficient 
+LPR reduction levels: 3.26%-7.51%. Then we analyzed the impact of the strategies on the small 
+indicators and summarized the reasons for the impact areas of these two strategies from a detailed 
+perspective. Finally, we conducted a sensitivity analysis of the Light Pollution System Model  
+proposed in this paper, and the results show that the model performs as expected in practice, prov-
+ing that the proposed model is reliable. 
+ 
+Keywords: Light Pollution System Model；K-means clustering algorithm；Entropy weight method 
+ 
+Problem Chosen 
+E 
+2023 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2314354 
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_E_2308000.pdf
+YEAR: 2023
+LETTER: E
+CTRL: 2308000
+PAGES: 25
+TEXT:
+ 
+ 
+ The brighter the light, the deeper the shadows 
+Summary 
+Light pollution is a new source of environmental pollution, which brings various ad-
+verse effects to society, human beings, and even the whole ecosystem. Thus, we established a  
+broad light pollution risk assessment model and a flexible intervention strategy model to re-
+duce the impact of light pollution. 
+Firstly, we build a risk assessment model based on GE matrix. Our team select 10 indi-
+cators from social, economic and ecological&health dimensions to establish a system (Fig-
+ure3). Then re-divide the indicators into artificial light damage system(DS) and requirement 
+system(RS).We get the weight of indicators by projection pursuit method. Next, we define 
+the scores of our two systems as DSI and RSI respectively. Taking DSI and RSI as the hori-
+zontal and vertical coordinate axis of the GE matrix, the GE matrix can be divided into 9 re-
+gions (Ⅰ~Ⅸ) and 3 levels (A,B,C).Level A,B and C are in descending order. 
+Secondly, ignoring intra-regional differences, we apply our risk assessment model to 
+four regions in China: Chengdu (urban), Jintang(suburban), Xingfu Vil(rural), Baishuihe Na-
+ture Reserve (protected). The results show that the risk level of light pollution in Chengdu is 
+level B. Jintang is level C. Xingfu Vil and Baishuihe Nature Reserve are level A. 
+Thirdly, we establish a goal programming model for intervention strategy formulation. 
+We introduce priority factors 𝑷𝒊 and positive and negative bias variables (𝑑𝑖
++, 𝑑𝑖
+−) to imple-
+ment region-specific flexible intervention strategies from three dimensions. We take the 
+weighted sum of the (𝑑𝑖
++, 𝑑𝑖
+−) of all constraints as the objective function. Then establish the 
+constraint conditions through the secondary indicators of three dimensions (equation 10). 
+Furthermore, we discuss three targeted intervention strategies: social, economic, and eco-
+logical &health strategies. For example, social intervention strategies mainly control artifi-
+cial light intensity and other actions at the social dimension. While intervention in the other 
+two dimensions is secondary. The specific actions of each strategy and their impact on light 
+pollution risk are detailed in 5.2. 
+Further, in order to select the most effective intervention strategy in a specific region, we 
+introduce Intervention Optimization Index (IOI). Based on the goal programming model, 
+we select the strategy corresponding to the minimum value of IOI by changing the priority 
+factor and adjusting the constraint conditions. We apply our intervention strategy model to 
+Chengdu and Jintang. The optimal strategy in Chengdu is social intervention strategy while 
+Jintang is economic intervention strategy. We use GE matrix to compare and analyze the 
+light pollution risk level and various indicators before and after intervention. The light pol-
+lution risk level is increased from B to A in Chengdu, and C to B in Jintang. After interven-
+tion, IOI in Chengdu and Jintang decrease by 13.4%and 11.1%. 
+Finally, we analyze the sensitivity and robustness of four constraint parameters of objec-
+tive programming of intervention strategy. It is worth mentioning that we introduced the 
+MAPE index to test the robustness of our model. The results show that the MAPE of target 
+planning in Chengdu and Jintang is 1.5% and 3.0%. Our model is very robust. 
+Keywords: light pollution; Projection pursuit ; GE matrix; Priority factor ; Goal planning 
+Problem Chosen 
+E 
+2023 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2308000 
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_F_2311517.pdf
+YEAR: 2023
+LETTER: F
+CTRL: 2311517
+PAGES: 25
+TEXT:
+ 
+ 
+Towards a Greener Climate -- Analysis Based on 4M System 
+With the continuous development of the world economy, human's exploitation of re-
+sources, and the gradual intensification of environmental damage, the global climate situation 
+is becoming increasingly severe. So it is urgent to strike a balance between economic develop-
+ment and environmental resource protection. In order to evaluate the turnaro und and global 
+impact brought by using GGDP instead of GDP as an indicator to measure economic health, 
+we established a 4M System: one Method, one Model, one Mould and one Movement. 
+For the Method , we read numerous literature on different calculation metho ds, from 
+which we selected a GGDP Calculation Method that considered multiple factors such as re-
+source consumption and emissions, based on which we conducted a preliminary analysis on 40 
+years' data of 160 countries in the world. The results show that the unhealthy share of GDP 
+(defined as %DIF) in countries around the world has declined by 5% in the past 50 years. 
+Meanwhile, even some of the countries that cause a lot of emissions and pollution can do better 
+while maintaining economic growth. 
+For the Model, we developed the Climate Mitigation Impact Model, which includes 3 
+levels of indicators to describe the atmosphere, ocean and land conditions. Among them, En-
+tropy Weight Method (EWM) was used to determine the weights of indicators. After that, we 
+scored the past years and found a consistent decline from the 1970s to the present. Then, based 
+on the results of correlation analysis  and regression analysis , we found that the impact 
+of %DIF on the world climate is up to 1/3 of climate change, and its reduction  can improve 
+environmental deterioration. 
+For the Mould , we first ran a Cost-benefit Analysis of the replacement and operated 
+Ordinary Least Squares (OLS) regression, analyzing different impacts on people's livelihood 
+between GDP and GGDP . The result indicates that the replacement is friendly to Gender 
+Equality and Human Development, though a slightly increas e on the Income Inequality. 
+Then we considered the future. I n terms of economy, we combined ARIMA, GM(1,1) and 
+SVG to predict the future, which shows that world GDP and GGDP will fully recover in 2052 
+and 2055 respectively, with rapid growth after that. In terms of climate, the scores normalized 
+by Logistic Function shows that after 2075, the climate score will increase again. 
+For the Movement , we selected Brunei for specific analysis, and predicted whether it 
+should accept GGPT or not. We concluded that if Brunei did not carry out reform, it would face 
+resource exhaustion and economic collapse; while after the reform, it would completely recover 
+the economy by 2077. In addition, we have also made several targeted policy suggestions for 
+Brunei's reform, including industrial structure, economic structure, trading structure, etc. 
+Finally, we arranged the above analysis into a one-page non-technical report to Brunei's 
+leader, supporting Brunei's replacement of GDP with GGDP as the pr imary indicator of na-
+tional economic health. 
+The sensitivity analysis at the end of the paper shows that no matter how large or small 
+the short-term sacrifices countries make to push forward reforms, they will ultimately reap 
+substantial benefits commensurate with the costs. At the end, we had a further discussion of 
+this system, hoping that it can be more useful and leading us to a greener future. 
+Keywords: climate mitigation; Green GDP; regression analysis; ARIMA 
+Problem Chosen 
+F 
+2023 
+MCM/ICM 
+Summary Sheet 
+Team Control Number 
+2311517 
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+
+=====ITEM=====
+
+FILE: 2023_F_2305794.pdf
+YEAR: 2023
+LETTER: F
+CTRL: 2305794
+PAGES: 25
+TEXT:
+Problem Chosen
+F
+2023
+MCM/ICM
+Summary Sheet
+Team Control Number
+2305794
+BeyondGDP:GreenGDPRevolutionLeadingtheWaytoaSustainableFuture
+Summary
+Traditionally, GDP is used as the key indicator for measuring a country’s economic health and
+guiding its development. However, the preservation of resources for future generations is also
+important besides current economic production. To address this need, the green GDP(GGDP) is
+introduced as a way to evaluate a country’s potential for sustainable development. We explore the
+potentialglobalimpactofreplacingGDPwithGGDPastheprimaryeconomicindicatorandutilize
+mathematical models.
+For task 1, we suggest an accounting method for GGDP and forecast the global GGDP ac-
+cordingly. Our method builds on theAdjusting GDP for environmental damage approach,
+improving it by subtracting environmental damage from the traditional GDP. Four main aspects
+of environmental damage are considered in our calculations for the estimation of GGDP. We also
+study the relationship between GGDP and GDP and derive theRatio Life Cycle Law. Applying
+the ratio life cycle law and time series analysis, we forecast that the worldwide GGDP will reach
+144 billion $ in 2050, with a GGDP-to-GDP ratio of 0.76.
+For task 2, we first establish aComprehensive Evaluation Model of climate mitigationto
+study the impact of the shift on climate mitigation. We build an indicator system by selecting
+six first-level indicators and 15 second-level indicators usingAHP. We then useGroup Decision
+Method and Entropy Weight Methodto calculate weights. With the prediction results from
+task 1, we analyze the effect of the shift on each secondary indicator and evaluate the impact on
+various aspects of climate mitigation. The results indicate that greenhouse gas emissions will see
+the biggest improvement until 2050, with an expected reduction of26.61% in𝐶𝑂 2 emissions and
+49.71%in𝑁𝑂 𝑥 emissions.
+Fortask3,wemeasuretheupsidesanddownsidesoftheshift. Toanalyzeitsimpactonvarious
+industriesworldwide,weestablisha NonlinearProgrammingModelofProductionFactorsFlow
+and examine the flow of capital and labor among the six industries most affected by the shift. Our
+analysis of the 10-year impact of the shift globally shows that the technology and service industry
+will benefit the most, while manufacturing, energy, and mining will be the hardest hit. We also
+examine the total value and find that, in the long run, the shift will increase global production,
+underscoring its worthiness.
+For task 4, we analyze the impact of the shift on Peru. Based on our previous models, we
+conclude that Peru is still in the initial stages, with GGDP growing at a low speed and the area
+that Peru needs to improve on the most isenergy efficiency.Considering Peru’s unique industrial
+structure and its competition with Chile in the South American copper market, We build aSuper-
+game Model. After analysis, we recommend that Peru should shift after full development of the
+economy in the future .
+Finally,sensitivity analysisis performed. We observe that the value of the objective function
+changes with parameter adjustments, and the changing trend is logical. This demonstrates the
+sensitivity and reliability of our model.
+Keywords: Green GDP, Climate Mitigation, Life Cycle Curve, AHP, EWM, Nonlinear Program-
+ming, Super-game Theory
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
+校苑数模
