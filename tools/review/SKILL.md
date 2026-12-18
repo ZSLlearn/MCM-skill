@@ -43,7 +43,7 @@ python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --p
 | **结果可追溯** | 论文中的数据型数值能在 `results/` 或 `data/` 中找到 | WARN（需人工复核） |
 | **官方合规（硬约束）** | 全文无中文字符与中文标点；含 `Team # <控制号>` 页眉串；无身份信息字样；**页数估算 ≤25**（>30 FAIL，>25 WARN）；Summary ≤1 页且含 ≥3 个数值 + Keywords | FAIL / WARN |
 | **参考文献** | 条目数 ≥5（**本 skill 质量门槛，非 COMAP 硬性规定**）；**使用 AI 时必须列出所用 AI 工具条目**（COMAP 要求，判 FAIL） | FAIL / WARN |
-| **英文 AI 味** | `delve / underscore / pivotal / vital role / testament / landscape` 等高频词；`Firstly/Secondly/Finally` 连用 ≤2 | WARN |
+| **英文 AI 味** | `delve / underscore / pivotal / vital role / testament / landscape` 等高频词；`Firstly/Secondly/Finally` 连用 ≤2；`leverage / synergy / closed-loop / paradigm shift / empower` 等（NOAI §九）；翻案句 / 伪对仗 `not X but Y` 等 ≤2 | WARN |
 | **反防御写作** | 自弱词 `unfortunately / merely / only achieves / fails to / we could not / due to time constraints` 等 | WARN |
 | **去报告化** | 过程流水账 `we first ... then ... finally`；以 `As shown in Figure/Table` 开头的图先行段落（≥3） | WARN |
 | **图表与一致性** | `figures/` 引用的图片均存在、`figures/` 无未被链接的孤儿图；Our Work 框架图/示意图配对；符号前后一致；正文模型与建模阶段记录一致 | WARN |

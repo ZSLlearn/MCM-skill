@@ -168,8 +168,20 @@ AI_TELLS = [
     "plays a significant role", "broad application prospects",
     "of great significance", "comprehensively", "seamless", "cutting-edge",
     "state-of-the-art", "furthermore", "moreover",
+    # NOAI 英文适配补充（references/roles/论文手说明.md §九）
+    "paradigm shift", "synergy", "leverage", "utilize", "holistic", "closed-loop",
+    "empower", "unlock", "actionable insights", "best-in-class", "game-changer",
+    "transformative", "it is important to note", "it is important to emphasize",
+    "for the sake of completeness", "the key insight is", "what really matters is",
 ]
 SEQ_TELLS = [r"\bFirstly\b", r"\bSecondly\b", r"\bThirdly\b", r"\bFinally\b"]
+# 翻案句 / 伪对仗 / 分层话术（NOAI §九）
+REVERSAL_TELLS = [
+    r"\bnot\s+(?:just|only|merely|simply)\s+[^.;]{0,80}\bbut\b",
+    r"\bis\s+not\s+(?:about|a|an|the)\s+[^.;]{0,80}\b(?:it\s+is|but)\b",
+    r"\bat\s+its\s+core\b",
+    r"\bthere\s+are\s+two\s+layers\b",
+]
 
 # 防御性写作 / 自弱表达（来自 references/论文叙事/反防御写作.md §2）
 DEFENSIVE_TELLS = [
@@ -909,6 +921,12 @@ def check_paper(report, project):
         report.add("WARN", f"Firstly/Secondly/Thirdly/Finally 出现 {seq} 次（>2），存在 AI 味风险")
     else:
         report.add("PASS", f"Firstly/Secondly/Finally 出现 {seq} 次（≤2）")
+    rev = sum(len(re.findall(p, clean, flags=re.I)) for p in REVERSAL_TELLS)
+    if rev > 2:
+        report.add("WARN", f"翻案句 / 伪对仗 / 分层话术（not X but Y 等）出现 {rev} 次（>2）——"
+                           "保留 ≤1–2 次并给证据（references/roles/论文手说明.md §九）")
+    else:
+        report.add("PASS", f"翻案句 / 伪对仗出现 {rev} 次（≤2）")
 
     # ---- 7b) 防御性写作（自弱表达）----
     def_hits = {}
