@@ -1,0 +1,20 @@
+%% Algorithm architecture / solution flow. Edit modules, loop and stopping rule.
+flowchart LR
+  classDef input fill:#56B4E9,stroke:#1F5F80,color:#111111,stroke-width:1px
+  classDef proposed fill:#0072B2,stroke:#00507D,color:#FFFFFF,stroke-width:1px
+  classDef result fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef decision fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+
+  N_IN["Input data and parameters"]:::input
+  N_INIT["Initialize state<br/>or population"]:::proposed
+  N_EVAL["Evaluate objective<br/>and constraints"]:::proposed
+  N_UPDATE["Update and select<br/>candidate solution"]:::proposed
+  N_CHECK{"Converged or<br/>iteration limit?"}:::decision
+  N_OUT["Output solution<br/>and diagnostics"]:::result
+
+  N_IN --> N_INIT
+  N_INIT --> N_EVAL
+  N_EVAL --> N_UPDATE
+  N_UPDATE --> N_CHECK
+  N_CHECK -->|"no"| N_EVAL
+  N_CHECK -->|"yes"| N_OUT

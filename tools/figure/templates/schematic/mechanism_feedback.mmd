@@ -1,0 +1,18 @@
+%% Mechanism / feedback diagram. Replace nodes with real variables and links with real signs.
+flowchart LR
+  classDef input fill:#56B4E9,stroke:#1F5F80,color:#111111,stroke-width:1px
+  classDef proposed fill:#0072B2,stroke:#00507D,color:#FFFFFF,stroke-width:1px
+  classDef result fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+  classDef comparison fill:#E69F00,stroke:#A06A00,color:#111111,stroke-width:1px
+  classDef decision fill:#CC79A7,stroke:#8A4E70,color:#FFFFFF,stroke-width:1px
+
+  N_INT["Intervention or<br/>policy lever"]:::decision
+  N_STATE["State variable"]:::proposed
+  N_OUT["Outcome"]:::result
+  N_FB["Feedback<br/>response"]:::comparison
+
+  N_INT -->|"+"| N_STATE
+  N_STATE -->|"+"| N_OUT
+  N_OUT -->|"observed"| N_FB
+  N_FB -.->|"reinforcing, +"| N_STATE
+  N_FB -.->|"response, -"| N_INT
