@@ -37,12 +37,15 @@ python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --p
 | **数据有效性** | data/ 文件可解析；行列数；缺失值；重复行；空列；预处理是否文档化 | FAIL / WARN |
 | **数据来源可追溯** | `数据来源台账.md`/`data/README.md` 是否存在；含 Dataset/URL/Access date/License/Citation；外部数据缺来源 FAIL | FAIL / WARN |
 | **图表计划** | `figure_plan.md` 是否存在；是否规划 Figure 1 Our Work、子问题图与源数据；`Palette:` 是否记录且全文只用一个配色组 | WARN |
+| **叙事主线（建模）** | `题目分析报告.md` 是否含 `§8 Narrative Spine`（一句话论证 / headline strength / claim–evidence 表） | WARN |
 | **结果正确性/合理性** | `results/*.csv` 可解析、非空、数值有限（无 NaN/Inf）；每个 `qN_solve.py` 有对应结果；误差/敏感性/稳定性三张图齐全；`--rerun` 可重跑 | FAIL / WARN |
 | **Our Work 框架图** | `figures/figure1_our_work.*`（或 overview/framework 命名）是否存在；Mermaid `.mmd` 或 HTML `.html` 源是否有 SVG/PDF + PNG 渲染产物 | WARN |
 | **结果可追溯** | 论文中的数据型数值能在 `results/` 或 `data/` 中找到 | WARN（需人工复核） |
 | **官方合规（硬约束）** | 全文无中文字符与中文标点；含 `Team # <控制号>` 页眉串；无身份信息字样；**页数估算 ≤25**（>30 FAIL，>25 WARN）；Summary ≤1 页且含 ≥3 个数值 + Keywords | FAIL / WARN |
 | **参考文献** | 条目数 ≥5（**本 skill 质量门槛，非 COMAP 硬性规定**）；**使用 AI 时必须列出所用 AI 工具条目**（COMAP 要求，判 FAIL） | FAIL / WARN |
 | **英文 AI 味** | `delve / underscore / pivotal / vital role / testament / landscape` 等高频词；`Firstly/Secondly/Finally` 连用 ≤2 | WARN |
+| **反防御写作** | 自弱词 `unfortunately / merely / only achieves / fails to / we could not / due to time constraints` 等 | WARN |
+| **去报告化** | 过程流水账 `we first ... then ... finally`；以 `As shown in Figure/Table` 开头的图先行段落（≥3） | WARN |
 | **图表与一致性** | `figures/` 引用的图片均存在、`figures/` 无未被链接的孤儿图；Our Work 框架图/示意图配对；符号前后一致；正文模型与建模阶段记录一致 | WARN |
 | **数据来源（论文）** | 有 Data Sources/Data Preparation 段落；与台账一致；外部数据点名机构/访问日期 | WARN |
 
@@ -87,3 +90,4 @@ Strengths & Weaknesses / References 按**标题级**匹配（要求作为 `#` �
 - **页数估算**基于词数启发式，最终以生成 PDF 为准。
 - **题型→推荐算法映射**内嵌于脚本（A 连续 / B 离散 / C 数据 / D 网络 / E 可持续 / F 政策），与 `assets/README.md` 的"按题型查找"表保持同步；更新资源库时须同步更新脚本。
 - 脚本覆盖不了语义类问题（如结果解读是否自洽、模型推导是否正确、英文表达是否地道）——这些必须由独立审查 agent 基于证据判断。
+- **反防御 / 去报告化**检查是**词面启发式**：能抓 `unfortunately / we could not / we first ... then ...`、`As shown in Figure N` 开头等线索，但判断不了 Weaknesses 是否真的写成"适用边界"、Results 是否真的按 claim 组织、claim 是否与证据对齐——这些由审查 agent 按 `references/论文叙事/自查清单.md`（N/D/M/P/F）取证判断。WARN 是线索，不是判决。

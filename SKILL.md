@@ -90,13 +90,13 @@ agent_created: true
 1. 读取 `references/roles/指导教师说明.md`，执行"时机1"——思路启发与避坑提醒。
 2. **确认当届官方规则**：请用户提供当届官方 Instructions / 题目 PDF，核对页数上限、截止时间**与时区**、提交方式、AI 政策；未确认项明确标注"待核验"，**不得用往届数值代替官方要求**。
 3. **排期与 Checkpoint**：读取 `references/交付与截止时间协议.md`，算出内容冻结与最迟安全导出两个内部锚点，全程维护一个**可立即提交的版本**（Checkpoint V1），并尽早走通一次从代码到 PDF 的完整链路。
-4. **优秀论文调研（必做）**：浏览 `references/Outstanding Thesis/MCM/标签索引.md`，按题号检索出 1-2 篇同题号（同题型）O 奖论文，快速读一遍，提炼结构、方法、表述上的可借鉴点。**只学思路，不照抄**。详见 `references/roles/建模手说明.md` 与 `references/roles/论文手说明.md` 中的调研流程。可借鉴点整理到 `PROJECT_ROOT/优秀论文调研笔记.md`（建模手记模型向、论文手补写作向，供撰写与终审参考）。
+4. **优秀论文调研（必做）**：浏览 `references/Outstanding Thesis/MCM/标签索引.md`，按题号检索出 1-2 篇同题号（同题型）O 奖论文，快速读一遍，提炼结构、方法、表述上的可借鉴点。**只学思路，不照抄**。除章节骨架外，重点看它如何**开场**（problem + contribution）、如何用 **claim 组织 Results**、如何**收束**（对照 `references/论文叙事/去报告化.md` 与 `反防御写作.md`）。详见 `references/roles/建模手说明.md` 与 `references/roles/论文手说明.md` 中的调研流程。可借鉴点整理到 `PROJECT_ROOT/优秀论文调研笔记.md`（建模手记模型向、论文手补写作向，供撰写与终审参考）。
 
 ### 第一步：建模分析（建模手）
 
 **先读取** `references/roles/建模手说明.md`。
 **先调研**：用 `references/Outstanding Thesis/MCM/标签索引.md` 定位同题号优秀论文，参考其模型组合与算法求解思路（参考不照搬）。
-**产出**：`题目分析报告.md` + `术语表格.md`（术语以**英文**为准，供英文论文直接取用）+ `数据来源台账.md`（使用外部数据时）+ `figure_plan.md`（建议含 Figure 1 Our Work 总体框架图规划）。不写代码。
+**产出**：`题目分析报告.md`（含 `§8 Narrative Spine`：一句话论证 + headline strength + Claim–Evidence–Boundary 表，见 `references/论文叙事/论文叙事方法论.md`）+ `术语表格.md`（术语以**英文**为准，供英文论文直接取用）+ `数据来源台账.md`（使用外部数据时）+ `figure_plan.md`（建议含 Figure 1 Our Work 总体框架图规划）。不写代码。
 **数据**：题目无附件或附件不足时，用 `tools/data_sources` 检索公开数据源，按
 `tools/data_sources/references/acquisition_protocol.md` 记录来源、许可、访问日期与引用；
 拿不到就写假设 + 敏感性分析，不得编造。
@@ -122,7 +122,8 @@ C–F/多子问题/数据政策题强烈建议，A/B 纯机理题可改用 Model
 
 ### 第三步：论文撰写（论文手）
 
-**先读取** `references/roles/论文手说明.md` + `references/美赛论文模板.md`。
+**先读取** `references/roles/论文手说明.md` + `references/美赛论文模板.md` + `references/论文叙事/论文叙事方法论.md`。
+**叙事与反防御**：写作前先定**一句话论证 + headline strength + Claim–Evidence–Boundary 表**（核对/修订 `题目分析报告.md §8`）；按 `references/论文叙事/去报告化.md` 写正文（Results 按 claim 组织、段落 claim-first、Intro 漏斗）；按 `references/论文叙事/反防御写作.md` 清理自弱词、把 Weaknesses 写成适用边界；写完按 `references/论文叙事/自查清单.md` 自检。**论文是学术发布会，不是实验报告。**
 **产出**：`paper.md`（Markdown 格式，**正文英文**；Markdown 便于协作与逐轮审核）。终审通过、用户要求后走第五步的终稿导出（LaTeX 出 PDF 或 Word 由用户自转 PDF）。
 **若使用**：在 Introduction 的 `Our Work` 引用 **Figure 1 总体框架图**，说明整篇工作的结构；
 Data Sources 与 `数据来源台账.md` 对齐；示意图图题说明结构，面板图图题指认每个面板角色。
@@ -195,6 +196,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 | **LaTeX 交付（A 线）** | `tools/latex/SKILL.md` + `scripts/md_to_latex.py` + `scripts/latex_paper.py` + `assets/templates/mcmthesis-2026/` | 终审通过后 MD→LaTeX→PDF：默认 MCM_Latex2026（mcmthesis）模板，第 1 页 Summary Sheet、页眉控制号、图不放大保 ≥300 DPI、25 页与字体嵌入校验、合并成控制号命名的提交件 |
 | **mcmthesis 填充指南** | `references/LaTeX模板-mcmthesis-2026.md` | MCM_Latex2026 模板的逐项填充地图：paper.md 各元素 → main.tex 的落点、转换后人工补全项、`--summary-header`/`--no-toc`、25 页预算与模板专属注意事项 |
 | **摘要写作方法学** | `references/摘要写作/摘要写作方法论.md`（入口）+ 同目录 `analysis.md / templates.md / mistakes.md / checklist.md / example.md / Summary语料.md` | 写/改/评 Summary 必读：两阶段闭环 + 句式/误区/清单 + O 奖语料 |
+| **论文叙事（反防御 + 去报告化）** | `references/论文叙事/论文叙事方法论.md`（入口）+ 同目录 `反防御写作.md / 去报告化.md / 自查清单.md` | 论文是发布会不是实验报告：一句话论证、claim–evidence–boundary、自弱词黑名单、Weaknesses 写成适用边界、Results 按 claim 组织、claim-first 段落；论文手写作前必读、审查 agent 取证依据 |
 | **建模常见模式** | `references/建模常见模式.md`                   | 14 个模型组合模式 + "证据链"概念 + 组合决策树，建模手选题用 |
 | **英文化工作流** | `references/英文化工作流.md`                   | 中文素材/中文思维 → 英文学术表达（兜底路径）：句式转换 + 中式英语纠正 + 动词强度校准 |
 | **交付与截止时间协议** | `references/交付与截止时间协议.md`        | 美赛赛程（官方窗口约 99 h + 提交缓冲 1 h，俗称 96 h）：时差核验、Checkpoint V1、尽早走通链路、提交前最低检查 |
@@ -219,6 +221,8 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 11. **数据可追溯且来源可核验**：外部数据必须登记到 `数据来源台账.md`（URL/访问日期/版本/许可/引用）；题目附件也要引用；拿不到数据就用假设 + 敏感性分析，禁止编造
 12. **官方规则优先**：本技能提供的年份数值（如 25 页、截止时间）只是核验参考，与当届官方冲突时一律以官方为准并记录依据
 13. **交接即冻结**：终审通过且用户要求后才导出终稿（LaTeX 或 Word 二选一）；转换完成即冻结 `paper.md`，此后改动只进所选格式的源文件，杜绝 md/终稿双源并行
+14. **论文是学术发布会，不是实验报告**：先找唯一卖点（headline strength），用一句话论证串起全文；Results 按 claim 组织、段落 claim-first、Introduction 漏斗；不写过程流水账（见 `references/论文叙事/论文叙事方法论.md`）
+15. **反防御写作（不等于夸大）**：不写 `unfortunately / merely / fails to / we could not / due to time constraints` 等自弱词；Weaknesses 写成"适用边界"（条件 + 量化后果 + 缓解），不写自我否定；Conclusion 不临门自我否定；反防御只改措辞与组织，**不改事实、不删影响结论的证据**（见 `references/论文叙事/反防御写作.md`）
 
 ## 典型使用场景
 

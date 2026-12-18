@@ -79,6 +79,15 @@
 
 ---
 
+## H. 叙事与反防御（H1~H4）
+
+- [ ] **H1** ▲ 前两句同时出现 **problem** 与 **contribution**（发布会开场）。（✗ → M17）
+- [ ] **H2** ▲ 无自弱词（`unfortunately / merely / only achieves / we could not / due to time constraints / fails to`）。（✗ → M17，`references/论文叙事/反防御写作.md` §2）
+- [ ] **H3** ▲ 收束句是 takeaway 或"适用边界 + 缓解"，不是自我否定。（✗ → M17）
+- [ ] **H4** ○ 没有按过程顺序叙述（`we first ... then ... finally ...`）。（✗ → M18，`references/论文叙事/去报告化.md` §1.4）
+
+---
+
 ## 快速判分
 
 **硬性门槛：全部 ▲ 项必须 ✔**，任一 ✗ 即不合格，先修。
@@ -92,5 +101,6 @@
 | E 格式与关键词 | 6 | ≥5 项 ✔ |
 | F 与正文呼应 | 4 | 全 ✔ |
 | G 改写模式专用 | 7 | 全 ✔（改写任务） |
+| H 叙事与反防御 | 4 | ▲ 全 ✔ |
 
 > 任何一项 ✗，优先参照 [mistakes.md](mistakes.md) 对应编号修正；修改后再跑一遍本清单。终审前还需过一遍 `references/roles/论文手说明.md` 的英文反 AI 味清单。

@@ -60,10 +60,11 @@ testing.
 - `Across [N] random seeds the objective varies within a [X]% band, and the scenario ranking is unchanged in all but [n] cases.`
 - `The framework degrades when [condition]: under [shock], the error grows to [value].`
 
-### 7. Strength / Limitation
+### 7. Strength / Limitation（反防御：写适用边界，不写自我否定）
 
 - `The main strength is [strength], because [evidence].`
-- `The principal limitation is [limitation]; outside [scope] the model should be [recalibrated / replaced].`
+- `The model applies within [scope]; outside it, [quantified consequence], and [recalibration / mitigation action].`
+- 不要写 `unfortunately / merely / we could not / due to time constraints / our model is weak`（见 `references/论文叙事/反防御写作.md` §2、§4.1）。
 
 ### 8. Keywords
 
@@ -162,8 +163,8 @@ the ranking of the five candidate policies is unchanged in four of the five case
 preferred policy remains optimal up to a 14% demand shock.
 
 The main strength of the framework is that the sensitivity bound avoids re-simulation for
-each scenario; its principal limitation is the stationarity assumption, under which a policy
-shock raises the forecast error to 18%.
+each scenario. The model applies within a stationary-demand horizon; under a policy shock the
+forecast error rises to 18%, so the framework should be recalibrated on post-shock data.
 
 Keywords: capacity-constrained dispatch, seasonal ARIMA, genetic algorithm, sensitivity
 analysis

@@ -32,6 +32,7 @@ tools: Read, Glob, Grep
 3. 假设是否**每条都有 Justification**，且互不矛盾？
 4. 假设是否过强以至于把题目简化了（例如未检验就假设正态）？
 5. 术语表口径是否与题目数据一致，量纲是否自洽？
+6. **叙事主线**：题目分析报告是否含 `§8 Narrative Spine`（一句话论证 / headline strength / Claim–Evidence–Boundary 表）？每个 claim 是否有证据，或已安排补证据？
 
 ### B. 求解与结果（programming）
 6. 数值量级是否符合现实（非负、比例 ≤1、金额量级合理）？
@@ -57,6 +58,9 @@ tools: Read, Glob, Grep
     Firstly–Secondly–Finally 三段式、not only...but also、三段排比、过度加粗与破折号）。
 16. 是否残留中文字符或中文标点。
 17. 原创性：是否存在像是从别处整体搬来的段落（语气突变、符号体系突变都是信号）。
+17a. **叙事主线**：是否有一句话论证与 headline strength？每一节是否服务于它？每个 Results 小节是否 = 一个 claim（按 claim 组织而非实验时间顺序）？每张图是否承担一项论证职责？
+17b. **反防御**：是否有 `unfortunately / merely / only achieves / fails to / we could not / due to time constraints / admittedly` 等自弱词？Weaknesses 是否写成"适用边界"（条件 + 量化后果 + 缓解 + 适用范围）而不是自我否定？局限是否出现在贡献建立之前？Conclusion 是否临门自我否定？
+17c. **去报告化（宏观 + 微观）**：Introduction 是否漏斗、缺口是否明确命名？段落是否 claim-first（不是 `As shown in Figure N` 开头）？是否有 `we first ... then ... finally ...` 过程流水账？Validation 是否置信度建设而不是自我审查？
 
 ### D. 官方合规（任何阶段）
 18. 是否有泄露队伍身份的信息（队名、学校、姓名、指导老师、致谢）。

@@ -171,6 +171,30 @@ AI_TELLS = [
 ]
 SEQ_TELLS = [r"\bFirstly\b", r"\bSecondly\b", r"\bThirdly\b", r"\bFinally\b"]
 
+# 防御性写作 / 自弱表达（来自 references/论文叙事/反防御写作.md §2）
+DEFENSIVE_TELLS = [
+    r"\bunfortunately\b", r"\bregrettably\b", r"\bmerely\b",
+    r"\bonly achieves\b", r"\bstill lags\b", r"\blimited improvement\b",
+    r"\bseverely insufficient\b", r"\bfails? to (?:surpass|outperform|reach)\b",
+    r"\bwe (?:could|were) not\b", r"\bwe (?:were|are) unable to\b",
+    r"\bdue to (?:the )?(?:time|data|resource) (?:constraints?|limitations?)\b",
+    r"\badmittedly\b", r"\bto be honest\b", r"\bwe acknowledge\b",
+    r"\bunderperforms?\b", r"\bfalls? short\b", r"\binferior\b",
+    r"\bour (?:model|method|approach) (?:is|was) (?:weak|poor|inferior)\b",
+]
+# 实验报告腔：过程流水账（按时间顺序叙述做了什么，来自 references/论文叙事/去报告化.md）
+REPORT_TELLS = [
+    r"\bwe first\b", r"\bfirst,? we\b", r"\bwe then\b", r"\bthen,? we\b",
+    r"\bnext,? we\b", r"\bafter that,? we\b", r"\bfinally,? we\b",
+    r"\bin the first step\b", r"\bwe begin by\b", r"\bwe started by\b",
+    r"\bwe proceeded to\b", r"\bsubsequently,? we\b",
+    r"\bin this (?:section|step),? we (?:first|then|will)\b",
+    r"\bthis (?:section|chapter) (?:presents|describes|introduces)\b",
+]
+# 图先行段落开头（报告式：以图表而非 claim 开头）
+FIGURE_FIRST_RE = re.compile(
+    r"^\s*(?:As shown in|As seen in|From)\s+(?:Figure|Table|Fig\.)\s*\d+", re.I)
+
 CJK_RE = re.compile(r"[一-鿿]")
 CJK_PUNCT_RE = re.compile(r"[，。、；：？！（）《》“”‘’—…]")
 
@@ -569,6 +593,12 @@ def check_modeling(report, project):
             report.add("PASS", "题目分析报告包含全部必需章节")
         if not re.search(r"MCM|ICM", text, flags=re.I):
             report.add("WARN", "分析文档开头未标注 MCM/ICM（含题号与控制号位）——请按模板注明")
+        if re.search(r"narrative\s+spine|叙事主线|one[- ]sentence argument|一句话论证", text, flags=re.I):
+            report.add("PASS", "题目分析报告含 Narrative Spine（一句话论证 / headline strength / claim–evidence 表）")
+        else:
+            report.add("WARN", "题目分析报告未含 §8 Narrative Spine（一句话论证 / headline strength / "
+                               "Claim–Evidence–Boundary 表）——论文手将缺少叙事主线，"
+                               "见 references/论文叙事/论文叙事方法论.md §2")
 
     term_path = project / "术语表格.md"
     if not term_path.exists():
@@ -879,6 +909,45 @@ def check_paper(report, project):
         report.add("WARN", f"Firstly/Secondly/Thirdly/Finally 出现 {seq} 次（>2），存在 AI 味风险")
     else:
         report.add("PASS", f"Firstly/Secondly/Finally 出现 {seq} 次（≤2）")
+
+    # ---- 7b) 防御性写作（自弱表达）----
+    def_hits = {}
+    for pat in DEFENSIVE_TELLS:
+        n = len(re.findall(pat, clean, flags=re.I))
+        if n:
+            def_hits[pat] = n
+    total_def = sum(def_hits.values())
+    if total_def == 0:
+        report.add("PASS", "未发现防御性自弱表达（unfortunately / merely / fails to / we could not 等）")
+    else:
+        report.add("WARN", f"防御性写作线索 {total_def} 处：{list(def_hits)[:6]}"
+                           "——按 references/论文叙事/反防御写作.md 改为边界表述或删去")
+
+    # ---- 7c) 实验报告腔：过程流水账 ----
+    rep_hits = {}
+    for pat in REPORT_TELLS:
+        n = len(re.findall(pat, clean, flags=re.I))
+        if n:
+            rep_hits[pat] = n
+    total_rep = sum(rep_hits.values())
+    if total_rep == 0:
+        report.add("PASS", "未发现过程流水账式叙述（we first ... then ...）")
+    elif total_rep <= 3:
+        report.add("WARN", f"过程流水账线索 {total_rep} 处：{list(rep_hits)[:6]}"
+                           "——检查是否按时间顺序叙述（references/论文叙事/去报告化.md）")
+    else:
+        report.add("WARN", f"过程流水账线索 {total_rep} 处（偏多）："
+                           f"{sorted(rep_hits, key=rep_hits.get, reverse=True)[:6]}"
+                           "——Results 应按 claim 组织，不按实验时间顺序")
+
+    # ---- 7d) 图先行段落（claim-first 检查）----
+    paras = [p.strip() for p in re.split(r"\n\s*\n", clean) if p.strip()]
+    fig_first = [p for p in paras if FIGURE_FIRST_RE.search(p)]
+    if len(fig_first) >= 3:
+        report.add("WARN", f"{len(fig_first)} 个段落以 'As shown in Figure/Table' 开头——"
+                           "应改为 claim-first 的主题句，图号放句中或句末")
+    else:
+        report.add("PASS", f"图先行段落 {len(fig_first)} 个（<3）")
 
     # ---- 8) 图表引用完整性 ----
     figures_dir = project / "figures"

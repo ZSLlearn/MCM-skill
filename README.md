@@ -57,6 +57,7 @@
 - 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法
 - 💻 **代码模板**：Python 代码模板，符合美赛正文可读的出版级图表标准
 - 📄 **论文规范**：美赛专用模板，包含 Summary Sheet、Assumptions、Model Justification、Sensitivity/Error/Stability、Strengths & Weaknesses 等必写章节，符合 25 页硬约束
+- 🎤 **论文叙事（反防御 + 去报告化）**：论文是学术发布会，不是实验报告——`references/论文叙事/` 提供一句话论证 / headline strength / Claim–Evidence–Boundary 表、自弱词黑名单、Weaknesses 写成"适用边界"、Results 按 claim 组织、claim-first 段落、Introduction 漏斗；建模手在 `题目分析报告.md §8` 起草叙事主线，论文手写作前必读、审查 agent 取证、`check_review.py` 启发式扫防御词 / 过程流水账 / 图先行段落
 - 🎨 **出版级绘图**：`tools/figure` 科研可视化子 skill（数据剖析 → 图表契约 → 选图 → 绘制 → 自检 → 导出，含 Nature 布局观察与 18 条避坑）+ `scripts/plot_style.py` 增色 helper + **17 个**论文级绘图模板；**默认 5.9 in 正文宽、单面板**，多面板必须先分配证据角色（setup/主证据/对照/消融/分层/正交验证/扰动/边界/机理）并采用 hero + 从属的不等分布局；语义角色固定，配色组可选（默认 mcm，项目级锁定）
 - 🧭 **论文示意图**：Our Work 总体框架图（Figure 1，整合整篇工作）、数据管线、算法架构、机理/反馈、决策/政策流程；**Mermaid** 做逻辑/低–中密度（`.mmd` → SVG + PNG），**HTML/CSS** 做高密度架构图（`.html` → PDF + PNG），Matplotlib/TikZ 兜底
 - 📚 **数据源目录**：`tools/data_sources` 按题型/领域检索公开数据集（`--fast` 只出无需账号/订阅/重格式的源），附获取协议、来源台账模板与 `check_ledger.py` 检查
@@ -74,7 +75,7 @@
 - 📝 **Markdown 撰写 → 终稿导出**：写作与审阅阶段用 Markdown（`paper.md`，支持 LaTeX 公式）；终审通过后按 `references/终稿导出与交付冻结.md` 二选一导出（LaTeX 出 PDF / Word 自转 PDF），之后改动只进所选那条线的源文件
 - 🏆 **美赛适配**：建模策略、论文结构、英文表达、AI 披露全面适配 MCM/ICM 评审标准
 - 📄 **O 奖语料**：24 篇 2022/2023 美赛 O 奖论文 + 12 篇真实 Summary 原文，供对照学习
-- ⚠️ **避坑指南**：整理了 6 项致命错误 + 23 个竞赛常见错误、时间管理建议、提交前终极检查清单
+- ⚠️ **避坑指南**：整理了 6 项致命错误 + 25 个竞赛常见错误（含防御性写作、实验报告腔）、时间管理建议、提交前终极检查清单
 
 ## 🔄 工作流程
 
@@ -179,9 +180,9 @@ flowchart TB
 
 |        阶段        | 任务                                                                                 | 产出                        |
 | :----------------: | ------------------------------------------------------------------------------------ | --------------------------- |
-| **建模分析** | 题目分析、模型选择、算法设计、英文术语规范，使用pdf/xlsx skill读取题目和数据         | 分析报告 + 术语表           |
+| **建模分析** | 题目分析、模型选择、算法设计、英文术语规范、**Narrative Spine（一句话论证 + claim–evidence 表）**，使用pdf/xlsx skill读取题目和数据 | 分析报告 + 术语表 |
 | **代码实现** | 代码编写、结果求解、结果验证、迭代改进、数据可视化、文档说明，使用xlsx skill处理表格 | 代码 + 结果 + 图表 + README |
-| **论文撰写** | 资料收集、论文规划、英文撰写、Summary 打磨，使用 Markdown 格式撰写论文               | `paper.md` + `AI_Use_Report.md` |
+| **论文撰写** | 资料收集、论文规划、**叙事设计（反防御 + 去报告化）**、英文撰写、Summary 打磨，使用 Markdown 格式撰写论文 | `paper.md` + `AI_Use_Report.md` |
 
 ### 四角色介绍
 
@@ -234,7 +235,7 @@ MCM-skill/
 ├── .claude/              # 独立审查 agent（math-reviewer，可选）
 ├── scripts/              # 绘图工具箱（plot_style / figure_audit）
 ├── assets/               # 算法资源库 + 期刊配色 + 绘图模板
-├── references/           # 角色/模板/避坑/优秀论文/摘要写作/AI使用报告/终稿导出
+├── references/           # 角色/模板/避坑/优秀论文/摘要写作/论文叙事/AI使用报告/终稿导出
 └── tools/                # 附带的子skill（docx/pdf/xlsx/paper_search/data_sources/review/figure/latex）
 ```
 
@@ -377,6 +378,11 @@ MCM-skill/
 │   │   ├── 摘要写作方法论.md   # 入口：起草 → 二次验证 → 定稿
 │   │   ├── Summary语料.md      # 12 篇 O 奖 Summary 原文 + 结构观察
 │   │   └── analysis/templates/mistakes/checklist/example.md
+│   ├── 论文叙事/               # 论文叙事方法学（反防御 + 去报告化）
+│   │   ├── 论文叙事方法论.md   # 入口：一句话论证 / headline strength / Claim–Evidence–Boundary / 证据分配
+│   │   ├── 反防御写作.md       # 自弱词黑名单、不利结果处置、Weaknesses 写成适用边界
+│   │   ├── 去报告化.md         # 实验报告腔 → 论文腔：宏观章节 moves + 微观 claim-first 段落
+│   │   └── 自查清单.md         # N/D/M/P/F 五组可勾选清单
 │   └── AI使用报告/             # COMAP AI 政策合规模块
 │       ├── README.md           # 模块入口（触发/流程/红线/门禁）
 │       ├── 规范与红线.md

@@ -57,6 +57,8 @@ Agent 工具调用：
 3. 假设是否**每一条都有 Justification**，且假设之间不互相矛盾？
 4. 假设是否过强，强到把题目本身简化了（例如直接假设数据正态分布而没有检验）？
 5. 术语表是否与题目数据口径一致，量纲是否自洽？
+5a. **叙事主线**：题目分析报告是否含 `§8 Narrative Spine`（一句话论证 / headline strength /
+    Claim–Evidence–Boundary 表）？每个 claim 是否有证据，或已安排补证据？
 
 ## B. 求解与结果（programming 阶段）
 6. 数值量级是否符合现实（人口不能是负数，比例不能 >1，金额量级是否合理）？
@@ -85,6 +87,15 @@ Agent 工具调用：
 16. 是否还有中文字符或中文标点残留。
 17. 原创性：是否存在与公开 O 奖论文高度相似的段落、图或公式结构（你无法联网比对，
     就判断"这一段是否像是从别处整体搬来的"——语气突变、符号体系突变都是信号）。
+17a. **叙事主线**：是否有一句话论证与 headline strength？每一节是否服务于它？
+    每个 Results 小节是否 = 一个 claim（按 claim 组织而非实验时间顺序）？每张图是否承担一项论证职责？
+17b. **反防御**：是否有 `unfortunately / merely / only achieves / fails to / we could not /
+    due to time constraints / admittedly` 等自弱词？Weaknesses 是否写成"适用边界"
+    （条件 + 量化后果 + 缓解 + 适用范围）而不是自我否定？局限是否出现在贡献建立之前？
+    Conclusion 是否临门自我否定？
+17c. **去报告化（宏观 + 微观）**：Introduction 是否漏斗、缺口是否明确命名？
+    段落是否 claim-first（不是 `As shown in Figure N` 开头）？是否有 `we first ... then ... finally ...`
+    过程流水账？Validation 是否置信度建设而不是自我审查？
 18. **Figure 1 / Our Work（可选约定）**：若团队采用，Introduction 的 Our Work 是否引用 Figure 1？图是否覆盖
     输入→数据/假设→各子问题模型→结果→验证→结论？正文是否有读图指引？
 19. **Data Sources**：是否点名数据集/发布机构/访问日期？与台账、References 是否一致？
