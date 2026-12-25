@@ -68,7 +68,7 @@
 - 🛠️ **附带子skill**：`tools/` 附带 docx、pdf、xlsx、paper_search、data_sources、review、figure、latex 等子skill 目录（含各自 SKILL.md 与脚本），支持：
   - 📑 **pdf skill**：读取PDF题目、提取文本和表格数据
   - 📊 **xlsx skill**：处理Excel表格数据、结果输出，使用公式而非硬编码
-  - 🔎 **paper_search skill**：免费三源（OpenAlex / arXiv / CrossRef）搜学术论文；支持按年份 / 引用 / 日期排序、`--doi` 复核（OpenAlex 建议设 `OPENALEX_API_KEY`）
+  - 🔎 **paper_search skill**：免费三源（OpenAlex / arXiv / CrossRef）搜学术论文；支持按年份 / 引用 / 日期排序、`--doi` 复核（OpenAlex 建议设 `OPENALEX_API_KEY`）；含读文献（三遍法 / 阅读卡 / 对比矩阵）
   - 📚 **data_sources skill**：按题型/领域检索公开数据集，记录来源/许可/访问日期/引用
   - 📋 **review skill**：阶段门禁自动检查（`check_review.py`）
   - 📝 **docx skill**：仅用于**读取** Word 输入（本 skill 不产出 docx，论文与报告均为 Markdown）

@@ -94,6 +94,20 @@ export https_proxy=http://127.0.0.1:10090
 
 ---
 
+## 读文献（不只是搜）
+
+搜索返回的是元数据 + 摘要；**不能只看摘要就决定采用方法**。按 [references/reading_and_analysis.md](references/reading_and_analysis.md) 做：
+
+1. **三遍阅读**：Pass 1 筛选（2–3 分钟）→ Pass 2 方法理解（10–20 分钟，只对候选）→ Pass 3 精读（只对被选/创新档方法）。读到什么程度要标注：`abstract` / `method` / `full`。
+2. **写阅读卡**：模板 `templates/文献阅读卡.md` → `PROJECT_ROOT/文献阅读卡.md`；字段：问题/数据、方法骨架、关键公式、假设与边界、报告指标与条件、局限/失败模式、对本题的迁移、风险与验证、决定（adopt/adapt/reject）、读到什么程度。
+3. **方法对比矩阵**：放进 `文献阅读卡.md`，供三档方案与 `2.1 Justification` 使用；三档文献栏写**方法要点 + 适配点**，不只贴 DOI。
+4. **写迁移差异（adaptation delta）**：采用什么 / 改什么（数据尺度、约束、目标、时间粒度）/ 为什么能迁移 / 怎么验证 → `题目分析报告.md §2.4`。
+5. **引用诚实**：只引用读过的（至少 abstract + method）；abstract-only 标注；survey 用于背景并追原始方法论文；每篇引用对应 `Supports`。
+
+> 找不到全文时用摘要 + 公开元数据并标 `abstract-only`；不要编造方法细节。PDF 用 `tools/pdf/SKILL.md` 读；下载的 PDF 只本地阅读，不入库、不随论文提交。
+
+---
+
 ## 返回字段
 
 **OpenAlex / CrossRef / arXiv** 都尽量给出：`title`、`authors`、年份、引用数、DOI（arXiv 可能无 DOI）、venue/来源、abstract。
