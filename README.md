@@ -54,7 +54,7 @@
 - 🔄 **三阶段协作**：建模分析、代码实现、论文撰写，各司其职
 - 🎓 **指导教师把关**：赛前思路启发 + 三阶段门禁审查 + 终稿全面审查，不通过不放行
 - 🌐 **全英文产出**：论文 Markdown 正文、图表文字、术语表一律英文，Summary 单独打磨
-- 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法
+- 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法（速查起点，不是白名单；库外文献方法可用，写 DOI + justification）
 - 💻 **代码模板**：Python 代码模板，符合美赛正文可读的出版级图表标准
 - 📄 **论文规范**：美赛专用模板，包含 Summary Sheet、Assumptions、Model Justification、Sensitivity/Error/Stability、Strengths & Weaknesses 等必写章节，符合 25 页硬约束
 - 🎤 **论文叙事（反防御 + 去报告化）**：论文是学术发布会，不是实验报告——`references/论文叙事/` 提供一句话论证 / headline strength / Claim–Evidence–Boundary 表、自弱词黑名单、Weaknesses 写成"适用边界"、Results 按 claim 组织、claim-first 段落、Introduction 漏斗；建模手在 `题目分析报告.md §8` 起草叙事主线，论文手写作前必读、审查 agent 取证、`check_review.py` 启发式扫防御词 / 过程流水账 / 图先行段落

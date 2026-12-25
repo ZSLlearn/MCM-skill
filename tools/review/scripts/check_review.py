@@ -99,6 +99,10 @@ MODEL_KEYWORDS = [
     "spatial autocorrelation", "Moran", "differential evolution",
     "tabu search", "projection pursuit", "coupling coordination",
     "CP-SAT", "metapopulation", "SIR", "SEIR",
+    # 文献 / 新方法（资源库是速查不是白名单；仅用于识别方法名，不代表必须在库内）
+    "Transformer", "attention", "reinforcement learning", "强化学习", "diffusion model",
+    "PINN", "physics-informed", "Koopman", "Kalman", "hidden Markov", "HMM",
+    "GRU", "autoencoder", "state space", "state-space", "Bayesian optimization",
 ]
 
 # 题目分析报告的必需章节（对应 建模手说明.md 的文档模板）
@@ -514,7 +518,8 @@ def check_model_selection(report, project):
     sec_model = find_section(text, "2. Model Selection") or find_section(text, "二、模型选择") or text
     chosen = sorted(set(match_keywords(sec_model, MODEL_KEYWORDS)))
     if not chosen:
-        report.add("FAIL", "模型选择区未能识别到任何已知模型/算法关键词——所选模型不明确，请写明具体模型")
+        report.add("WARN", "模型选择区未识别到关键词表中的方法名——请写模型/算法的英文全名 + 文献 DOI；"
+                           "资源库是速查、不是白名单，文献新方法/自研方法同样可用（只需写清 justification）")
         return
     report.add("PASS", f"识别到所选模型/算法：{'、'.join(chosen[:10])}")
 
@@ -532,7 +537,8 @@ def check_model_selection(report, project):
         if overlap:
             report.add("PASS", f"所选模型与题型（{'、'.join(matched_types)}）推荐算法匹配：{'、'.join(overlap[:8])}")
         else:
-            report.add("WARN", f"所选模型 {'、'.join(chosen[:6])} 不在该题型推荐算法中——选型依据需人工复核")
+            report.add("WARN", f"所选模型 {'、'.join(chosen[:6])} 不在该题型推荐表中——推荐表是速查、不是白名单；"
+                               "以本题数据/机理/约束 + 文献依据为准（人工复核）")
 
     # 2) 模型在算法资源库中存在性
     in_lib, not_in_lib = [], []
@@ -545,7 +551,7 @@ def check_model_selection(report, project):
     if in_lib:
         report.add("PASS", f"所选模型在算法资源库中：{'、'.join(in_lib[:8])}")
     if not_in_lib:
-        report.add("WARN", f"所选模型不在算法资源库中（可能为自研/扩展，须写 Justification）：{'、'.join(not_in_lib[:6])}")
+        report.add("WARN", f"所选模型不在资源库速查表（允许：文献方法/自研扩展；须写英文全名 + 文献 DOI + Justification）：{'、'.join(not_in_lib[:6])}")
 
     # 3) Justification（美赛核心）
     just = find_section(text, "2.1 Justification of Model Choice")

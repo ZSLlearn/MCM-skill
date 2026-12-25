@@ -96,7 +96,7 @@ agent_created: true
 
 **先读取** `references/roles/建模手说明.md`。
 **先调研**：用 `references/Outstanding Thesis/MCM/标签索引.md` 定位同题号优秀论文，参考其模型组合与算法求解思路（参考不照搬）。
-**三档方案**：用 `assets/README.md`、`references/建模常见模式.md` 与 `tools/paper_search` 搜集模型 / 算法 / 文献；先产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`，每档含模型算法、可核验文献 DOI、数据假设、可行性、验证、风险与回退），**交用户选定一档**并写入 Selected；未回复默认中庸。未选两档留作论文 Model Justification 的候选对比。
+**三档方案**：用 `assets/README.md`、`references/建模常见模式.md`（**速查起点，不是白名单**）与 `tools/paper_search` 搜集模型 / 算法 / 文献；先产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`，每档含模型算法、可核验文献 DOI、数据假设、可行性、验证、风险与回退），**交用户选定一档**并写入 Selected；未回复默认中庸。未选两档留作论文 Model Justification 的候选对比。
 **产出**：`题目分析报告.md`（含 `§2.5 三档方案 + 用户选择` 与 `§8 Narrative Spine`：一句话论证 + headline strength + Claim–Evidence–Boundary 表，见 `references/论文叙事/论文叙事方法论.md`）+ `术语表格.md`（术语以**英文**为准，供英文论文直接取用）+ `数据来源台账.md`（使用外部数据时）+ `figure_plan.md`（建议含 Figure 1 Our Work 总体框架图规划）。不写代码。
 **数据**：题目无附件或附件不足时，用 `tools/data_sources` 检索公开数据源，按
 `tools/data_sources/references/acquisition_protocol.md` 记录来源、许可、访问日期与引用；
@@ -178,7 +178,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 
 | 资源                | 路径                                            | 用途                                         |
 | ------------------- | ----------------------------------------------- | -------------------------------------------- |
-| **算法库**    | `assets/README.md`                              | 7大类60+算法速查索引，按题型匹配算法         |
+| **算法库**    | `assets/README.md`                              | 7大类60+算法速查索引，按题型匹配算法（**速查起点，不是白名单**；库外文献方法可用，写 DOI + justification）         |
 | **角色指南**  | `references/roles/指导教师说明.md / 建模手说明.md / 编程手说明.md / 论文手说明.md` | 四个角色的详细工作流程和规范                 |
 | **论文模板**  | `references/美赛论文模板.md`                    | 美赛论文结构模板，含 25 页硬约束与 Summary Sheet 格式 |
 | **避坑指南**  | `references/常见错误与避坑指南.md`              | 6 项赛前官方规则类致命错误 + 23 个常见错误 + 终极检查清单 + 翻车案例 |
