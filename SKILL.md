@@ -96,7 +96,8 @@ agent_created: true
 
 **先读取** `references/roles/建模手说明.md`。
 **先调研**：用 `references/Outstanding Thesis/MCM/标签索引.md` 定位同题号优秀论文，参考其模型组合与算法求解思路（参考不照搬）。
-**产出**：`题目分析报告.md`（含 `§8 Narrative Spine`：一句话论证 + headline strength + Claim–Evidence–Boundary 表，见 `references/论文叙事/论文叙事方法论.md`）+ `术语表格.md`（术语以**英文**为准，供英文论文直接取用）+ `数据来源台账.md`（使用外部数据时）+ `figure_plan.md`（建议含 Figure 1 Our Work 总体框架图规划）。不写代码。
+**三档方案**：用 `assets/README.md`、`references/建模常见模式.md` 与 `tools/paper_search` 搜集模型 / 算法 / 文献；先产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`，每档含模型算法、可核验文献 DOI、数据假设、可行性、验证、风险与回退），**交用户选定一档**并写入 Selected；未回复默认中庸。未选两档留作论文 Model Justification 的候选对比。
+**产出**：`题目分析报告.md`（含 `§2.5 三档方案 + 用户选择` 与 `§8 Narrative Spine`：一句话论证 + headline strength + Claim–Evidence–Boundary 表，见 `references/论文叙事/论文叙事方法论.md`）+ `术语表格.md`（术语以**英文**为准，供英文论文直接取用）+ `数据来源台账.md`（使用外部数据时）+ `figure_plan.md`（建议含 Figure 1 Our Work 总体框架图规划）。不写代码。
 **数据**：题目无附件或附件不足时，用 `tools/data_sources` 检索公开数据源，按
 `tools/data_sources/references/acquisition_protocol.md` 记录来源、许可、访问日期与引用；
 拿不到就写假设 + 敏感性分析，不得编造。
@@ -223,6 +224,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 13. **交接即冻结**：终审通过且用户要求后才导出终稿（LaTeX 或 Word 二选一）；转换完成即冻结 `paper.md`，此后改动只进所选格式的源文件，杜绝 md/终稿双源并行
 14. **论文是学术发布会，不是实验报告**：先找唯一卖点（headline strength），用一句话论证串起全文；Results 按 claim 组织、段落 claim-first、Introduction 漏斗；不写过程流水账（见 `references/论文叙事/论文叙事方法论.md`）
 15. **反防御写作（不等于夸大）**：不写 `unfortunately / merely / fails to / we could not / due to time constraints` 等自弱词；Weaknesses 写成"适用边界"（条件 + 量化后果 + 缓解），不写自我否定；Conclusion 不临门自我否定；反防御只改措辞与组织，**不改事实、不删影响结论的证据**（见 `references/论文叙事/反防御写作.md`）
+16. **建模先给三档方案**：搜集文献 / 算法 / 模型后，产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（每档含可核验文献 DOI、可行性、验证与风险；创新档给回退），**交用户选择**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比（见 `references/roles/建模手说明.md` 第二步）
 
 ## 典型使用场景
 

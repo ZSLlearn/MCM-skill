@@ -611,6 +611,17 @@ def check_modeling(report, project):
             report.add("WARN", "题目分析报告未含 §8 Narrative Spine（一句话论证 / headline strength / "
                                "Claim–Evidence–Boundary 表）——论文手将缺少叙事主线，"
                                "见 references/论文叙事/论文叙事方法论.md §2")
+        has_tiers = bool(re.search(r"三档方案|Plan Options", text, flags=re.I) or
+                         all(k in text for k in ("保守", "中庸", "创新")))
+        if has_tiers:
+            report.add("PASS", "题目分析报告含三档方案（创新 / 中庸 / 保守）")
+            if re.search(r"Selected\s*[:：]|已选\s*[:：]|选定\s*[:：]|用户确认\s*[:：]", text, flags=re.I):
+                report.add("PASS", "三档方案记录了用户选择（Selected）")
+            else:
+                report.add("WARN", "三档方案未记录用户选择（Selected / 理由）——停问用户选一档；未回复默认中庸")
+        else:
+            report.add("WARN", "题目分析报告未含 §2.5 三档方案（创新 / 中庸 / 保守）+ 用户选择——"
+                               "建模阶段应先做文献/算法/模型搜集并给三档方案（见 references/roles/建模手说明.md 第二步）")
 
     term_path = project / "术语表格.md"
     if not term_path.exists():
