@@ -186,7 +186,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 | **Summary 语料** | `references/摘要写作/Summary语料.md`            | 12 篇 O 奖 Summary 原文 + 结构观察（只读学写法，严禁复制） |
 | **PDF处理**   | `tools/pdf/SKILL.md`                            | 读取题目PDF、提取文本表格                    |
 | **Excel处理** | `tools/xlsx/SKILL.md`                           | 处理数据表格、结果输出                       |
-| **论文搜索**  | `tools/paper_search/SKILL.md`                   | OpenAlex API 学术论文搜索                    |
+| **论文搜索**  | `tools/paper_search/SKILL.md`                   | 免费三源：OpenAlex（广泛）/ arXiv（最新预印本）/ CrossRef（回退 + DOI 复核）；年份 / 排序 / DOI 核验 |
 | **数据源目录** | `tools/data_sources/SKILL.md` + `catalog.json` + `scripts/lookup.py` | 按题型/领域检索公开数据集；获取协议、来源台账、引用格式 |
 | **数据来源台账** | `tools/data_sources/templates/数据来源台账.md` + `scripts/check_ledger.py` | 每个外部数据集登记 URL/访问日期/版本/许可/引用；门禁检查 |
 | **论文示意图** | `tools/figure/references/chart-types/schematic.md` + `api-templates/schematic_recipes.md` + `templates/schematic/` + `scripts/render_mermaid.py` + `scripts/render_html.py` | Mermaid 做逻辑/低–中密度；HTML 做高密度 Our Work/架构图；Matplotlib/TikZ 兜底 |

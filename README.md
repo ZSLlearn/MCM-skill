@@ -68,7 +68,7 @@
 - 🛠️ **附带子skill**：`tools/` 附带 docx、pdf、xlsx、paper_search、data_sources、review、figure、latex 等子skill 目录（含各自 SKILL.md 与脚本），支持：
   - 📑 **pdf skill**：读取PDF题目、提取文本和表格数据
   - 📊 **xlsx skill**：处理Excel表格数据、结果输出，使用公式而非硬编码
-  - 🔎 **paper_search skill**：通过OpenAlex API搜索学术论文，提供参考文献支持
+  - 🔎 **paper_search skill**：免费三源（OpenAlex / arXiv / CrossRef）搜学术论文；支持按年份 / 引用 / 日期排序、`--doi` 复核（OpenAlex 建议设 `OPENALEX_API_KEY`）
   - 📚 **data_sources skill**：按题型/领域检索公开数据集，记录来源/许可/访问日期/引用
   - 📋 **review skill**：阶段门禁自动检查（`check_review.py`）
   - 📝 **docx skill**：仅用于**读取** Word 输入（本 skill 不产出 docx，论文与报告均为 Markdown）
@@ -297,25 +297,26 @@ MCM-skill/
 
 ## ⚙️ 配置说明
 
-> **运行时依赖（按需）**：求解与脚本基于 Python 3。基础解题需 `numpy pandas scipy scikit-learn matplotlib openpyxl`；`tools/pdf` 需 `pdfplumber`/`pypdf`，`tools/docx` 需 `python-docx`（仅读取 Word 输入用），`tools/xlsx` 公式重算需本机 LibreOffice，`paper_search` 需联网并按下方配置邮箱。未装对应库时，对应子skill 的自动能力不可用，其余功能不受影响。
+> **运行时依赖（按需）**：求解与脚本基于 Python 3。基础解题需 `numpy pandas scipy scikit-learn matplotlib openpyxl`；`tools/pdf` 需 `pdfplumber`/`pypdf`，`tools/docx` 需 `python-docx`（仅读取 Word 输入用），`tools/xlsx` 公式重算需本机 LibreOffice，`paper_search` 需联网（OpenAlex 建议设 `OPENALEX_API_KEY`；arXiv / CrossRef 免 key）。未装对应库时，对应子skill 的自动能力不可用，其余功能不受影响。
 
-### 🔎 Paper Search 邮箱配置
+### 🔎 Paper Search 配置（免费）
 
-`paper_search` skill 使用 **OpenAlex API** 搜索学术论文，需要提供邮箱地址以使用礼貌池（Polite Pool）提高API访问限制。
+`paper_search` skill 使用三个免费来源：**OpenAlex**（跨学科；建议设免费 `OPENALEX_API_KEY`，无 key 共享每日额度易 429）、**arXiv**（最新预印本）、**CrossRef**（回退 / DOI 复核）。`--email` / `--mailto` 可选（向后兼容）。检索策略见 `tools/paper_search/references/search_strategy.md`。
 
-| 项目               | 说明                       |
-| ------------------ | -------------------------- |
-| **API 地址** | https://api.openalex.org   |
-| **文档**     | https://docs.openalex.org/ |
-| **认证方式** | 无需API Key，仅需提供邮箱  |
-| **费用**     | 完全免费                   |
+| 项目 | 说明 |
+|---|---|
+| **来源** | OpenAlex / arXiv / CrossRef（均免费） |
+| **OpenAlex API** | https://api.openalex.org |
+| **文档** | https://docs.openalex.org/ |
+| **认证方式** | OpenAlex 建议免费 API key（`OPENALEX_API_KEY`）；`--email/--mailto` 可选；arXiv / CrossRef 免 key |
+| **费用** | 完全免费（不使用付费 Scopus / ScienceDirect） |
 
 **1. 命令行运行脚本时传入**
 
 ```bash
 python tools/paper_search/scripts/openalex_scholar.py \
-  --query "sensitivity analysis model" \
-  --email "your-email@example.com"
+  --query "sensitivity analysis model" --year-from 2021 --sort cited_by_count \
+  --email "your-email@example.com"   # 邮箱可选；建议设 OPENALEX_API_KEY
 ```
 
 **2. 代码中调用时传入**
@@ -329,13 +330,13 @@ papers = scholar.search_papers("linear programming optimization")
 
 **3. 在各角色文档中使用**
 
-建模手和论文手在使用 `paper_search skill` 时，需要按上述方式提供邮箱地址。建议在建模分析阶段统一配置好邮箱，后续搜索时自动使用。
+建模手和论文手建议在建模分析阶段设置 `OPENALEX_API_KEY`；arXiv / CrossRef 无需 key。检索策略/新鲜度/去重/留痕见 `tools/paper_search/references/search_strategy.md`。
 
 #### 注意事项
 
-- 📧 邮箱必须是有效的邮箱地址格式
-- 🚀 使用礼貌池可提高API访问速率和限制
-- 🔒 OpenAlex 仅将邮箱用于速率限制管理，不会发送垃圾邮件
+- 🔑 OpenAlex 建议设置免费 `OPENALEX_API_KEY`（无 key 共享每日额度，易 429）；`--email/--mailto` 可选
+- 🆕 近 1–2 年新预印本用 arXiv（`arxiv_search.py --sort date`）；CrossRef（`crossref_search.py`）作免费回退
+- 🧪 引用前用 `--doi` 复核；策略 / 去重 / 留痕见 `tools/paper_search/references/search_strategy.md`
 
 ---
 

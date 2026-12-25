@@ -1,202 +1,141 @@
 ---
 name: paper_search
-description: "Search academic papers via OpenAlex API for math modeling references. Invoke when user needs literature search, paper references, or when writing papers requires citations."
+description: "Search academic papers for MCM/ICM modeling and references via free sources: OpenAlex (cross-disciplinary, year filters, citation/date sort, DOI verification), arXiv (fresh CS/physics/math preprints), CrossRef (free fallback / DOI verification). Invoke when user needs literature search, paper references, or when writing papers requires citations."
 ---
 
-# Paper Search Skill - 论文搜索技能
+# Paper Search Skill — 论文搜索（MCM 版）
 
-本技能通过 **OpenAlex API** 实现学术论文搜索功能，为数学建模论文撰写提供参考文献支持。
+**三个免费来源**，不需要付费订阅：
 
----
+| 脚本 | 来源 | 适合 | 需要 API key？ |
+|---|---|---|---|
+| `scripts/openalex_scholar.py` | OpenAlex（跨学科；收录 CrossRef / PubMed / arXiv 收录的作品） | 默认、广泛 | 可选（免费 key，**强烈建议**） |
+| `scripts/arxiv_search.py` | arXiv 官方 API | **最新预印本**（CS / 物理 / 数学 / 工程） | 否 |
+| `scripts/crossref_search.py` | CrossRef REST | 正式发表元数据 + DOI 复核；OpenAlex 限流时回退 | 否（可选 mailto） |
 
-## 功能概述
-
-| 功能 | 说明 |
-|------|------|
-| **论文搜索** | 通过关键词搜索相关学术论文 |
-| **摘要获取** | 自动重建并返回论文摘要 |
-| **引用格式化** | 生成标准的引用格式 |
-| **多字段搜索** | 支持标题、摘要、作者等多字段搜索 |
+> 检索策略/去重/留痕/失败回退见 **[references/search_strategy.md](references/search_strategy.md)**。
 
 ---
 
-## 使用场景
+## 快速使用
 
-在以下情况下使用本技能：
-
-1. **建模分析阶段**：查找模型相关的理论文献
-2. **论文撰写阶段**：为论文添加参考文献引用
-3. **算法验证阶段**：查找算法的原始论文
-4. **用户请求**：用户明确要求搜索论文或文献
-
----
-
-## 配置要求
-
-### 邮箱配置（必需）
-
-OpenAlex API 要求提供邮箱地址以使用礼貌池（Polite Pool）：
-
-```
-使用前必须配置邮箱地址：
-- 用于礼貌池访问，提高API限制
-- 必须是有效的邮箱地址
-```
-
----
-
-## 搜索流程
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      论文手/建模手                           │
-│  (需要引用文献时调用搜索工具)                                 │
-└──────────────────────┬──────────────────────────────────────┘
-                       │ 调用 search_papers
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                 openalex_scholar.py                         │
-│  (论文搜索脚本 - 封装 OpenAlex API 调用)                     │
-└──────────────────────┬──────────────────────────────────────┘
-                       │ HTTP GET 请求
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│              OpenAlex API (https://api.openalex.org)        │
-│  - 免费学术搜索引擎                                         │
-│  - 支持论文标题、摘要、作者、引用次数等字段                  │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 使用方法
-
-### 方法一：运行搜索脚本
+### 1. OpenAlex（默认；广泛 + 可排序/按年份）
 
 ```bash
-python tools/paper_search/scripts/openalex_scholar.py --query "grey prediction model" --email "your@email.com"
+# 权威/奠基：按引用数（脚本会先在相关性候选池里过滤弱相关，再重排）
+python <SKILL_ROOT>/tools/paper_search/scripts/openalex_scholar.py \
+  --query "microgrid stochastic model predictive control" --year-from 2020 --sort cited_by_count --limit 10
+
+# 最新：按发表时间
+python <SKILL_ROOT>/tools/paper_search/scripts/openalex_scholar.py \
+  --query "heat risk canopy interaction" --year-from 2022 --sort publication_date --limit 10
+
+# 按 DOI 精确复核（引用前必做）
+python <SKILL_ROOT>/tools/paper_search/scripts/openalex_scholar.py --doi 10.1109/tia.2019.2918051
+
+# JSON 数组输出（接入 `文献检索记录.json`）
+python <SKILL_ROOT>/tools/paper_search/scripts/openalex_scholar.py -q "..." --json
 ```
 
-### 方法二：在代码中调用
+### 2. arXiv（近 1–2 年新预印本；无 key）
 
-```python
-from openalex_scholar import OpenAlexScholar
+```bash
+# 最新提交优先
+python <SKILL_ROOT>/tools/paper_search/scripts/arxiv_search.py \
+  --query "microgrid rolling horizon" --year-from 2024 --sort date --limit 10
 
-scholar = OpenAlexScholar(email="your@email.com")
-papers = scholar.search_papers("linear programming optimization")
-
-for paper in papers:
-    print(f"标题: {paper.title}")
-    print(f"作者: {', '.join(paper.authors)}")
-    print(f"年份: {paper.publication_year}")
-    print(f"引用: {paper.citation_format}")
-    print(f"DOI: {paper.doi}")
-    print("---")
+# 限定分类（CS/数学/工程/物理：cs.LG, cs.AI, math.OC, eess.SY, stat.ML, physics.soc-ph）
+python <SKILL_ROOT>/tools/paper_search/scripts/arxiv_search.py \
+  --query "battery degradation" --cats eess.SY,math.OC --year-from 2023
 ```
 
-### 方法三：获取字典格式数据
+可用 arXiv 语法：`all:"phrase"`、`cat:eess.SY`、`AND` / `OR`。
 
-```python
-from openalex_scholar import OpenAlexScholar
+### 3. CrossRef（免费回退 + DOI 复核）
 
-scholar = OpenAlexScholar(email="your@email.com")
-papers = scholar.search_papers("linear programming optimization")
-
-for paper in papers:
-    paper_dict = paper.to_dict()
-    print(f"标题: {paper_dict['title']}")
-    print(f"作者: {paper_dict['authors']}")
-    print(f"年份: {paper_dict['publication_year']}")
-    print(f"引用: {paper_dict['citation_format']}")
-    print("---")
+```bash
+python <SKILL_ROOT>/tools/paper_search/scripts/crossref_search.py \
+  --query "stochastic mpc microgrid" --year-from 2021 --sort citations --limit 10
+python <SKILL_ROOT>/tools/paper_search/scripts/crossref_search.py --doi 10.1016/j.jprocont.2016.04.008
 ```
 
 ---
 
-## 返回字段说明
+## 配置
 
-### Paper 对象属性
+### OpenAlex API key（推荐，免费）
 
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| `title` | str | 论文标题 |
-| `abstract` | str/None | 摘要（从倒排索引重建） |
-| `authors` | List[str] | 作者列表 |
-| `cited_by_count` | int | 被引用次数 |
-| `doi` | str/None | DOI 标识符 |
-| `publication_year` | int/None | 发表年份 |
+OpenAlex 现按 API key 计量；无 key 时共享每日免费额度，容易 `429`。
+免费申请后：
 
-### Paper 对象方法
-
-| 方法 | 返回值 | 说明 |
-|------|--------|------|
-| `citation_format` | str | 格式化引用文本（APA风格） |
-| `to_dict()` | Dict | 转换为字典格式，包含所有字段和citation_format |
-
----
-
-## 引用格式示例
-
-```
-Smith, J., Lee, A., & Chen, R. (2020). A novel approach to grey prediction models.
-Journal of Modelling Practice, 12(3), 45–67. https://doi.org/10.1016/j.example.2020.123456
+```bash
+export OPENALEX_API_KEY="..."          # 或 Windows: setx OPENALEX_API_KEY ...
+# 或命令行：--api-key ...
 ```
 
-> 这是**严格 APA 7** 写法（作者姓在前、句点分隔、卷期页码、DOI 用 `https://doi.org/` 前缀）。
-> `citation_format()` 返回的是简化"APA 风格"，**提交前必须按 APA 7 补齐标点、卷期与 DOI 链接**，
-> 或按 `references/美赛论文模板.md` 的要求全文统一为 IEEE。
+`--email` / `--mailto` 仍保留为向后兼容参数（可选）。
+
+### 网络代理（如需）
+
+```bash
+export http_proxy=http://127.0.0.1:10090
+export https_proxy=http://127.0.0.1:10090
+```
 
 ---
 
-## API 限制与最佳实践
+## 查询策略（简版）
 
-| 项目 | 说明 |
-|------|------|
-| **速率限制** | 使用礼貌池(polite pool)可提高限制 |
-| **必需参数** | 必须提供 `mailto` 邮箱参数 |
-| **返回数量** | 默认返回 8 篇相关论文 |
-| **搜索字段** | 支持标题、摘要、作者等多字段搜索 |
-
----
-
-## 数学建模常用搜索关键词
-
-### 优化算法
-- `linear programming optimization`
-- `genetic algorithm optimization`
-- `particle swarm optimization`
-- `simulated annealing`
-
-### 预测模型（按美赛使用频次排序）
-- `ARIMA time series forecasting`
-- `prophet forecasting`
-- `LSTM neural network prediction`
-- `Bayesian structural time series`
-- `grey prediction model GM(1,1)`（国赛惯用，美赛 A–C 题需强论证，慎作首选）
-
-### 评价方法
-- `analytic hierarchy process AHP`
-- `TOPSIS multi-criteria decision`
-- `entropy weight method`
-- `data envelopment analysis DEA`
-
-### 图论与网络
-- `shortest path algorithm Dijkstra`
-- `minimum spanning tree`
-- `maximum flow network`
-- `vehicle routing problem`
+1. 用**英文** 2–4 个核心概念，不要整句；做 2–3 条变体（宽 → 窄）。
+2. 想权威 → `--sort cited_by_count`；想新鲜 → `--year-from <近 3–5 年>` + `--sort publication_date`（arXiv 用 `--sort date`）。
+3. 每个候选方案（保守 / 中庸 / 创新）至少 1 条**近 5 年**文献；创新档优先近 3 年；方法能追到原始论文。
+4. 每条拟引用用 `--doi` 复核；查不到就换/删，**不得编造**。
+5. 详细规则、去重、`文献检索记录.json` 结构见 [references/search_strategy.md](references/search_strategy.md)。
 
 ---
 
-## 相关文件
+## 返回字段
 
-| 文件 | 说明 |
-|------|------|
-| `scripts/openalex_scholar.py` | OpenAlex 搜索实现脚本 |
+**OpenAlex / CrossRef / arXiv** 都尽量给出：`title`、`authors`、年份、引用数、DOI（arXiv 可能无 DOI）、venue/来源、abstract。
+OpenAlex 额外：`publication_date`、`volume/issue/first_page/last_page`、`openalex_id`。
+arXiv 额外：`arxiv_id`、`published`、`primary_category`。
+
+`citation_format`（OpenAlex 的 `Paper`）是简化 APA 风格；提交前按 **APA 7**（或全文统一的 IEEE）补齐卷期页码与 `https://doi.org/` 链接。
 
 ---
 
-## 参考链接
+## 引用与核验
 
-- [OpenAlex API 文档](https://docs.openalex.org/)
-- [OpenAlex 礼貌池规则](https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication)
+- 正文/References 中每一篇文献都必须真实存在，且能用 `--doi`（或 arXiv ID）复核。
+- 未使用 AI 工具时不要列出 AI 工具条目；使用 AI 时必须列出（见 AI 使用报告规范）。
+- 不复制 O 奖论文的句子/数据；O 奖论文只作结构参考，不作为可引文献。
+
+---
+
+## 检索留痕
+
+建议在 `PROJECT_ROOT/文献检索记录.json` 记录 `queries`（查询、来源、日期、过滤条件）与 `selected`（标题、作者、年份、DOI、来源、支撑什么、档位、是否核验）。结构见 `references/search_strategy.md` §5。
+
+---
+
+## 数学建模常用搜索关键词（英文）
+
+- 优化：`linear programming optimization`、`mixed integer programming scheduling`、`genetic algorithm optimization`、`particle swarm optimization`、`multi-objective NSGA-II`
+- 预测：`ARIMA time series forecasting`、`LSTM forecasting`、`gradient boosting regression`、`Bayesian structural time series`
+- 评价：`analytic hierarchy process AHP`、`entropy weight TOPSIS`、`data envelopment analysis DEA`
+- 图论/网络：`network centrality`、`shortest path algorithm`、`vehicle routing problem`
+- 微分方程/机理：`Lotka-Volterra`、`logistic growth`、`SIR epidemic model`、`optimal control`
+- 数据/不确定：`scenario generation`、`robust optimization uncertainty`、`sensitivity analysis simulation`
+
+---
+
+## 局限与失败处理
+
+| 情况 | 处理 |
+|---|---|
+| OpenAlex 429（无 key 共享额度） | 设 `OPENALEX_API_KEY`，或改用 `crossref_search.py` / `arxiv_search.py` |
+| CrossRef 5xx / 超时 | 重试；仍失败用 OpenAlex / arXiv |
+| arXiv 503 / 超时 | 等 ≥3 秒重试；换查询；先用 OpenAlex / CrossRef |
+| 全部失败 | 报告缺口；不得编造文献；可换同义词/放宽年份 |
+
+> 未接入：Scopus / ScienceDirect（可能需要付费订阅）、Google Scholar（易被拦）、Web of Science（需机构权限）、中文 CNKI/万方（需手工）。如确需，请手工检索并记录来源。
