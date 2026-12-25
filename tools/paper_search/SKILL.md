@@ -65,15 +65,27 @@ python <SKILL_ROOT>/tools/paper_search/scripts/crossref_search.py --doi 10.1016/
 
 ### OpenAlex API key（推荐，免费）
 
-OpenAlex 现按 API key 计量；无 key 时共享每日免费额度，容易 `429`。
-免费申请后：
+- **无 key**：所有请求共享所在网络 IP 的免费日额度（约 $0.10/天），容易 `429`。
+- **免费 key**：个人额度约 $1/天。获取方式：
+  1. 浏览器登录 <https://openalex.org/settings/api-key>（或 <https://openalex.org/settings/api>）创建；
+  2. 或由代理调用 `POST https://api.openalex.org/api-keys`，body `{"email": "<你的邮箱>"}`，打开邮件里的链接激活。
+- **设置（三选一）**：
 
 ```bash
-export OPENALEX_API_KEY="..."          # 或 Windows: setx OPENALEX_API_KEY ...
-# 或命令行：--api-key ...
+# Git Bash / macOS / Linux（当前会话）
+export OPENALEX_API_KEY="你的key"
+# Windows PowerShell（当前会话）
+$env:OPENALEX_API_KEY = "你的key"
+# Windows CMD（当前会话）
+set OPENALEX_API_KEY=你的key
 ```
 
-`--email` / `--mailto` 仍保留为向后兼容参数（可选）。
+  持久化：Windows 用 `setx OPENALEX_API_KEY "你的key"`（新开终端生效）或 PowerShell `[Environment]::SetEnvironmentVariable("OPENALEX_API_KEY","你的key","User")`；Linux/macOS 写入 `~/.bashrc` / `~/.zshrc`。
+- **命令行**：`python .../openalex_scholar.py --query "..." --api-key "你的key"`（优先于环境变量）。
+- **代码**：`OpenAlexScholar(api_key="你的key")`；不传则读取 `OPENALEX_API_KEY`。
+- 脚本用 `Authorization: Bearer` 请求头发送 key（OpenAlex 也接受 `?api_key=` 查询参数）；**不要把 key 写进仓库、论文或共享文件**。
+- 验证：运行一次查询应不再 `429`，响应 `meta.notice` 不再出现 "No API key"。
+- `--email` / `--mailto` 仍保留为向后兼容参数（可选）。
 
 ### 网络代理（如需）
 
