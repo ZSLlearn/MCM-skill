@@ -224,6 +224,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 13. **交接即冻结**：终审通过且用户要求后才导出终稿（LaTeX 或 Word 二选一）；转换完成即冻结 `paper.md`，此后改动只进所选格式的源文件，杜绝 md/终稿双源并行
 14. **论文是学术发布会，不是实验报告**：先找唯一卖点（headline strength），用一句话论证串起全文；Results 按 claim 组织、段落 claim-first、Introduction 漏斗；不写过程流水账（见 `references/论文叙事/论文叙事方法论.md`）
 15. **反防御写作（不等于夸大）**：不写 `unfortunately / merely / fails to / we could not / due to time constraints` 等自弱词；Weaknesses 写成"适用边界"（条件 + 量化后果 + 缓解），不写自我否定；Conclusion 不临门自我否定；反防御只改措辞与组织，**不改事实、不删影响结论的证据**（见 `references/论文叙事/反防御写作.md`）
+17. **多 agent 是可选加速**：文献扇出 / 独立验证 / 多视角审查可用子代理；主线写作与最终选择留在一个主 agent；不投票、不并行写正文；契约见 `references/多agent协作指南.md`。
 16. **建模先给三档方案**：搜集文献 / 算法 / 模型后，产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（每档含可核验文献 DOI、可行性、验证与风险；创新档给回退），**交用户选择**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比（见 `references/roles/建模手说明.md` 第二步）
 
 ## 典型使用场景

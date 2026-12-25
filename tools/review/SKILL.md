@@ -70,6 +70,8 @@ Strengths & Weaknesses / References 按**标题级**匹配（要求作为 `#` �
 
 ## 与独立审查 agent 配合
 
+> **Full 档可选多视角审查**：2–3 个独立 agent 各审一个 lens（证据/数值一致性、文献/引用可核验性、COMAP 合规 + 叙事/反 AI 味），主 agent 按证据合并、不投票；见 `references/多agent协作指南.md` C 模式。
+
 1. 指导教师先运行本脚本，得到自动检查报告。
 2. 启动独立审查 agent（`subagent_type: math-reviewer`），把**自动检查报告**与其**无法覆盖的判断项**一并交给它做证据化审查（提示词模板见 [审查agent提示词模板.md](审查agent提示词模板.md)）。
 3. 自动检查负责"证伪硬伤"，审查 agent 负责"证据化判断"——两者互补，任何一条结论都必须能引用到证据。

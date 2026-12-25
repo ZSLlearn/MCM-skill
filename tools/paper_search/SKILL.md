@@ -106,6 +106,8 @@ export https_proxy=http://127.0.0.1:10090
 
 > 找不到全文时用摘要 + 公开元数据并标 `abstract-only`；不要编造方法细节。PDF 用 `tools/pdf/SKILL.md` 读；下载的 PDF 只本地阅读，不入库、不随论文提交。
 
+**可选并行（多 agent）**：待检索 query ≥ 3 / 来源 ≥ 2 / 候选 ≥ 6 篇时，可按 `references/多agent协作指南.md` 的 A 模式按来源或 query 扇出；子 agent 仍须 `--doi` 核验并输出结构化记录，主 agent 合并去重。无子代理工具时单 agent 串行执行。
+
 ---
 
 ## 返回字段
