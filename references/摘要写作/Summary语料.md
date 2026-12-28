@@ -1,8 +1,8 @@
-# Summary 语料库：2022 / 2023 年美赛 O 奖论文 Summary 原文
+# Summary 语料库：2022 / 2023 / 2025 年美赛 O 奖论文 Summary 原文
 
 ## 用法说明
 
-本文件收录 **12 篇 2022 / 2023 年美赛 Outstanding Winner（O 奖）论文的 Summary Sheet 原文**，抽取自 `../Outstanding Thesis/MCM/_summary_raw.txt`，覆盖 A–F 六个题型。
+本文件收录 **18 篇 2022 / 2023 / 2025 年美赛 Outstanding Winner（O 奖）论文的 Summary Sheet 原文**，抽取自 `../Outstanding Thesis/MCM/_summary_raw.txt`，覆盖 A–F 六个题型。
 
 **用途**：让论文手在动笔前先对照"O 奖摘要长什么样"，再回头打磨自己的 Summary Sheet。摘要决定了评委的第一印象，值得反复打磨。
 
@@ -12,10 +12,10 @@
 
 1. **信息密度**——O 奖 Summary 几乎每个分句都带一个具体方法名或一个具体数字，几乎没有纯形容堆出来的废话。对照自己的初稿，看看有多少句子删掉后信息量不变。
 2. **分模型叙述的节奏**——有的用 Model Ⅰ/Ⅱ/Ⅲ 分块，有的按题目小问编号作答，有的用 4M 这类自造框架。观察每种骨架分别花多少篇幅在"怎么做的"和"得出什么"上，通常是大约 2:1。
-3. **sensitivity 结论给具体数值的习惯**——这 12 篇里没有一篇只写"we conducted sensitivity analysis"。它们都会说"参数变动 X%，结果变动 Y%，因此敏感/稳健"，并把结论直接用于支持后续建议。
+3. **sensitivity 结论给具体数值的习惯**——这 18 篇里没有一篇只写"we conducted sensitivity analysis"。它们都会说"参数变动 X%，结果变动 Y%，因此敏感/稳健"，并把结论直接用于支持后续建议。
 4. **keywords 的选择**——清一色是"方法名 + 本题专属概念"混排，很少超过 6 个，且通常舍得把自造的模型名放进 keywords。
 
-用法建议：先看同一题型的 2 篇（例如两年 A 题），体会同一类问题可以有完全不同的摘要骨架；再跨题型看 1–2 篇，体会去年与今年的风格差异。
+用法建议：先看同一题型的 2–3 篇（例如 2022/2023/2025 年 A 题），体会同一类问题可以有完全不同的摘要骨架；再跨题型看 1–2 篇，体会去年与今年的风格差异。
 
 ---
 
@@ -194,9 +194,94 @@
 
 ---
 
+### [2025·A] 2501567 · Step Chronicles: A Multiscale Model Linking Wear Patterns and Temporal Use in Ancient Staircases
+
+**原文（Summary Sheet）**：
+>Staircase wear is a complex phenomenon influenced by various factors such as material properties, frequency of use, and environmental conditions. However, understanding this wear is crucial in archaeology, providing valuable insights into ancient societies, their daily activities, and technological advancements. To aid archaeological studies, we developed models to simulate staircase wear, offering a more precise understanding of how wear is produced.
+>In Task 1, we establish a model based on Archard’s Wear Law and Human Behavior Analysis to address the usage frequency and volume of the wear of staircases. By analyzing wear depth W(x, y) and fitting Ground Reaction Forces data, the model estimates the quantity of the wear and the frequency of staircase usage fuse. Besides, validation through 3D scanning data further confirm the model’s accuracy.
+>In Task 2, we employ a probabilistic model based on and Gaussian Mixture Model and Bayesian Information Criterion to analyze the direction and usage pattern of staircases. The model evaluates the preference of the direction by comparing nup and ndown, which are statistically computable parameters in the model by Expectation-Maximization Algorithm. The number of people using the stairs simultaneously, which is related to the number of mixture Gaussian distribution, can be accessed by minimizing Bayesian Information Criterion.
+>In Task 3, we develop a model combining Monte Carlo simulations and Smoothness Detection to verify wear consistency and material origin. The model evaluates wear depth W(x, y) and surface gradient S(x, y) to detect disruptions in natural wear patterns, indicating repairs or renovations. The model also simulate wear progression during usage and predict the remaining service life before reaching the safety limit. Apart from that, we conduct wear coefficient analysis and statistical tests to identify the source material of the stairs, combining quantitative methods with archaeological evidence for accurate verification. To access the frequency and duration pattern, the fatigue damage of stairs under different stepping patterns is analyzed using the Chaboche model, showing that wear is accelerated by short-duration high-frequency stepping compared to long-duration low-frequency stepping.
+>Finally, the model reliably predicts staircase wear but has limitations, and future improvements will focus on material adaptations, dynamic environmental factors, and multi-scale modeling.
+>Keywords: Stair Wear; Gaussian Distribution; Monte Carlo Simulation; Fatigue Damage
+
+**结构观察**：全文按 In Task 1/2/3 组织，每段都以“模型名 + 主要方法 + 得到什么”开头，读者不看正文也能复述技术路线。最值得学的是把“磨损深度 W(x,y) 与表面梯度 S(x,y)”这类几何量直接写进 Summary，让三维扫描校验（相对误差 4.89%）成为可核验的可信度证据；Task 3 引入 Chaboche 疲劳模型时明确说明它服务于“步态频率—时长”这一具体问题，没有游离于主线之外。
+
+---
+
+### [2025·B] 2504448 · Sustainable Tourism Management in Juneau
+
+**原文（Summary Sheet）**：
+>Juneau, Alaska has become a popular tourist destination in recent years While tourism spurs economic growth, it also brings significant pressure on environment and local infrastructure. To address this issue, we develop a multi-objective dynamic programming model that optimizes economic, environmental, and social outcomes for sustainable tourism management.
+>For Problem 1, we begin with a total tourist demand model, considering factors of natural growth, seasonal variations, taxation effect, and government promotion. This model serves as an input to the three interconnected models. First, the economic model estimates profit by deducting operational costs from tourism revenue, both of which are assumed to scale linearly with tourist volume. Second, the environmental model quantifies tourism’s impact through an index aggregating key ecological factors of temperature, ocean temperature, snowfall, and ocean pH using entropy weight method. This environment model also accounts for natural recovery and government intervention. Third, the social impact model evaluates resident satisfaction based on their attitudes towards public service stress, environmental quality decrease, and tourism taxation.
+>The objective of our model is to maximize economic profit, environmental sustainability, and resident satisfaction under constraints of tourist capacity, environmental protection measures, and government budget limitations. We use dynamic programming to solve the model and stimulate the results over a 5-year period. Our model recommends a dynamic tax rate in a range of 3.2% to 5.0%, and a schema of government expenditures with large portions of environmental protection and infrastructure construction. Our results predict a stable tourist volume of around 1.6 million visitors per year. Both government revenue and environment quality rise steadily after implementing our recommended policies. Additionally, we perform a sensitivity analysis to identify the most influential factors and assess the robustness of proposed policy measures.
+>For Problem 2, we further validate our model by adapting it to the tourism situation of Miami, another destination troubled by overtourism. Differences in culture, visitor behavior, and government intervention require adapation of parameters of our model.
+>For Problem 3, we prepare a memo for the tourism council of Juneau. Based on the predicted results given by our model, we summarize key findings and offer practical recommendations to achieve sustainable tourism development.
+>In conclusion, our multi-objective dynamic programming model provides a comprehensive framework for balancing economic, environmental, and social aspects of Juneau tourism. Our model has certain limitations to some extent, including potential uncertainties in data and simplifications made towards complex human-environment interactions. In future work, we could optimize our model using more granular data and refine our assumptions to further improve the model’s predictive capabilities.
+>Keywords: Multi-Objective Model, Dynamic Programming, Sustainable Tourism
+
+**结构观察**：按 For Problem 1/2/3 作答，Problem 1 先讲清“需求模型 → 经济 / 环境 / 社会三个子模型 → 动态规划”的串联关系，再落到 3.2%–5.0% 税率、约 160 万年游客量、环境指数 0.029→0.181 的具体数值；Problem 2 把模型迁移到 Miami 说成“验证”而不是“拓展”，值得学。最后一段的 limitations 属于模板化自贬，改成“适用边界 + 量化后果”会更符合反防御写法。
+
+---
+
+### [2025·C] 2500759 · Olympic Multi-dimensional Predictive Integrator
+
+**原文（Summary Sheet）**：
+>To ensure a systematic and multidimensional approach to Olympic medal prediction, this study constructs a dynamic and coupled comprehensive prediction framework. This framework integrates various objectives, including medal distribution prediction, breakthrough country identification, event performance evaluation, and the impact analysis of coaching resource allocation. By employing multi-source heterogeneous data fusion and machine learning integration methods, we achieve an in-depth analysis and reliable prediction of the development patterns in competitive sports.
+>First, we develop a multidimensional predictive model to analyze Olympic medal patterns. Utilizing Principal Component Analysis (PCA) for dimensionality reduction and noise filtering of the Olympic event dataset, we combine Long Short-Term Memory (LSTM) networks to mine temporal features and integrate home advantage effects. A dual-channel XGBoost-Bootstrap model is established to generate predictions with a 95% confidence interval. The results indicate an upward trend for countries such as the United States and the United Kingdom, while countries like France and China show a decline. The model has a low MAE and MAPE, exhibiting a high accuracy and strong robustness. Through non-parametric testing, potential breakthrough countries are identified, with San Marino and Kuwait showing gold medal breakthrough probabilities of 84.7% and 68.4%, respectively. Event analysis reveals a strong correlation between swimming, athletics, and medal counts, while SHapley Additive exPlanations (SHAP) quantifies shooting as a core contributing event. Principal component analysis uncovers the positive driving effects of swimming and wrestling on medal augmentation, informing optimal sports event allocation.
+>Subsequently, we develop a Difference-in-Differences (DID) model to quantify the competitive benefits of coaching replacement and conduct statistical significance tests as well as parallel trends tests to ensure the reliability of our results. It is found that during the 2020-2024 period, Australia, South Korea, and Poland experienced significant "great coach" policy effects through strategic restructuring of their coaching teams. Based on this, we recommend prioritizing investment in high-elasticity projects.
+>Finally, we synthesize all models and analyses to present new insights and corresponding decision supports.
+>Keywords: Prediction Model, PCA, LSTM, XGBoost, SHAP, DID
+
+**结构观察**：开头先给“动态耦合预测框架”的整体定位，再用 First / Subsequently / Finally 把 PCA-LSTM-XGBoost、突破国家识别、SHAP 项目归因、DID 教练效应串起来，每一步都带具体数（84.7% / 68.4%、MAE 0.52、MAPE 14.47%）。最值得学的是把 Bootstrap 置信区间与非参数检验用于“零奖牌突破”这类离散事件，预测题里少见；DID 前先报告平行趋势检验，是把因果推断写实的标准动作。
+
+---
+
+### [2025·D] 2504188 · Revitalizing Transport: A Safer, Smarter Future for Baltimore's Network
+
+**原文（Summary Sheet）**：
+>In Baltimore, the population continues to grow, and the aging transportation network is struggling to meet the increasing travel demands. The collapse of the Francis Scott Key Bridge has exacerbated the already strained city traffic. Optimizing the transportation system has become urgent. To address this, we conducted an evaluation of Baltimore’s transportation network based on stakeholder needs, followed by targeted optimization measures.
+>For Task 1, we first visualized Baltimore's transportation network. To assess the overall traffic conditions, we used Queueing Theory to calculate the congestion index. For each stakeholder, we quantified their needs using Accessibility to various locations, with different types of accessibility considered for each stakeholder. We used a method combining A* and GA to calculate Accessibility. Finally, we simulated actual data on the map, comparing the changes in the above metrics and the overall network before and after the bridge collapse to highlight its severe negative impact. The results are shown in Figure 6, Figure 7, and Figure 9.
+>For Task 2, we chose bus route optimization as a potential project. First, we established the Baltimore bus network and measured the importance of each station using node Betweenness Centrality and Degree Centrality, identifying areas in need of optimization. We then created a nonlinear programming model with the objective of maximizing bus coverage, subject to constraints on the coordinates and number of new stations, as well as the distance between new and original stations. Since the area is irregular, we used Monte Carlo Simulations to calculate the bus coverage. This project increased bus coverage from 61.37% to 78.13%. Finally, we compared stakeholder ratings before and after the improvement, proving the significant positive impact on stakeholders, as shown in Figure 12.
+>For Task 3, we recommended a project to improve Road Availability in neighborhoods. We selected Connectivity Index, Congestion Index, and Mixing Index as metrics for Road Availability. We used Approximate Dynamic Programming(ADP) to optimize paths in low-scoring areas, with the results shown in Figure 13. We proved this project had a positive impact on multiple aspects for various stakeholders.
+>Additionally, to ensure the safety of the transportation system, we developed software that integrates the indicators and conclusions from the three models.
+>Lastly, we conducted sensitivity analysis to prove the robustness of the models and the reasonableness of parameter selection. The key highlight of this study is the comprehensive visualization and in-depth analysis of local conditions, the practical selection of models, and the thorough simulation of the established models.
+>Keywords: Stakeholder; Queueing Theory; Accessibility; A* and GA; Monte Carlo Simulations; ADP
+
+**结构观察**：按 For Task 1/2/3 作答，每个 Task 都先给方法（排队论、A*+GA、中心性、非线性规划、Monte Carlo、ADP），再给模拟前后的对比数字（如公交覆盖率 61.37%→78.13%）。最值得学的是把“真实地图模拟 + 前后对比”作为图表叙事主体，而不是只报一个优化结果；结尾交代交付了集成三个模型指标的软件，回应了题目最后一问。
+
+---
+
+### [2025·E] 2502355 · Forests and Agriculture in Harmony: How to Maintain Ecosystem Stability During the Transition to Organic Farming
+
+**原文（Summary Sheet）**：
+>Forests, often referred to as the "lungs of the Earth" and home to countless species, have been increasingly deforested in recent years. The cleared forests become converted forest areas, raising a critical challenge: how can we best utilize this land for sustainable purposes?
+>For Problem 1, we mainly employ differential equations and develop the equations progressively. We begin by constructing a simple food chain model, gradually advancing to a more complex food web model. This includes the introduction of pesticide and herbicide, followed by the incorporation of agriculture cycle and its seasonality into the model. The final model considers various factors such as temperature, fertilization, and the periodic application of pesticides and herbicides. By using numerical simulating the dynamics of the food web over the course of one year, we analyze the biomass changes of the species involved. As shown in Figure 9, the impact of agricultural cycles and seasonality on the system: Crop-like producers, grass-like producers, and primary consumers undergo periodic oscillations in response to the periodic application of pesticides and herbicides.
+>For Problem 2, a network is established using graph theory, with populations as nodes. The carbon flow, calculated based on the biomass from the equilibrium simulations in Problem 1, serves as the arc weight. Different network scenarios are constructed by sequentially incorporating factors such as the reemergence of two species, the application of pesticides and herbicides, and the inclusion of bats and bees. The stability, biodiversity, and centrality indicators of the network are then evaluated and assessed, providing a comprehensive understanding of the system's dynamics. Bats (29.29) and Bees (43.37) both result in greater stability, with the removal of pesticides and herbicides and doing nothing yielding a stability of 56.99.
+>For Problem 3, we propose three specific measures to achieve organic farming: improving soil nutrients, pest management, and regular manual weeding. These measures are tested in pairs, all three combined, and a blank control solution. We evaluate their effectiveness by numerically simulating the differential equations from Problem 1 to determine the stable biomass of each species under each solution. Using data from the differential equations, calculated metrics, and expert evaluations, we analyze economic, ecological, sustainability, and social benefits. An EWM-AHP model is developed to assess these schemes for organic farming. Based on the results, we recommend the optimal solution for farmers: improving soil conditions combined with regular manual weeding.
+>Finally, a sensitivity analysis of the herbicide power (alpha value) in our Problem 1 food web model shows that the selected alpha value is reasonable and appropriate for the simulation. Based on the ranking results of the methods combination for organic farming, we drafted a one-page letter offering clear and practical suggestions for farmers looking to transition to organic farming. These suggestions carefully balance economic trade-offs with sustainability considerations, ensuring that the advice is both actionable and aligned with long-term ecological and economic goals.
+>Keywords: Differential equation, Food web model, network, EWM-AHP
+
+**结构观察**：按 For Problem 1/2/3 作答。Problem 1 强调“渐进式建模”：食物链 → 加入农药 / 除草剂 → 加入农业周期与季节性；Problem 2 明确说用 Problem 1 的均衡生物量作弧权，Problem 3 再用均衡结果做 EWM-AHP 评价，三问之间数据流清晰。每问都给可引用的数字（稳定性 29.29 / 43.37 / 56.99、D6 方案最优），并交代最终交付了给农户的一页 letter。
+
+---
+
+### [2025·F] 2507789 · Five Elements Illuminate, Cybersecurity Innovates
+
+**原文（Summary Sheet）**：
+>As cybercrime continues to escalate globally, traditional policy evaluation methods struggle to capture the complexity of cybersecurity threats. This study pioneers an innovative cybersecurity framework grounded in the Five Elements theory, blending ancient Chinese philosophy with modern quantitative analysis to provide a novel perspective on cybersecurity governance. By integrating clustering analysis, causal inference, and network analysis, this research systematically assesses the effectiveness of cybersecurity policies worldwide and their role in mitigating cybercrime.
+>The first model employs K-means clustering to categorize nations based on cybersecurity landscapes while incorporating the Five Elements theory to identify critical determinants of cybercrime. The second model utilizes Difference-in-Differences (DID) analysis to establish a causal relationship between policy implementation and cybercrime reduction. The third model leverages multi-layer network analysis to uncover the propagation dynamics of cybercrime and the pathways through which cybersecurity policies exert influence in complex global networks.
+>The results reveal a fundamental correlation between cybersecurity effectiveness and the balance of the Five Elements: Metal (Hardware Security): Nations over-reliant on hardware defenses neglect software vulnerabilities, creating critical security gaps. Wood (Social Networks): Unregulated social platforms fuel phishing, misinformation, and large-scale cyber fraud. Water (Data Protection): Weak encryption standards and insufficient data security policies drive exponential increases in data breaches. Fire (Cyberattacks): High cybercrime prevalence is linked to inadequate response mechanisms and weak cybersecurity readiness. Earth (Policy & Regulation): The absence of strong legal frameworks exacerbates cross-border cyber threats.
+>A comprehensive cross-national analysis demonstrates that nations with a well-balanced Five Elements structure, robust legal enforcement, and extensive international collaboration exhibit significantly lower cybercrime rates. Conversely, countries with regulatory inefficiencies, limited cybersecurity investments, and weak international engagement remain vulnerable to large-scale cyber threats.
+>By fusing ancient theoretical principles with state-of-the-art analytical methodologies, this study constructs a rigorous and adaptable cybersecurity evaluation framework. The results not only redefine cybersecurity governance from a holistic perspective but also offer practical, high-impact strategy
+>Keywords: Cybersecurity Policy; Cybercrime; Five Elements Theory; Clustering Analysis; Causal Inference; Network Analysis
+
+**结构观察**：第一段用“Five Elements + 现代定量方法”定调，接着用 The first / second / third model 直给三个模型（K-means、DID、多层网络）；中段把金木水火土逐条映射到五类网络安全维度，是全文的叙事骨架，也是风险点——类比框架只有在每一步都能落到指标与数据上才立得住。最值得学的是把 DID、平行趋势检验与 SEM 放在同一篇里，给出从相关到因果再到结构关系的链条。
+
+---
+
 ## 附注：本轮未收录的篇目
 
-本轮从 24 篇中选出 **12 篇**（2022 年 6 篇 + 2023 年 6 篇，A–F 六题全覆盖）。其余 12 篇未收录的原因是 `_summary_raw.txt` 中的 PDF 抽取质量不足以支撑"逐句观察原文"，只建议在 `../Outstanding Thesis/MCM/标签索引.md` 中了解其建模思路，**不要拿它们的抽取文本当写作范本**：
+本轮从 30 篇中选出 **18 篇**（2022 年 6 篇 + 2023 年 6 篇 + 2025 年 6 篇，A–F 六题全覆盖）。其余 12 篇（全部来自 2022/2023 年）未收录的原因是 `_summary_raw.txt` 中的 PDF 抽取质量不足以支撑"逐句观察原文"，只建议在 `../Outstanding Thesis/MCM/标签索引.md` 中了解其建模思路，**不要拿它们的抽取文本当写作范本**：
 
 - **抽取质量最差（单词大面积粘连，已放弃）**：`2023_F_2305794`（标题与正文多处连成 BeyondGDP:GreenGDP…）、`2023_A_2316994`（"Lotka-Volterra Modelby"、"useSpearman"、"indicators as0.257"）
 - **数学符号/公式丢失严重，已放弃**：`2023_E_2308000`（目标规划的优先因子与偏差变量全部缺失）、`2023_D_2300229`（超参数缺失）

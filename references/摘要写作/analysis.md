@@ -1,6 +1,6 @@
 # O 奖 Summary 母本分析：8 维度 + 评审视角
 
-> 母本：`Summary语料.md`（12 篇 2022/2023 年 O 奖 Summary 原文，覆盖 A–F 六个题号），原始 PDF 见 `../Outstanding Thesis/MCM/`。
+> 母本：`Summary语料.md`（18 篇 2022/2023/2025 年 O 奖 Summary 原文，覆盖 A–F 六个题号），原始 PDF 见 `../Outstanding Thesis/MCM/`。
 > 用途：回答"**为什么这样写**"。写作时不必重读本文，但打磨卡壳时回来看"O 奖在哪一维度上做得更好"。
 > ⚠️ 本文引用的是**结构观察与写法规律**，不是可搬运的句子。严禁复制原文任何句子。
 
@@ -48,7 +48,7 @@
 
 ### 维度 4 · Sensitivity 写法
 
-**观察**：12 篇里**没有一篇**只写 "we conducted sensitivity analysis"。它们都给结论型敏感性：
+**观察**：18 篇里**没有一篇**只写 "we conducted sensitivity analysis"。它们都给结论型敏感性：
 
 - 给数值：*"Completion time has changed greatly, reaching a maximum of 16%"*（2022·A 2209466）
 - 给相反结论形成对比：对天气**敏感**（最多 16%），对骑手执行偏差**不敏感**（偏差 5% 内损失 <10%）

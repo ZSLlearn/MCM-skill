@@ -1567,3 +1567,326 @@ ming, Super-game Theory
 校苑数模
 校苑数模
 校苑数模
+=====ITEM=====
+
+FILE: 2025_A_2501567.pdf
+YEAR: 2025
+LETTER: A
+CTRL: 2501567
+PAGES: 25
+TEXT:
+Problem Chosen
+A
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2501567
+Step Chronicles: A Multiscale Model Linking Wear
+Patterns and Temporal Use in Ancient Staircases
+Summary
+Staircase wear is a complex phenomenon influenced by various factors such as mate-
+rial properties, frequency of use, and environmental conditions. However, understand-
+ing this wear is crucial in archaeology, providing valuable insights into ancient societies,
+their daily activities, and technological advancements. To aid archaeological studies, we
+developed models to simulate staircase wear, offering a more precise understanding of
+how wear is produced.
+In Task 1, we establish a model based on Archard’s Wear Law and Human Behavior
+Analysis to address the usage frequency and volume of the wear of staircases. By ana-
+lyzing wear depth W(x, y) and fitting Ground Reaction Forces data, the model estimates
+the quantity of the wear and the frequency of staircase usage fuse. Besides, validation
+through 3D scanning data further confirm the model’s accuracy.
+In Task 2, we employ a probabilistic model based on and Gaussian Mixture Model
+and Bayesian Information Criterion to analyze the direction and usage pattern of stair-
+cases. The model evaluates the preference of the direction by comparing nup and ndown,
+which are statistically computable parameters in the model by Expectation-Maximization
+Algorithm. The number of people using the stairs simultaneously, which is related to the
+number of mixture Gaussian distribution, can be accessed by minimizing Bayesian Infor-
+mation Criterion.
+In Task 3, we develop a model combining Monte Carlo simulations and Smooth-
+ness Detection to verify wear consistency and material origin. The model evaluates wear
+depth W(x, y) and surface gradient S(x, y) to detect disruptions in natural wear patterns,
+indicating repairs or renovations. The model also simulate wear progression during us-
+age and predict the remaining service life before reaching the safety limit. Apart from
+that, we conduct wear coefficient analysis and statistical tests to identify the source ma-
+terial of the stairs, combining quantitative methods with archaeological evidence for ac-
+curate verification. To access the frequency and duration pattern, the fatigue damage of
+stairs under different stepping patterns is analyzed using the Chaboche model, showing
+that wear is accelerated by short-duration high-frequency stepping compared to long-
+duration low-frequency stepping.
+Finally, the model reliably predicts staircase wear but has limitations, and future im-
+provements will focus on material adaptations, dynamic environmental factors, and multi-
+scale modeling.
+Keywords: Stair Wear; Gaussian Distribution; Monte Carlo Simulation; Fatigue Damage
+
+=====ITEM=====
+
+FILE: 2025_B_2504448.pdf
+YEAR: 2025
+LETTER: B
+CTRL: 2504448
+PAGES: 25
+TEXT:
+Problem Chosen
+B
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2504448
+Sustainable Tourism Management in Juneau
+Summary
+Juneau, Alaska has become a popular tourist destination in recent years While tourism
+spurs economic growth, it also brings significant pressure on environment and local in-
+frastructure. To address this issue, we develop a multi-objective dynamic programming
+model that optimizes economic, environmental, and social outcomes for sustainable
+tourism management.
+For Problem 1, we begin with a total tourist demand model, considering factors of nat-
+ural growth, seasonal variations, taxation effect, and government promotion. This model
+serves as an input to the three interconnected models. First, the economic model estimates
+profit by deducting operational costs from tourism revenue, both of which are assumed to
+scale linearly with tourist volume. Second, the environmental model quantifies tourism’s
+impact through an index aggregating key ecological factors of temperature, ocean temper-
+ature, snowfall, and ocean pH using entropy weight method. This environment model
+also accounts for natural recovery and government intervention. Third, the social im-
+pact model evaluates resident satisfaction based on their attitudes towards public service
+stress, environmental quality decrease, and tourism taxation.
+The objective of our model is to maximize economic profit, environmental sustain-
+ability, and resident satisfaction under constraints of tourist capacity, environmental
+protection measures, and government budget limitations. We use dynamic program-
+ming to solve the model and stimulate the results over a 5-year period. Our model recom-
+mends a dynamic tax rate in a range of 3.2% to 5.0%, and a schema of government expen-
+ditures with large portions of environmental protection and infrastructure construction.
+Our results predict a stable tourist volume of around 1.6 million visitors per year. Both
+government revenue and environment quality rise steadily after implementing our rec-
+ommended policies. Additionally, we perform a sensitivity analysis to identify the most
+influential factors and assess the robustness of proposed policy measures.
+For Problem 2, we further validate our model by adapting it to the tourism situation
+of Miami, another destination troubled by overtourism. Differences in culture, visitor
+behavior, and government intervention require adapation of parameters of our model.
+For Problem 3, we prepare a memo for the tourism council of Juneau. Based on the
+predicted results given by our model, we summarize key findings and offer practical rec-
+ommendations to achieve sustainable tourism development.
+In conclusion, our multi-objective dynamic programming model provides a compre-
+hensive framework for balancing economic, environmental, and social aspects of Juneau
+tourism. Our model has certain limitations to some extent, including potential uncertain-
+ties in data and simplifications made towards complex human-environment interactions.
+In future work, we could optimize our model using more granular data and refine our
+assumptions to further improve the model’s predictive capabilities.
+Keywords: Multi-Objective Model, Dynamic Programming, Sustainable Tourism
+
+=====ITEM=====
+
+FILE: 2025_C_2500759.pdf
+YEAR: 2025
+LETTER: C
+CTRL: 2500759
+PAGES: 26
+TEXT:
+Problem Chosen
+C
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2500759
+Olympic Multi-dimensional Predictive Integrator
+Summary
+To ensure a systematic and multidimensional approach to Olympic medal prediction,
+this study constructs a dynamic and coupled comprehensive prediction framework. This
+framework integrates various objectives, including medal distribution prediction, break-
+through country identification, event performance evaluation, and the impact analysis of
+coaching resource allocation. By employing multi-source heterogeneous data fusion and
+machine learning integration methods, we achieve an in-depth analysis and reliable pre-
+diction of the development patterns in competitive sports.
+First, we develop a multidimensional predictive model to analyze Olympic medal
+patterns. Utilizing Principal Component Analysis (PCA) for dimensionality reduction
+and noise filtering of the Olympic event dataset, we combine Long Short-Term Mem-
+ory (LSTM) networks to mine temporal features and integrate home advantage effects.
+A dual-channel XGBoost-Bootstrap model is established to generate predictions with
+a 95% confidence interval. The results indicate an upward trend for countries such as
+the United States and the United Kingdom, while countries like France and China show a
+decline. The model has a low MAE and MAPE, exhibiting a high accuracy and strong ro-
+bustness. Through non-parametric testing, potential breakthrough countries are identified,
+with San Marino and Kuwait showing gold medal breakthrough probabilities of 84.7%
+and 68.4%, respectively. Event analysis reveals a strong correlation between swimming,
+athletics, and medal counts, while SHapley Additive exPlanations (SHAP) quantifies
+shooting as a core contributing event. Principal component analysis uncovers the positive
+driving effects of swimming and wrestling on medal augmentation, informing optimal
+sports event allocation.
+Subsequently, we develop a Difference-in-Differences (DID) model to quantify the
+competitive benefits of coaching replacement and conduct statistical significance tests as
+well as parallel trends tests to ensure the reliability of our results. It is found that during
+the 2020-2024 period, Australia, South Korea, and Poland experienced significant "great
+coach" policy effects through strategic restructuring of their coaching teams. Based on
+this, we recommend prioritizing investment in high-elasticity projects.
+Finally, we synthesize all models and analyses to present new insights and corre-
+sponding decision supports.
+Keywords: Prediction Model, PCA, LSTM, XGBoost, SHAP, DID
+
+=====ITEM=====
+
+FILE: 2025_D_2504188.pdf
+YEAR: 2025
+LETTER: D
+CTRL: 2504188
+PAGES: 26
+TEXT:
+Problem Chosen
+D
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2504188
+Revitalizing Transport: A Safer, Smarter Future for
+Baltimore's Network
+Summary
+In Baltimore, the population continues to grow, and the aging transportation network is
+struggling to meet the increasing travel demands. The collapse of the Francis Scott Key Bridge has
+exacerbated the already strained city traffic. Optimizing the transportation system has become
+urgent. To address this, we conducted an evaluation of Baltimore’s transportation network based
+on stakeholder needs, followed by targeted optimization measures.
+For Task 1, we first visualized Baltimore's transportation network. To assess the overall
+traffic conditions, we used Queueing Theory to calculate the congestion index. For each
+stakeholder, we quantified their needs using Accessibility to various locations, with different types
+of accessibility considered for each stakeholder. We used a method combining A* and GA to
+calculate Accessibility. Finally, we simulated actual data on the map, comparing the changes in the
+above metrics and the overall network before and after the bridge collapse to highlight its severe
+negative impact. The results are shown in Figure 6, Figure 7, and Figure 9.
+For Task 2, we chose bus route optimization as a potential project. First, we established the
+Baltimore bus network and measured the importance of each station using node Betweenness
+Centrality and Degree Centrality, identifying areas in need of optimization. We then created a
+nonlinear programming model with the objective of maximizing bus coverage, subject to
+constraints on the coordinates and number of new stations, as well as the distance between new
+and original stations. Since the area is irregular, we used Monte Carlo Simulations to calculate
+the bus coverage. This project increased bus coverage from 61.37% to 78.13%. Finally, we
+compared stakeholder ratings before and after the improvement, proving the significant positive
+impact on stakeholders, as shown in Figure 12.
+For Task 3, we recommended a project to improve Road Availability in neighborhoods. We
+selected Connectivity Index, Congestion Index, and Mixing Index as metrics for Road
+Availability. We used Approximate Dynamic Programming(ADP) to optimize paths in
+low-scoring areas, with the results shown in Figure 13. We proved this project had a positive
+impact on multiple aspects for various stakeholders.
+Additionally, to ensure the safety of the transportation system, we developed software that
+integrates the indicators and conclusions from the three models.
+Lastly, we conducted sensitivity analysis to prove the robustness of the models and the
+reasonableness of parameter selection. The key highlight of this study is the comprehensive
+visualization and in-depth analysis of local conditions, the practical selection of models, and the
+thorough simulation of the established models.
+Keywords: Stakeholder; Queueing Theory; Accessibility; A* and GA; Monte Carlo
+Simulations;
+ADP
+
+=====ITEM=====
+
+FILE: 2025_E_2502355.pdf
+YEAR: 2025
+LETTER: E
+CTRL: 2502355
+PAGES: 26
+TEXT:
+Problem Chosen
+E
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2502355
+Forests and Agriculture in Harmony: How to Maintain Ecosys-
+tem Stability During the Transition to Organic Farming
+Summary
+Forests, often referred to as the "lungs of the Earth" and home to countless species, have
+been increasingly deforested in recent years. The cleared forests become converted forest areas,
+raising a critical challenge: how can we best utilize this land for sustainable purposes?
+For Problem 1, we mainly employ differential equations and develop the equations pro-
+gressively. We begin by constructing a simple food chain model, gradually advancing to a more
+complex food web model. This includes the introduction of pesticide and herbicide, followed
+by the incorporation of agriculture cycle and its seasonality into the model. The final model
+considers various factors such as temperature, fertilization, and the periodic application of
+pesticides and herbicides. By using numerical simulating the dynamics of the food web over
+the course of one year, we analyze the biomass changes of the species involved. As shown in
+Figure 9, the impact of agricultural cycles and seasonality on the system: Crop-like producers,
+grass-like producers, and primary consumers undergo periodic oscillations in response to the
+periodic application of pesticides and herbicides.
+For Problem 2, a network is established using graph theory, with populations as nodes.
+The carbon flow, calculated based on the biomass from the equilibrium simulations in Problem
+1, serves as the arc weight. Different network scenarios are constructed by sequentially incor-
+porating factors such as the reemergence of two species, the application of pesticides and herb-
+icides, and the inclusion of bats and bees. The stability, biodiversity, and centrality indicators
+of the network are then evaluated and assessed, providing a comprehensive understanding of
+the system's dynamics. Bats (29.29) and Bees (43.37) both result in greater stability, with the
+removal of pesticides and herbicides and doing nothing yielding a stability of 56.99.
+For Problem 3, we propose three specific measures to achieve organic farming: improving
+soil nutrients, pest management, and regular manual weeding. These measures are tested in
+pairs, all three combined, and a blank control solution. We evaluate their effectiveness by nu-
+merically simulating the differential equations from Problem 1 to determine the stable bio-
+mass of each species under each solution. Using data from the differential equations, calculated
+metrics, and expert evaluations, we analyze economic, ecological, sustainability, and social
+benefits. An EWM-AHP model is developed to assess these schemes for organic farming.
+Based on the results, we recommend the optimal solution for farmers: improving soil condi-
+tions combined with regular manual weeding.
+Finally, a sensitivity analysis of the herbicide power (alpha value) in our Problem 1 food
+web model shows that the selected alpha value is reasonable and appropriate for the simulation.
+Based on the ranking results of the methods combination for organic farming, we drafted a one-
+page letter offering clear and practical suggestions for farmers looking to transition to organic
+farming. These suggestions carefully balance economic trade-offs with sustainability consid-
+erations, ensuring that the advice is both actionable and aligned with long-term ecological and
+economic goals.
+Keywords: Differential equation, Food web model, network, EWM-AHP
+
+=====ITEM=====
+
+FILE: 2025_F_2507789.pdf
+YEAR: 2025
+LETTER: F
+CTRL: 2507789
+PAGES: 25
+TEXT:
+Problem Chosen
+F
+2025
+MCM/ICM
+Summary Sheet
+Team Control Number
+2507789
+Five Elements Illuminate, Cybersecurity Innovates
+Summary
+As cybercrime continues to escalate globally, traditional policy evaluation methods struggle
+to capture the complexity of cybersecurity threats. This study pioneers an innovative
+cybersecurity framework grounded in the Five Elements theory, blending ancient Chinese
+philosophy with modern quantitative analysis to provide a novel perspective on cybersecurity
+governance. By integrating clustering analysis, causal inference, and network analysis, this
+research systematically assesses the effectiveness of cybersecurity policies worldwide and their
+role in mitigating cybercrime.
+The first model employs K-means clustering to categorize nations based on cybersecurity
+landscapes while incorporating the Five Elements theory to identify critical determinants of
+cybercrime. The second model utilizes Difference-in-Differences (DID) analysis to establish a
+causal relationship between policy implementation and cybercrime reduction. The third model
+leverages multi-layer network analysis to uncover the propagation dynamics of cybercrime
+and the pathways through which cybersecurity policies exert influence in complex global
+networks.
+The results reveal a fundamental correlation between cybersecurity effectiveness and the
+balance of the Five Elements: Metal (Hardware Security): Nations over-reliant on hardware
+defenses neglect software vulnerabilities, creating critical security gaps.
+Wood (Social Networks): Unregulated social platforms fuel phishing, misinformation, and large-
+scale cyber fraud.
+Water (Data Protection): Weak encryption standards and insufficient data security policies drive
+exponential increases in data breaches.
+Fire (Cyberattacks): High cybercrime prevalence is linked to inadequate response mechanisms
+and weak cybersecurity readiness.
+Earth (Policy & Regulation): The absence of strong legal frameworks exacerbates cross-border
+cyber threats.
+A comprehensive cross-national analysis demonstrates that nations with a well-balanced
+Five Elements structure, robust legal enforcement, and extensive international collaboration
+exhibit significantly lower cybercrime rates. Conversely, countries with regulatory
+inefficiencies, limited cybersecurity investments, and weak international engagement
+remain vulnerable to large-scale cyber threats.
+By fusing ancient theoretical principles with state-of-the-art analytical methodologies, this
+study constructs a rigorous and adaptable cybersecurity evaluation framework. The results not
+only redefine cybersecurity governance from a holistic perspective but also offer practical, high-
+impact strategy
+
+
+Keywords: Cybersecurity Policy; Cybercrime; Five Elements Theory; Clustering Analysis;
+Causal Inference; Network Analysis

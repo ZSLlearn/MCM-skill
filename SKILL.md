@@ -182,8 +182,8 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 | **角色指南**  | `references/roles/指导教师说明.md / 建模手说明.md / 编程手说明.md / 论文手说明.md` | 四个角色的详细工作流程和规范                 |
 | **论文模板**  | `references/美赛论文模板.md`                    | 美赛论文结构模板，含 25 页硬约束与 Summary Sheet 格式 |
 | **避坑指南**  | `references/常见错误与避坑指南.md`              | 6 项赛前官方规则类致命错误 + 23 个常见错误 + 终极检查清单 + 翻车案例 |
-| **优秀论文**  | `references/Outstanding Thesis/README.md`、`MCM/标签索引.md` | 24 篇 2022/2023 美赛 O 奖论文 + 按题号/算法/年份检索索引 |
-| **Summary 语料** | `references/摘要写作/Summary语料.md`            | 12 篇 O 奖 Summary 原文 + 结构观察（只读学写法，严禁复制） |
+| **优秀论文**  | `references/Outstanding Thesis/README.md`、`MCM/标签索引.md` | 30 篇 2022/2023/2025 美赛 O 奖论文 + 按题号/算法/年份检索索引 |
+| **Summary 语料** | `references/摘要写作/Summary语料.md`            | 18 篇 O 奖 Summary 原文 + 结构观察（只读学写法，严禁复制） |
 | **PDF处理**   | `tools/pdf/SKILL.md`                            | 读取题目PDF、提取文本表格                    |
 | **Excel处理** | `tools/xlsx/SKILL.md`                           | 处理数据表格、结果输出                       |
 | **论文搜索**  | `tools/paper_search/SKILL.md`                   | 免费三源：OpenAlex（广泛）/ arXiv（最新预印本）/ CrossRef（回退 + DOI 复核）；年份 / 排序 / DOI 核验；含读文献（三遍法 / 阅读卡 / 对比矩阵） |
