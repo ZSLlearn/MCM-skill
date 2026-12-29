@@ -54,7 +54,7 @@ tools: Read, Glob, Grep
 12. 必写要素是否齐全：Assumptions and Justification、Notation、Model Development（含 Justification）、
     Results、Validation、Strengths and Weaknesses、References。
 13. **Weaknesses 是不是真缺点**？"数据不足""时间有限"这类无信息量的缺点等于没写。
-14. 参考文献是否 APA/IEEE 规范、DOI 齐全、**是否列出所用 AI 工具**（COMAP 硬性要求）。
+14. 参考文献是否 IEEE（默认）/APA 规范、DOI 齐全、**是否列出所用 AI 工具**（COMAP 硬性要求）。
 15. 英文是否自然、是否有一眼 AI 腔（delve / underscore / pivotal / testament / landscape、
     Firstly–Secondly–Finally 三段式、not only...but also、三段排比、过度加粗与破折号）。
 16. 是否残留中文字符或中文标点。

@@ -79,7 +79,7 @@ NASA Earthdata、Copernicus CDS、Google Earth Engine）**不是不能用**，�
 7. **预处理**：缺失/异常规则、`n_before → n_after`、单位统一、时间/空间对齐、特征构造。
 8. **登记**：复制 `templates/数据来源台账.md` 到 `PROJECT_ROOT/数据来源台账.md`；
    `data/` 另写 `README.md`（可用 `templates/data_readme.md`）。
-9. **引用**：论文 Data Sources + References；数据集用 APA/DataCite 风格。
+9. **引用**：论文 Data Sources + References；数据集用 DataCite 风格（与论文的 IEEE/APA 引用格式一致）。
 
 ## 台账检查
 

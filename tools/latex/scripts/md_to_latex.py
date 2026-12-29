@@ -103,7 +103,8 @@ def escape_text(text: str) -> str:
     return "".join(TEXT_ESCAPES.get(ch, ch) for ch in text)
 
 
-def inline_to_tex(text: str) -> str:
+def inline_to_tex(text: str, *, link_citations: bool = False,
+                  reference_count: int = 0) -> str:
     """行内元素：代码 → 粗体 → 斜体 → 链接 → Unicode 兜底。"""
     text, code_stash = protect_spans(text, r"`[^`]+`")
     text, math_stash = protect_math(text)
@@ -111,6 +112,8 @@ def inline_to_tex(text: str) -> str:
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)
     text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"\\emph{\1}", text)
     text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\\href{\2}{\1}", text)
+    if link_citations and reference_count > 0:
+        text = link_citation_refs(text, reference_count)
     for index, span in enumerate(code_stash):
         text = text.replace(f"\x00CODE{index}\x00", r"\texttt{" + escape_text(span[1:-1]) + "}")
     for index, span in enumerate(math_stash):
@@ -319,6 +322,33 @@ def link_section_refs(text: str, section_labels: dict[str, str]) -> str:
     return re.sub(r"\bSection\s+(\d+(?:\.\d+)*)", repl, text)
 
 
+CITATION_RE = re.compile(r"\[(\d+(?:\s*[,;\u2013-]\s*\d+)*)\]")
+
+
+def link_citation_refs(text: str, reference_count: int) -> str:
+    """IEEE 正文引用 `[1]` / `[1, 2]` / `[1-3]` → 指向 References 条目的超链接。"""
+    if reference_count <= 0:
+        return text
+
+    def repl(match: re.Match) -> str:
+        inner = match.group(1)
+        tokens = re.split(r"(\s*[,;\u2013-]\s*)", inner)
+        nums = [part.strip() for part in tokens if part.strip().isdigit()]
+        if not nums or any(int(n) > reference_count for n in nums):
+            return match.group(0)
+        out = []
+        for part in tokens:
+            stripped = part.strip()
+            if stripped.isdigit():
+                leading = part[:len(part) - len(part.lstrip())]
+                out.append(leading + r"\hyperlink{ref" + stripped + "}{" + stripped + "}")
+            else:
+                out.append(part)
+        return "[" + "".join(out) + "]"
+
+    return CITATION_RE.sub(repl, text)
+
+
 def image_width_spec(source: Path) -> str:
     """按图片原生尺寸定宽，**绝不放大**，保证 PDF 内嵌位图 DPI ≥ 原图 DPI。"""
     native_inches = None
@@ -359,6 +389,8 @@ def blocks_to_tex(
     mcmthesis: bool = False,
     section_labels: dict[str, str] | None = None,
     table_numbers_override: dict[int, str] | None = None,
+    citation_style: str = "ieee",
+    reference_count: int = 0,
 ) -> list[str]:
     """把正文块（标题/段落/列表/表/图/公式/代码）逐块转成 LaTeX。
 
@@ -376,6 +408,11 @@ def blocks_to_tex(
     table_numbers = (dict(table_numbers_override)
                      if table_numbers_override is not None
                      else collect_table_numbers(lines))
+    link_cites = citation_style == "ieee" and reference_count > 0
+
+    def render_inline(text: str) -> str:
+        return inline_to_tex(text, link_citations=link_cites,
+                             reference_count=reference_count)
 
     def close_lists() -> None:
         while list_stack:
@@ -437,12 +474,12 @@ def blocks_to_tex(
                         out.append("")
                         in_appendices = True
                     appendix_title = appendix.group(1).strip() or "Appendix"
-                    out.append(r"\section{" + inline_to_tex(appendix_title) + "}")
+                    out.append(r"\section{" + render_inline(appendix_title) + "}")
                     index += 1
                     continue
             # 用模板的**编号**章节体例（\section{...}），md 里手写的 "1." / "4.1" 已在上面剥掉，
             # 编号交给 LaTeX 自动生成，与模板和绝大多数美赛提交稿一致
-            out.append("\\" + HEADING_LEVEL[level] + "{" + inline_to_tex(title) + "}")
+            out.append("\\" + HEADING_LEVEL[level] + "{" + render_inline(title) + "}")
             if section_number:
                 out.append(r"\label{sec:" + section_number.group(1) + "}")
             index += 1
@@ -466,7 +503,7 @@ def blocks_to_tex(
                 out.append(r"\small")
             out.append(r"\centering")
             out.append(r"\includegraphics[" + width + "]{" + path.replace("\\", "/") + "}")
-            out.append(r"\caption{" + inline_to_tex(caption) + "}")
+            out.append(r"\caption{" + render_inline(caption) + "}")
             out.append(r"\label{" + label + "}")
             out.append(r"\end{figure}")
             index += 1
@@ -530,7 +567,7 @@ def blocks_to_tex(
                 quote.append(lines[index].strip().lstrip(">").strip())
                 index += 1
             out.append(r"\begin{quote}")
-            out.append(inline_to_tex(" ".join(quote)))
+            out.append(render_inline(" ".join(quote)))
             out.append(r"\end{quote}")
             continue
 
@@ -566,7 +603,7 @@ def blocks_to_tex(
                 item_text += " " + stripped_following
                 index += 1
             out.append(r"\item " + link_section_refs(link_table_refs(
-                link_figure_refs(inline_to_tex(item_text), number_to_label),
+                link_figure_refs(render_inline(item_text), number_to_label),
                 table_numbers), section_labels))
             continue
 
@@ -579,7 +616,7 @@ def blocks_to_tex(
             paragraph.append(lines[index].strip())
             index += 1
         out.append(link_section_refs(link_table_refs(
-            link_figure_refs(inline_to_tex("\n".join(paragraph)), number_to_label),
+            link_figure_refs(render_inline("\n".join(paragraph)), number_to_label),
             table_numbers), section_labels))
         out.append("")
 
@@ -756,6 +793,24 @@ def build_preamble(control: str, base_preamble: str, *, custom: bool,
     return "\n".join(lines)
 
 
+def render_references(references: list[str], citation_style: str) -> list[str]:
+    """References 列表；IEEE 给每条加超链接目标，正文 [n] 可跳转。"""
+    out = [r"\phantomsection", r"\addcontentsline{toc}{section}{References}",
+           r"\section*{References}"]
+    if citation_style == "ieee":
+        out.append(r"\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]")
+        for index, entry in enumerate(references, 1):
+            out.append(r"\item \hypertarget{ref" + str(index) + "}{}"
+                       + clean_reference_entry(entry))
+        out.append(r"\end{enumerate}")
+    else:
+        out.append(r"\begin{enumerate}[label={},leftmargin=0pt,itemsep=0.2em]")
+        for entry in references:
+            out.append(r"\item " + clean_reference_entry(entry))
+        out.append(r"\end{enumerate}")
+    return out
+
+
 def build_main_tex(
     control: str,
     title: str,
@@ -766,6 +821,7 @@ def build_main_tex(
     references: list[str],
     preamble: str,
     ai_attached: bool,
+    citation_style: str = "ieee",
 ) -> str:
     # 标题区沿用模板的 \title/\author/\date + \maketitle 体例：
     # 作者栏只放控制号（美赛不得出现姓名/学校/指导教师）
@@ -790,13 +846,7 @@ def build_main_tex(
     parts.extend(body_lines)
     if references:
         parts.append("")
-        parts.append(r"\phantomsection")
-        parts.append(r"\addcontentsline{toc}{section}{References}")
-        parts.append(r"\section*{References}")  # 参考文献不参与章节编号（模板同此惯例）
-        parts.append(r"\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]")
-        for entry in references:
-            parts.append(r"\item " + clean_reference_entry(entry))
-        parts.append(r"\end{enumerate}")
+        parts.extend(render_references(references, citation_style))
     parts.append("")
     parts.append(r"\label{LastPageOfPaper}")
     if ai_attached:
@@ -903,6 +953,7 @@ def build_mcmthesis_main_tex(
     toc: bool,
     summary_header: bool,
     ai_attached: bool,
+    citation_style: str = "ieee",
 ) -> str:
     """按 MCM_Latex2026 的体例组装正文。
 
@@ -936,13 +987,7 @@ def build_mcmthesis_main_tex(
     parts.extend(body_lines)
     if references:
         parts.append("")
-        parts.append(r"\phantomsection")
-        parts.append(r"\addcontentsline{toc}{section}{References}")
-        parts.append(r"\section*{References}")
-        parts.append(r"\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]")
-        for entry in references:
-            parts.append(r"\item " + clean_reference_entry(entry))
-        parts.append(r"\end{enumerate}")
+        parts.extend(render_references(references, citation_style))
     parts.append("")
     parts.append(r"\label{LastPage}")
     if ai_attached:
@@ -1008,9 +1053,12 @@ def to_latex_project(
     template: str = "mcmthesis",
     toc: bool = True,
     summary_header: bool = True,
+    citation_style: str = "ieee",
 ) -> dict:
     if template not in {"mcmthesis", "builtin"}:
         raise ConversionError(f"未知模板：{template}（可选 mcmthesis / builtin）")
+    if citation_style not in {"ieee", "apa"}:
+        raise ConversionError(f"未知引用风格：{citation_style}（可选 ieee / apa）")
     if template == "mcmthesis" and preamble_file is not None:
         raise ConversionError("--preamble-file 只用于内置模板（builtin）或当届官方导言区；"
                               "mcmthesis 模板请直接用 --template mcmthesis")
@@ -1027,7 +1075,7 @@ def to_latex_project(
     if cite_keys:
         print("[WARN] paper.md 里发现 LaTeX 引用命令并已移除："
               + "、".join(sorted(set(cite_keys)))
-              + " —— 美赛论文请改用 (Author, Year)（APA）或 [n]（IEEE）标注引用")
+              + " —— 美赛论文请改用 [n]（IEEE，默认）或 (Author, Year)（APA）标注引用")
     summary, keywords, body_text = convert_markdown(md_text)
     body_text = strip_leading_title(body_text, title)
     body, references = split_references(body_text)
@@ -1051,13 +1099,17 @@ def to_latex_project(
     body_table_numbers = collect_table_numbers(body_source)
     body_lines = blocks_to_tex(body_source, body_labels, body_numbers, figures_used,
                                project, mcmthesis=use_mcmthesis,
-                               section_labels=body_section_labels)
+                               section_labels=body_section_labels,
+                               citation_style=citation_style,
+                               reference_count=len(references))
     # Summary 里引用的 Figure/Table/Section 也指向正文中的同一 label
     merged_figure_numbers = {**body_numbers, **summary_numbers}
     summary_lines = blocks_to_tex(summary_source, summary_labels, merged_figure_numbers,
                                   figures_used, project, mcmthesis=use_mcmthesis,
                                   section_labels=body_section_labels,
-                                  table_numbers_override=body_table_numbers)
+                                  table_numbers_override=body_table_numbers,
+                                  citation_style=citation_style,
+                                  reference_count=len(references))
 
     copied, missing = [], []
     for rel in sorted(figures_used):
@@ -1124,11 +1176,12 @@ def to_latex_project(
         main_tex = build_mcmthesis_main_tex(
             control, title or "", problem_letter, summary_lines, keywords,
             body_lines, references, toc=toc, summary_header=summary_header,
-            ai_attached=ai_tex_written,
+            ai_attached=ai_tex_written, citation_style=citation_style,
         )
     else:
         main_tex = build_main_tex(control, title or "", problem, summary_lines, keywords,
-                                  body_lines, references, preamble, ai_tex_written)
+                                  body_lines, references, preamble, ai_tex_written,
+                                  citation_style=citation_style)
     (out_dir / "main.tex").write_text(main_tex, encoding="utf-8")
 
     return {
@@ -1219,6 +1272,8 @@ def main() -> int:
     convert.add_argument("--no-summary-header", dest="summary_header",
                          action="store_false",
                          help="mcmthesis：隐藏 Summary Sheet 页眉（仅当确认当届规则允许）")
+    convert.add_argument("--citation-style", choices=["ieee", "apa"], default="ieee",
+                         help="引用风格：ieee（默认，正文 [n] 可点击跳转 References）/ apa（作者-年份）")
     convert.add_argument("--ai-report", type=Path, default=None,
                          help="Report on Use of AI（如 AI_Use_Report.md），单独编译后附在正文之后")
     convert.add_argument("--preamble-file", type=Path, default=None,
@@ -1251,7 +1306,8 @@ def main() -> int:
         info = to_latex_project(args.project, args.control, out_dir, title, args.problem,
                                 args.ai_report, args.preamble_file, args.overwrite,
                                 template=template, toc=args.toc,
-                                summary_header=args.summary_header)
+                                summary_header=args.summary_header,
+                                citation_style=args.citation_style)
         print("LaTeX 工程已生成：")
         for key, value in info.items():
             print(f"  {key}: {value}")

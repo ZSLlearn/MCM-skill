@@ -22,7 +22,7 @@
 | 篇幅 | 正文 ≤20 页，无目录 | 整个提交 ≤25 页（Summary + 正文 + 目录 + 参考文献 + 附录 + 代码全计入） |
 | 摘要 | ≥300 字 ≤1000 字 | Summary Sheet 必须是第 1 页，一页以内，评委权重极高 |
 | 身份标识 | 按国内手册 | 每页页眉 `Team # 控制号, Page X of 25`，不得出现姓名/学校/指导教师 |
-| 参考文献 | GB/T 7714 | APA / IEEE 等英文学术格式，AI 工具也要列入 |
+| 参考文献 | GB/T 7714 | IEEE（默认）/APA 等英文学术格式，AI 工具也要列入 |
 | AI 政策 | 声明 + 支撑材料 | 正文行内引用 + References 列工具 + 25 页之后追加 `Report on Use of AI`（不计页数） |
 | 评审侧重 | 结果精准、格式规范 | 思路过程、模型论证、敏感性/误差/稳定性、优缺点、英文表达 |
 
@@ -372,7 +372,7 @@ papers = scholar.search_papers("linear programming optimization")
 ### 2026-09 美赛版
 
 - 由 CUMCM（国赛）版本改造：架构、流程、角色不变，上下游内容改为美赛口径。
-- 全流程英文化：论文正文、术语表、图表文字、Summary Sheet、参考文献（APA/IEEE）。
+- 全流程英文化：论文正文、术语表、图表文字、Summary Sheet、参考文献（IEEE 默认 / APA 可选）。
 - 论文模板改为 `references/美赛论文模板.md`：25 页总限制、Summary Sheet 置首、`Team # xxx, Page X of 25` 页眉、身份信息禁令。
 - 参考论文库替换为 24 篇 2022/2023 美赛 O 奖论文（A–F 全覆盖）+ 检索索引。
 - 新增 `references/摘要写作/Summary语料.md`（12 篇 O 奖 Summary 原文 + 结构观察）。

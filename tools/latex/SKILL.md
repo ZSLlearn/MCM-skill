@@ -158,6 +158,7 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" convert "<PROJECT_ROOT>
 | 页眉 | 类自带 `Team # <控制号>` + `Page X of Y`；默认用 `\patchcmd` 让 Summary 页也显示页眉；`\maketitle` 后补 `\pagestyle{main}` 恢复 |
 | 目录 | 默认生成（省页用 `--no-toc`） |
 | 图 / 表 | `figure[H]` / `table[H]` + booktabs；正文 `Figure N` / `Table N` 自动改写为引用 |
+| 参考文献 / 引用 | 默认 IEEE：列表 `[1]` 编号并加 `\hypertarget`，正文 `[n]` 变成可点击 `\hyperlink`；`--citation-style apa` 切换作者-年份 |
 | 代码 | `lstlisting`（语言按围栏标记识别） |
 | 附录 | `# Appendix A: ...` → `\begin{appendices}` + `\section{}` |
 | 末页 | `\label{LastPage}` 供页眉分母使用（不再加载 `lastpage`，避免重复 label） |

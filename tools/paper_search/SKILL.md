@@ -116,7 +116,7 @@ export https_proxy=http://127.0.0.1:10090
 OpenAlex 额外：`publication_date`、`volume/issue/first_page/last_page`、`openalex_id`。
 arXiv 额外：`arxiv_id`、`published`、`primary_category`。
 
-`citation_format`（OpenAlex 的 `Paper`）是简化 APA 风格；提交前按 **APA 7**（或全文统一的 IEEE）补齐卷期页码与 `https://doi.org/` 链接。
+`citation_format`（OpenAlex 的 `Paper`）是简化 APA 风格；提交前按论文采用的引用风格统一（本 skill 默认 **IEEE**，用户指定可 APA 7），补齐卷期页码与 DOI 链接。
 
 ---
 

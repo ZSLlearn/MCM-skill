@@ -98,6 +98,7 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" convert "<PROJECT_ROOT>
 | 开关 | 作用 |
 |---|---|
 | `--no-toc` | 不生成目录，省 1 页；默认生成（模板 demo 的体例） |
+| `--citation-style` | 默认 `ieee`：正文 `[n]` 可点击跳转到 References；`--citation-style apa` 改为作者-年份、References 不编号 |
 | `--summary-header` / `--no-summary-header` | Summary Sheet 页眉**默认开启**（官方要求每页有 `Team # + Page X of Y`；转换器同时缩小卷首内容的上移量，避免页眉与 Problem Chosen 框重叠）。只有确认当届规则允许空白首页时才用 `--no-summary-header` 关闭 |
 | `--overwrite` | 允许覆盖已存在的 `完整论文-LaTeX/` |
 
@@ -165,7 +166,7 @@ pdftoppm -r 110 -png "<PROJECT_ROOT>/2612345.pdf" 预览/页
 | **并排子图** | 自动转换只支持单图。需要并排时按 `mcmthesis-demo.tex` 的 `subfigure` / `floatrow` 写法手工改 `figure` 环境 |
 | **复杂表格** | 合并单元格、彩色表头用 `tblr`（模板已加载 `tabularray`）；示例见 demo 的 `tbl3` / `tbl4` |
 | **公式对齐/编号** | 需要多行对齐时把 `\[...\]` 改成 `equation` + `aligned`；需要引用公式时加 `\label{eq:...}` |
-| **参考文献格式** | 默认手工 `enumerate`（APA/IEEE 文本）。若要 `biblatex` + `references.bib`：在导言区加 `\usepackage[style=numeric,backend=biber]{biblatex}`，正文改用 `\cite{}`，文末用 `\printbibliography`；此时编译需 `latexmk` + `biber` |
+| **参考文献格式** | 默认 IEEE：`enumerate[label={[\arabic*]}]` 编号，正文 `[n]` 自动生成 `\hyperlink` 跳到对应条目（`--citation-style ieee`，默认）。APA：`--citation-style apa`，正文作者-年份、列表不编号。若要 `biblatex` + `references.bib`：在导言区加 `\usepackage[style=numeric,backend=biber]{biblatex}`，正文改用 `\cite{}`，文末用 `\printbibliography`；此时编译需 `latexmk` + `biber` |
 | **附录代码** | 自动用 `lstlisting`；只放核心片段/伪代码，代码也占 25 页 |
 | **特殊交付物** | 题目要求 memo / letter 时，参考 demo 的 `memo` / `letter` 环境手工加在正文或附录中（计入 25 页） |
 | **AI 报告** | 使用了 AI 才提交；`AI_Use_Report.md` 经 `--ai-report` 生成 `ai-report.tex`，合并到正文之后 |

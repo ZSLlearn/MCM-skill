@@ -235,7 +235,7 @@ def convert(project: Path, control: str, out_name: str, title: str | None, probl
     if cite_keys:
         WARNINGS.append("paper.md 里发现 LaTeX 引用命令并已移除："
                         + "、".join(sorted(set(cite_keys)))
-                        + " —— 请改用 (Author, Year)（APA）或 [n]（IEEE）")
+                        + " —— 请改用 [n]（IEEE，默认）或 (Author, Year)（APA）")
     summary, keywords, body_text = md.convert_markdown(md_text)
     body, refs = md.split_references(body_text)
     if not refs:
