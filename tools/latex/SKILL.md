@@ -155,7 +155,7 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" convert "<PROJECT_ROOT>
 |---|---|
 | Summary Sheet | `# Summary` → `abstract` 环境 + `keywords` 环境，放在 `\maketitle` **之前**；类负责第 1 页排版 |
 | 卷首信息 | `\mcmsetup{tcn=<控制号>, problem=<题号字母>}`，不写 `\author` |
-| 页眉 | 类自带 `Team # <控制号>` + `Page X of Y`；`\maketitle` 后补 `\pagestyle{main}` 恢复 |
+| 页眉 | 类自带 `Team # <控制号>` + `Page X of Y`；默认用 `\patchcmd` 让 Summary 页也显示页眉；`\maketitle` 后补 `\pagestyle{main}` 恢复 |
 | 目录 | 默认生成（省页用 `--no-toc`） |
 | 图 / 表 | `figure[H]` / `table[H]` + booktabs；正文 `Figure N` / `Table N` 自动改写为引用 |
 | 代码 | `lstlisting`（语言按围栏标记识别） |
@@ -163,7 +163,7 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" convert "<PROJECT_ROOT>
 | 末页 | `\label{LastPage}` 供页眉分母使用（不再加载 `lastpage`，避免重复 label） |
 
 老的内置 article 基线仍可用 `--template builtin`（此时才使用 `--preamble-file` 套当届官方导言区）。
-mcmthesis 的详细填充地图、`--summary-header` 开关、手动补全项与 25 页预算见
+mcmthesis 的详细填充地图、`--no-summary-header` 开关、手动补全项与 25 页预算见
 **[references/LaTeX模板-mcmthesis-2026.md](../../references/LaTeX模板-mcmthesis-2026.md)**。
 
 转换器还会：切出 Summary、正文标题层级归一（`#` / `##` 两种写法都映射到 `\section`）、

@@ -39,8 +39,10 @@
 | `$$ ... $$` | `\[ ... \]` | 独立公式；行内 `$...$` 原样保留 |
 | 代码块 ```` ```python ```` | `lstlisting[language=Python]` | 类已配置 listings；未知语言回退 verbatim |
 | `# Appendix A: ...` | `\begin{appendices}` + `\section{...}` | 自动去掉 "Appendix A:" 前缀，由 LaTeX 重新编号 |
-| `# References` + 条目 | `\section*{References}` + `enumerate` | 保持手工编号/APA 文本；不伪造 `\cite` |
+| `# References` + 条目 | `\phantomsection` + `\addcontentsline` + `\section*{References}` + `enumerate[label={[\arabic*]}]` | 参考文献进目录/书签，列表编号为 `[1]` `[2]`；保持手工编号/APA 文本，不伪造 `\cite` |
 | 文末 | `\label{LastPage}` | 页眉 `Page X of Y` 依赖它；**不要**再加 `lastpage` 宏包，否则重复 label |
+| Markdown `---` / `***` / `___` 分隔线 | 忽略 | 只是小节分隔，不转成 `\hrule`，否则会在章节之间出现多余横线 |
+| 正文 `Figure N` / `Table N` / `Section N` | 自动改写为 `\ref{}`（可点击） | Summary 里引用正文的 Figure/Table/Section 也会指向同一 label |
 
 ### 生成的正文骨架（节选）
 
@@ -96,7 +98,7 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" convert "<PROJECT_ROOT>
 | 开关 | 作用 |
 |---|---|
 | `--no-toc` | 不生成目录，省 1 页；默认生成（模板 demo 的体例） |
-| `--summary-header` | Summary Sheet 也显示 `Team # + Page X of Y`；模板默认把首页页眉留空（控制号在卷首框内）。当届规则若要求“每页都有页眉”，打开它（转换器会同时缩小卷首内容的上移量，避免页眉与 Problem Chosen 框重叠） |
+| `--summary-header` / `--no-summary-header` | Summary Sheet 页眉**默认开启**（官方要求每页有 `Team # + Page X of Y`；转换器同时缩小卷首内容的上移量，避免页眉与 Problem Chosen 框重叠）。只有确认当届规则允许空白首页时才用 `--no-summary-header` 关闭 |
 | `--overwrite` | 允许覆盖已存在的 `完整论文-LaTeX/` |
 
 ### 2. 编译正文
@@ -136,6 +138,8 @@ python "<SKILL_ROOT>/tools/latex/scripts/md_to_latex.py" merge \
 
 AI 报告同样用 mcmthesis 类排版，页眉是 `Team #控制号 + Page X`（`aimain` 样式），
 附在正文之后，不计入 25 页。
+
+合并用 pypdf `append()`，保留正文 PDF 的书签与命名目标；提交件里的目录项、Figure/Table/Section 引用仍可点击。
 
 ### 5. 人工抽检（不能省）
 
@@ -194,8 +198,7 @@ pdftoppm -r 110 -png "<PROJECT_ROOT>/2612345.pdf" 预览/页
    不恢复就没有 `Team # + Page X of Y` 页眉。
 3. **不要把 `lastpage` 宏包和 `\label{LastPage}` 同时用**。模板第 401 行的 `\AImatter`
    或文件末尾的手工 `\label{LastPage}` 二选一；本转换器用后者，避免重复 label 触发构建门禁。
-4. **首页页眉**：模板默认 `\thispagestyle{empty}`，Summary Sheet 只有卷首框里的控制号，
-   没有页眉页码。若当届规则明确要求首页也有页眉，用 `--summary-header`。
+4. **首页页眉**：类默认 `\thispagestyle{empty}`，本 skill 的转换器默认用 `\patchcmd` 改成 `\thispagestyle{main}`，Summary Sheet 也有 `Team # + Page X of Y`；仅当确认当届规则允许时用 `--no-summary-header` 关掉。
 5. **题号只放字母**：`\mcmsetup{problem=A}`。写 `MCM A` 会让卷首框显示整串。
 6. **图片路径**：转换器保留 md 中的 `figures/` 相对路径（数据图 `qN_*.png`，示意图
    `figure1_our_work.png` / `schematic_*`），不使用类内置 `\graphicspath` 的裸文件名；

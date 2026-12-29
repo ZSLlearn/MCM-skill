@@ -13,7 +13,7 @@
     python md_to_latex.py <PROJECT_ROOT> --control 2612345
     python md_to_latex.py <PROJECT_ROOT> --control 2612345 --template builtin
     python md_to_latex.py <PROJECT_ROOT> --control 2612345 --ai-report AI_Use_Report.md
-    python md_to_latex.py <PROJECT_ROOT> --control 2612345 --no-toc --summary-header
+    python md_to_latex.py <PROJECT_ROOT> --control 2612345 --no-toc --no-summary-header
 
 产物（默认写入 <PROJECT_ROOT>/完整论文-LaTeX/）
 ---------------------------------------------
@@ -289,6 +289,36 @@ def link_table_refs(text: str, number_to_label: dict[int, str]) -> str:
     return re.sub(r"\bTables?\s*\d+(?:\s*(?:,|and|&)\s*\d+)*", repl, text)
 
 
+SECTION_NUM_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\s*[.、:：)）]?\s*")
+
+
+def collect_section_labels(lines: list[str]) -> dict[str, str]:
+    """扫描带编号的标题，建立 `Section N` 引用可用的 label 映射。"""
+    mapping: dict[str, str] = {}
+    for line in lines:
+        heading = re.match(r"^#{1,6}\s+(.*)$", line.strip())
+        if not heading:
+            continue
+        number = SECTION_NUM_RE.match(heading.group(1))
+        if number:
+            mapping[number.group(1)] = f"sec:{number.group(1)}"
+    return mapping
+
+
+def link_section_refs(text: str, section_labels: dict[str, str]) -> str:
+    """正文里的 `Section 2` / `Section 7.2` → `Section~\\ref{sec:...}`（可点击）。"""
+    if not section_labels:
+        return text
+
+    def repl(match: re.Match) -> str:
+        label = section_labels.get(match.group(1))
+        if not label:
+            return match.group(0)
+        return "Section~" + r"\ref{" + label + "}"
+
+    return re.sub(r"\bSection\s+(\d+(?:\.\d+)*)", repl, text)
+
+
 def image_width_spec(source: Path) -> str:
     """按图片原生尺寸定宽，**绝不放大**，保证 PDF 内嵌位图 DPI ≥ 原图 DPI。"""
     native_inches = None
@@ -327,6 +357,8 @@ def blocks_to_tex(
     figures_used: set[str],
     source_root: Path | None = None,
     mcmthesis: bool = False,
+    section_labels: dict[str, str] | None = None,
+    table_numbers_override: dict[int, str] | None = None,
 ) -> list[str]:
     """把正文块（标题/段落/列表/表/图/公式/代码）逐块转成 LaTeX。
 
@@ -339,7 +371,11 @@ def blocks_to_tex(
     in_appendices = False
     table_counter = 0
     base_heading = heading_base_level(lines)
-    table_numbers = collect_table_numbers(lines)
+    if section_labels is None:
+        section_labels = collect_section_labels(lines)
+    table_numbers = (dict(table_numbers_override)
+                     if table_numbers_override is not None
+                     else collect_table_numbers(lines))
 
     def close_lists() -> None:
         while list_stack:
@@ -385,7 +421,9 @@ def blocks_to_tex(
             # 把“正文最高一级标题”归一为 \section：`# 1. Introduction` 与
             # `## 1. Introduction` 两种写法都能得到正确层级。
             level = min(max(1, level - base_heading + 1), 5)
-            title = NUM_PREFIX.sub("", heading.group(2)).strip()
+            raw_title = heading.group(2)
+            section_number = SECTION_NUM_RE.match(raw_title)
+            title = NUM_PREFIX.sub("", raw_title).strip()
             out.append("")
             # mcmthesis：一级标题 `Appendix A: ...` 进入 appendices 环境，
             # 否则附录会和正文一起编号（模板 demo 用 \begin{appendices} + \section）
@@ -405,6 +443,8 @@ def blocks_to_tex(
             # 用模板的**编号**章节体例（\section{...}），md 里手写的 "1." / "4.1" 已在上面剥掉，
             # 编号交给 LaTeX 自动生成，与模板和绝大多数美赛提交稿一致
             out.append("\\" + HEADING_LEVEL[level] + "{" + inline_to_tex(title) + "}")
+            if section_number:
+                out.append(r"\label{sec:" + section_number.group(1) + "}")
             index += 1
             continue
 
@@ -494,10 +534,9 @@ def blocks_to_tex(
             out.append(r"\end{quote}")
             continue
 
-        # 分隔线
+        # 分隔线：Markdown 的 --- / *** / ___ 只是小节分隔，不生成横线
         if re.fullmatch(r"(-{3,}|\*{3,}|_{3,})", stripped):
             close_lists()
-            out.append(r"\medskip\hrule\medskip")
             index += 1
             continue
 
@@ -526,8 +565,9 @@ def blocks_to_tex(
                     break
                 item_text += " " + stripped_following
                 index += 1
-            out.append(r"\item " + link_table_refs(
-                link_figure_refs(inline_to_tex(item_text), number_to_label), table_numbers))
+            out.append(r"\item " + link_section_refs(link_table_refs(
+                link_figure_refs(inline_to_tex(item_text), number_to_label),
+                table_numbers), section_labels))
             continue
 
         close_lists()
@@ -538,9 +578,9 @@ def blocks_to_tex(
         ):
             paragraph.append(lines[index].strip())
             index += 1
-        out.append(link_table_refs(
+        out.append(link_section_refs(link_table_refs(
             link_figure_refs(inline_to_tex("\n".join(paragraph)), number_to_label),
-            table_numbers))
+            table_numbers), section_labels))
         out.append("")
 
     close_lists()
@@ -750,8 +790,10 @@ def build_main_tex(
     parts.extend(body_lines)
     if references:
         parts.append("")
+        parts.append(r"\phantomsection")
+        parts.append(r"\addcontentsline{toc}{section}{References}")
         parts.append(r"\section*{References}")  # 参考文献不参与章节编号（模板同此惯例）
-        parts.append(r"\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]")
+        parts.append(r"\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]")
         for entry in references:
             parts.append(r"\item " + clean_reference_entry(entry))
         parts.append(r"\end{enumerate}")
@@ -894,8 +936,10 @@ def build_mcmthesis_main_tex(
     parts.extend(body_lines)
     if references:
         parts.append("")
+        parts.append(r"\phantomsection")
+        parts.append(r"\addcontentsline{toc}{section}{References}")
         parts.append(r"\section*{References}")
-        parts.append(r"\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]")
+        parts.append(r"\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]")
         for entry in references:
             parts.append(r"\item " + clean_reference_entry(entry))
         parts.append(r"\end{enumerate}")
@@ -963,7 +1007,7 @@ def to_latex_project(
     overwrite: bool,
     template: str = "mcmthesis",
     toc: bool = True,
-    summary_header: bool = False,
+    summary_header: bool = True,
 ) -> dict:
     if template not in {"mcmthesis", "builtin"}:
         raise ConversionError(f"未知模板：{template}（可选 mcmthesis / builtin）")
@@ -1003,10 +1047,17 @@ def to_latex_project(
     summary_labels, summary_numbers, summary_figures = collect_figures(summary_source)
     figures_used: set[str] = body_figures | summary_figures
     use_mcmthesis = template == "mcmthesis"
+    body_section_labels = collect_section_labels(body_source)
+    body_table_numbers = collect_table_numbers(body_source)
     body_lines = blocks_to_tex(body_source, body_labels, body_numbers, figures_used,
-                               project, mcmthesis=use_mcmthesis)
-    summary_lines = blocks_to_tex(summary_source, summary_labels, summary_numbers,
-                                  figures_used, project, mcmthesis=use_mcmthesis)
+                               project, mcmthesis=use_mcmthesis,
+                               section_labels=body_section_labels)
+    # Summary 里引用的 Figure/Table/Section 也指向正文中的同一 label
+    merged_figure_numbers = {**body_numbers, **summary_numbers}
+    summary_lines = blocks_to_tex(summary_source, summary_labels, merged_figure_numbers,
+                                  figures_used, project, mcmthesis=use_mcmthesis,
+                                  section_labels=body_section_labels,
+                                  table_numbers_override=body_table_numbers)
 
     copied, missing = [], []
     for rel in sorted(figures_used):
@@ -1114,16 +1165,18 @@ def merge_pdfs(paper_pdf: Path, report_pdf: Path | None, target: Path,
     if target.exists() and not overwrite:
         raise ConversionError(f"提交 PDF 已存在：{target}（确认可替换后加 --overwrite）")
 
+    # 用 append() 而不是逐页 add_page()：append 会一并复制 PDF 的
+    # 书签（outline）和命名目标（named destinations），否则合并后
+    # 目录与图表/章节的交叉引用链接全部失效。
     writer = PdfWriter()
-    paper_pages = 0
-    for page in PdfReader(str(paper_pdf)).pages:
-        writer.add_page(page)
-        paper_pages += 1
+    paper_reader = PdfReader(str(paper_pdf))
+    paper_pages = len(paper_reader.pages)
+    writer.append(paper_reader)
     report_pages = 0
     if report_pdf is not None and report_pdf.exists():
-        for page in PdfReader(str(report_pdf)).pages:
-            writer.add_page(page)
-            report_pages += 1
+        report_reader = PdfReader(str(report_pdf))
+        report_pages = len(report_reader.pages)
+        writer.append(report_reader)
 
     suffix = target.suffix or ".pdf"
     tmp = target.with_suffix(suffix + ".tmp")
@@ -1159,9 +1212,13 @@ def main() -> int:
                               "给 --preamble-file 时默认 builtin）")
     convert.add_argument("--no-toc", dest="toc", action="store_false", default=True,
                          help="mcmthesis：不生成目录（省 1 页；默认生成）")
-    convert.add_argument("--summary-header", action="store_true",
+    convert.add_argument("--summary-header", dest="summary_header",
+                         action="store_true", default=True,
                          help="mcmthesis：Summary Sheet 也显示 Team # + Page X of Y 页眉"
-                              "（模板默认留空）")
+                              "（默认开启，符合官方每页页眉要求）")
+    convert.add_argument("--no-summary-header", dest="summary_header",
+                         action="store_false",
+                         help="mcmthesis：隐藏 Summary Sheet 页眉（仅当确认当届规则允许）")
     convert.add_argument("--ai-report", type=Path, default=None,
                          help="Report on Use of AI（如 AI_Use_Report.md），单独编译后附在正文之后")
     convert.add_argument("--preamble-file", type=Path, default=None,

@@ -195,7 +195,7 @@ mcmthesis 模板的哪里，转换后还要人工补什么）见
 | **门禁审查**  | `tools/review/SKILL.md` + `tools/review/审查agent提示词模板.md` | 阶段切换自动检查（可验证项）+ 独立审查 agent 提示词 |
 | **排版规范** | `references/美赛论文排版规范.md` | 官方硬性要求 + 可覆盖的社区惯例基线；Word 线的实现口径以它为准（与模板冲突时按模板） |
 | **LaTeX 交付（A 线）** | `tools/latex/SKILL.md` + `scripts/md_to_latex.py` + `scripts/latex_paper.py` + `assets/templates/mcmthesis-2026/` | 终审通过后 MD→LaTeX→PDF：默认 MCM_Latex2026（mcmthesis）模板，第 1 页 Summary Sheet、页眉控制号、图不放大保 ≥300 DPI、25 页与字体嵌入校验、合并成控制号命名的提交件 |
-| **mcmthesis 填充指南** | `references/LaTeX模板-mcmthesis-2026.md` | MCM_Latex2026 模板的逐项填充地图：paper.md 各元素 → main.tex 的落点、转换后人工补全项、`--summary-header`/`--no-toc`、25 页预算与模板专属注意事项 |
+| **mcmthesis 填充指南** | `references/LaTeX模板-mcmthesis-2026.md` | MCM_Latex2026 模板的逐项填充地图：paper.md 各元素 → main.tex 的落点、转换后人工补全项、`--no-toc`/`--no-summary-header`、25 页预算与模板专属注意事项 |
 | **摘要写作方法学** | `references/摘要写作/摘要写作方法论.md`（入口）+ 同目录 `analysis.md / templates.md / mistakes.md / checklist.md / example.md / Summary语料.md` | 写/改/评 Summary 必读：两阶段闭环 + 句式/误区/清单 + O 奖语料 |
 | **论文叙事（反防御 + 去报告化）** | `references/论文叙事/论文叙事方法论.md`（入口）+ 同目录 `反防御写作.md / 去报告化.md / 自查清单.md` | 论文是发布会不是实验报告：一句话论证、claim–evidence–boundary、自弱词黑名单、Weaknesses 写成适用边界、Results 按 claim 组织、claim-first 段落；论文手写作前必读、审查 agent 取证依据 |
 | **建模常见模式** | `references/建模常见模式.md`                   | 14 个模型组合模式 + "证据链"概念 + 组合决策树，建模手选题用 |

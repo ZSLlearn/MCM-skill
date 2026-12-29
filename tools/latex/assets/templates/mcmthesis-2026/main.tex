@@ -13,6 +13,8 @@
 
 % The demo offers times / newtxtext / palatino / txfonts; txfonts is the template default.
 \usepackage{txfonts}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
 
 \usepackage{caption}
 \captionsetup[figure]{font=small}
@@ -37,6 +39,32 @@
 \setlength{\headheight}{14pt}
 \addtolength{\topmargin}{-1.6pt}
 \setcounter{tocdepth}{2}
+
+% The class hides the header on the Summary Sheet with \thispagestyle{empty}.
+% Official rules require Team # and page number on every page, so show it here;
+% delete these three \patchcmd lines only if the current rulebook allows a bare first page.
+\makeatletter
+\patchcmd{\makesheet}{\thispagestyle{empty}}{\thispagestyle{main}}{}{}
+\patchcmd{\maketitle}{\thispagestyle{empty}}{\thispagestyle{main}}{}{}
+\patchcmd{\makesheet}{\vspace*{-5pc}}{\vspace*{-3pc}}{}{}
+\makeatother
+
+% txfonts has no glyphs for curly quotes in T1 encoding; map the common Unicode
+% inputs to TeX commands so pasted text does not silently lose characters.
+\usepackage{newunicodechar}
+\newunicodechar{’}{'}
+\newunicodechar{‘}{`}
+\newunicodechar{“}{``}
+\newunicodechar{”}{''}
+\newunicodechar{–}{--}
+\newunicodechar{—}{---}
+\newunicodechar{…}{\ldots{}}
+\newunicodechar{×}{$\times$}
+\newunicodechar{≥}{$\geq$}
+\newunicodechar{≤}{$\leq$}
+\newunicodechar{±}{$\pm$}
+\newunicodechar{→}{$\rightarrow$}
+\newunicodechar{−}{$-$}
 
 \title{LATEX_TEMPLATE_TITLE}
 \date{}
@@ -78,8 +106,10 @@ LATEX_TEMPLATE_BODY
 \section{Model Evaluation}
 LATEX_TEMPLATE_BODY
 
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \section*{References}
-\begin{enumerate}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em]
 \item LATEX_TEMPLATE_REFERENCE
 \end{enumerate}
 
